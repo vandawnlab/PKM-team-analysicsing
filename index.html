@@ -50,6 +50,31 @@
       transform: translateY(2px);
       box-shadow: 0 1px 0 rgba(7, 11, 25, 0.9);
     }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pokeWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    .poke-bg-art {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+    .poke-bg-art:nth-child(2) { animation-delay: -2s; --rot: 6deg; }
+    .poke-bg-art:nth-child(3) { animation-delay: -4s; --rot: 12deg; }
+    .poke-bg-art:nth-child(4) { animation-delay: -1s; --rot: -6deg; }
+    .card-animate {
+      animation: popIn 0.25s ease-out both;
+    }
+    .pokeball-emblem:hover {
+      animation: pokeWiggle 0.5s ease-in-out;
+    }
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -93,7 +118,7 @@
   <header class="sticky top-0 z-30 border-b-4 border-amber-400/80 bg-gradient-to-r from-rose-700/95 via-red-600/95 to-rose-700/95 shadow-xl backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-slate-900 bg-white shadow-md">
+        <div class="pokeball-emblem flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-slate-900 bg-white shadow-md cursor-pointer">
           <svg class="h-9 w-9" viewBox="0 0 36 36">
             <path d="M3 18a15 15 0 0 1 30 0Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
             <path d="M3 18a15 15 0 0 0 30 0Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
@@ -111,19 +136,19 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-save-team" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25">
+        <button id="btn-save-team" type="button" class="cartoon-btn inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           保存当前队伍
         </button>
-        <button id="btn-import" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 transition hover:bg-indigo-500/25">
+        <button id="btn-import" type="button" class="cartoon-btn inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 transition hover:bg-indigo-500/25">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           导入 Showdown 文本
         </button>
-        <button id="btn-export" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/60 hover:bg-slate-800">
+        <button id="btn-export" type="button" class="cartoon-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/60 hover:bg-slate-800">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           导出 Showdown 文本
         </button>
-        <button id="btn-clear" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20">
+        <button id="btn-clear" type="button" class="cartoon-btn inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           清空队伍
         </button>
@@ -223,8 +248,15 @@
     <section class="glass-card rounded-2xl p-5">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-bold text-white">全队 18 属性防御联防矩阵 & 打击面覆盖</h3>
-          <p class="text-xs text-slate-400">统计对方使用对应属性招式攻击我方全队时的弱点、抵抗与免疫人数，以及我方技能的 2 倍克制覆盖情况</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base font-bold text-white">全队 18 属性联防矩阵 & 打击面</h3>
+            <div id="def-mode-tabs" class="flex gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1">
+              <button type="button" data-def-mode="normal" class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition">普通联防</button>
+              <button type="button" data-def-mode="tera" class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition">太晶救场 (1次/局)</button>
+              <button type="button" data-def-mode="mega" class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition">Mega 后联防</button>
+            </div>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">可切换查看常态抗性、开启太晶后的救场抗性（一局仅能太晶一次），以及携带超进化石 Mega 后的联防变化</p>
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs">
           <span class="inline-flex items-center gap-1.5 text-rose-300"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>高危弱点 (≥3弱点)</span>
@@ -263,6 +295,143 @@
         <div id="threat-summary-pills" class="flex flex-wrap gap-2 text-xs"></div>
       </div>
       <div id="threat-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+
+
+    <!-- Damage Calculator & KO Range Simulator -->
+    <section class="glass-card rounded-3xl p-4 sm:p-5">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-amber-300">⚔️ 实战伤害计算与确一/确二模拟 (含会心率 / 能力升降 / 全天气场地)</h3>
+          <p class="text-xs text-slate-400">支持全图鉴受击宝可梦、自由调节种族值与努力值、自由选道具、双方 -6~+6 能力等级、8种天气、5种场地与会心一击率计算</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-800 bg-slate-950/65 p-3.5 sm:p-4 lg:grid-cols-12">
+        <div class="space-y-3 lg:col-span-6">
+          <!-- Attacker & Defender Selection -->
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div>
+              <label for="calc-attacker" class="mb-1 block text-[11px] font-semibold text-slate-400">我方进攻位</label>
+              <select id="calc-attacker" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"></select>
+            </div>
+            <div>
+              <label for="calc-defender" class="mb-1 block text-[11px] font-semibold text-slate-400">受击方预设 (或从全图鉴挑选)</label>
+              <div class="flex gap-1.5">
+                <select id="calc-defender" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"></select>
+                <button id="calc-pick-def-btn" type="button" class="shrink-0 rounded-xl border border-indigo-500/50 bg-indigo-500/20 px-2.5 py-2 text-[11px] font-semibold text-indigo-200 hover:bg-indigo-500/30">全图鉴</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Defender Custom Base Stats & EVs & Item -->
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-cyan-300">受击方：<span id="calc-def-name-label" class="text-white"></span></span>
+              <button id="calc-pick-def-item" type="button" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[11px] text-amber-200 hover:border-amber-400">受击道具：<span id="calc-def-item-label">防尘护目镜</span> 🔍</button>
+            </div>
+            <div>
+              <label for="calc-def-ability" class="text-[11px] text-slate-400">受击方特性 (含梦特性)</label>
+              <select id="calc-def-ability" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"></select>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div>
+                <label class="text-slate-400">HP 种族值</label>
+                <input id="calc-def-base-hp" type="number" min="1" max="255" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-slate-400">物防种族值</label>
+                <input id="calc-def-base-def" type="number" min="1" max="255" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-slate-400">特防种族值</label>
+                <input id="calc-def-base-spd" type="number" min="1" max="255" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-slate-400">HP 努力值</label>
+                <input id="calc-def-ev-hp" type="number" min="0" max="252" step="4" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-slate-400">物防努力值</label>
+                <input id="calc-def-ev-def" type="number" min="0" max="252" step="4" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-slate-400">特防努力值</label>
+                <input id="calc-def-ev-spd" type="number" min="0" max="252" step="4" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat Stages (-6 to +6) -->
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
+            <div>
+              <label for="calc-atk-stg" class="text-slate-400">我方物攻升降</label>
+              <select id="calc-atk-stg" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white"></select>
+            </div>
+            <div>
+              <label for="calc-spa-stg" class="text-slate-400">我方特攻升降</label>
+              <select id="calc-spa-stg" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white"></select>
+            </div>
+            <div>
+              <label for="calc-def-stg" class="text-slate-400">受击物防升降</label>
+              <select id="calc-def-stg" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white"></select>
+            </div>
+            <div>
+              <label for="calc-spd-stg" class="text-slate-400">受击特防升降</label>
+              <select id="calc-spd-stg" class="mt-0.5 w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white"></select>
+            </div>
+          </div>
+
+          <!-- Weather, Terrain & Tera -->
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <div>
+              <label for="calc-weather" class="mb-1 block text-[11px] font-semibold text-slate-400">天气环境</label>
+              <select id="calc-weather" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="none">无天气</option>
+                <option value="sun">大晴天 (火×1.5 / 水×0.5)</option>
+                <option value="harsh_sun">大日照/终结之地 (水无效)</option>
+                <option value="rain">下雨 (水×1.5 / 火×0.5)</option>
+                <option value="heavy_rain">大雨/始源之海 (火无效)</option>
+                <option value="sand">沙暴 (岩石系特防×1.5)</option>
+                <option value="snow">下雪 (冰系物防×1.5)</option>
+                <option value="strong_winds">乱流/德尔塔气流 (抵消飞行弱点)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-terrain" class="mb-1 block text-[11px] font-semibold text-slate-400">场地环境</label>
+              <select id="calc-terrain" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none">
+                <option value="none">无场地</option>
+                <option value="electric">电气场地 (地面电×1.3)</option>
+                <option value="grassy">青草场地 (地面草×1.3 / 地震减半)</option>
+                <option value="psychic">精神场地 (地面超能×1.3 / 免先制)</option>
+                <option value="misty">薄雾场地 (地面受龙伤×0.5 / 防异常)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-def-tera" class="mb-1 block text-[11px] font-semibold text-slate-400">受击方太晶</label>
+              <select id="calc-def-tera" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"></select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-0.5 text-xs text-slate-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="calc-atk-tera" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
+              <span>我方开启太晶</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="calc-doubles" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
+              <span>双打 AOE 衰减</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="calc-force-crit" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-rose-500" />
+              <span class="text-rose-300 font-semibold">强制按会心一击计算 (×1.5)</span>
+            </label>
+          </div>
+          <div id="calc-summary-info" class="rounded-lg border border-slate-800 bg-slate-900/80 p-2.5 text-[11px] text-slate-300"></div>
+        </div>
+
+        <div id="calc-results" class="space-y-2.5 lg:col-span-6"></div>
+      </div>
     </section>
 
     <footer class="pb-4 pt-2 text-center text-xs text-slate-400">
@@ -473,6 +642,70 @@
       Steel:    { Fire: 0.5, Water: 0.5, Electric: 0.5, Ice: 2, Rock: 2, Steel: 0.5, Fairy: 2 },
       Fairy:    { Fire: 0.5, Fighting: 2, Poison: 0.5, Dragon: 2, Dark: 2, Steel: 0.5 }
     };
+
+
+
+    // ==========================================
+    // MEGA STONE & TERA DEFENSE RESOLVER
+    // ==========================================
+    const MEGA_STONE_EFFECTS = {
+      'Charizardite X': { target: 'Charizard', types: ['Fire', 'Dragon'], ability: 'Tough Claws (硬爪)' },
+      'Charizardite Y': { target: 'Charizard', types: ['Fire', 'Flying'], ability: 'Drought (日照)' },
+      'Salamencite': { target: 'Salamence', types: ['Dragon', 'Flying'], ability: 'Aerilate (飞行皮肤)' },
+      'Gyaradosite': { target: 'Gyarados', types: ['Water', 'Dark'], ability: 'Mold Breaker (破格)' },
+      'Altarianite': { target: 'Altaria', types: ['Dragon', 'Fairy'], ability: 'Pixilate (妖精皮肤)' },
+      'Sceptilite': { target: 'Sceptile', types: ['Grass', 'Dragon'], ability: 'Lightning Rod (避雷针)' },
+      'Ampharosite': { target: 'Ampharos', types: ['Electric', 'Dragon'], ability: 'Mold Breaker (破格)' },
+      'Aggronite': { target: 'Aggron', types: ['Steel'], ability: 'Filter (过滤)' },
+      'Lopunnite': { target: 'Lopunny', types: ['Normal', 'Fighting'], ability: 'Scrappy (胆量)' },
+      'Pinsirite': { target: 'Pinsir', types: ['Bug', 'Flying'], ability: 'Aerilate (飞行皮肤)' },
+      'Audinite': { target: 'Audino', types: ['Normal', 'Fairy'], ability: 'Healer (治愈之心)' },
+      'Mewtwonite X': { target: 'Mewtwo', types: ['Psychic', 'Fighting'], ability: 'Steadfast (不屈之心)' },
+      'Garchompite': { target: 'Garchomp', types: ['Dragon', 'Ground'], ability: 'Sand Force (沙之力)' },
+      'Metagrossite': { target: 'Metagross', types: ['Steel', 'Psychic'], ability: 'Tough Claws (硬爪)' },
+      'Tyranitarite': { target: 'Tyranitar', types: ['Rock', 'Dark'], ability: 'Sand Stream (扬沙)' },
+      'Gengarite': { target: 'Gengar', types: ['Ghost', 'Poison'], ability: 'Shadow Tag (踩影)' },
+      'Scizorite': { target: 'Scizor', types: ['Bug', 'Steel'], ability: 'Technician (技术高手)' },
+      'Lucarionite': { target: 'Lucario', types: ['Fighting', 'Steel'], ability: 'Adaptability (适应力)' },
+      'Venusaurite': { target: 'Venusaur', types: ['Grass', 'Poison'], ability: 'Thick Fat (厚脂肪)' },
+      'Blastoisinite': { target: 'Blastoise', types: ['Water'], ability: 'Mega Launcher (超级发射器)' },
+      'Kangaskhanite': { target: 'Kangaskhan', types: ['Normal'], ability: 'Parental Bond (亲子爱)' },
+      'Mawilite': { target: 'Mawile', types: ['Steel', 'Fairy'], ability: 'Huge Power (大力士)' }
+    };
+
+    function getMemberMegaState(member, p) {
+      if (!member || !p) return { isMega: false, types: p?.types || ['Normal'], ability: member?.ability || '' };
+      const stone = MEGA_STONE_EFFECTS[member.item];
+      if (stone && (p.id.toLowerCase().includes(stone.target.toLowerCase()) || (p.slug || '').includes(stone.target.toLowerCase()))) {
+        return { isMega: true, types: stone.types, ability: stone.ability };
+      }
+      if (p.tier === 'mega' || (p.slug || '').includes('-mega')) {
+        return { isMega: true, types: p.types, ability: member.ability };
+      }
+      return { isMega: false, types: p.types, ability: member.ability };
+    }
+
+    function getAbilityDefMultiplier(atkType, defPoke, defAbility = '', atkAbility = '') {
+      let mult = getEffectiveness(atkType, defPoke.types);
+      const ab = defAbility.toLowerCase();
+      const atkAb = atkAbility.toLowerCase();
+      const ignoreDefAbility = atkAb.includes('mold breaker') || atkAb.includes('teravolt') || atkAb.includes('turboblaze');
+
+      if (!ignoreDefAbility) {
+        if (atkType === 'Ground' && (ab.includes('levitate') || ab.includes('earth eater'))) return 0;
+        if (atkType === 'Fire' && (ab.includes('flash fire') || ab.includes('well-baked body'))) return 0;
+        if (atkType === 'Water' && (ab.includes('water absorb') || ab.includes('dry skin') || ab.includes('storm drain'))) return 0;
+        if (atkType === 'Electric' && (ab.includes('volt absorb') || ab.includes('lightning rod') || ab.includes('motor drive'))) return 0;
+        if (atkType === 'Grass' && ab.includes('sap sipper')) return 0;
+        if ((atkType === 'Fire' || atkType === 'Ice') && ab.includes('thick fat')) mult *= 0.5;
+        if (atkType === 'Ghost' && ab.includes('purifying salt')) mult *= 0.5;
+        if (ab.includes('wonder guard') && mult < 2) return 0;
+        if (ab.includes('filter') || ab.includes('solid rock') || ab.includes('prism armor')) {
+          if (mult >= 2) mult *= 0.75;
+        }
+      }
+      return mult;
+    }
 
     function getEffectiveness(atkType, defTypes) {
       if (!TYPE_CHART[atkType]) return 1;
@@ -783,14 +1016,14 @@
         moves: ['Collision Course', 'Flare Blitz', 'Flame Charge', 'Scale Shot', 'Protect', 'U-turn', 'Swords Dance']
       },
       {
-        id: 'Calyrex-Shadow', zh: '蕾冠王-骑黑马', dex: 898, artId: '10172', types: ['Psychic', 'Ghost'], tier: 'restricted',
+        id: 'Calyrex-Shadow', slug: 'calyrex-shadow', zh: '蕾冠王-骑黑马', dex: 898, artId: '10194', types: ['Psychic', 'Ghost'], tier: 'restricted',
         stats: { hp: 100, atk: 85, def: 80, spa: 165, spd: 100, spe: 150 },
         abilities: ['As One (人马一体·黑)'],
         defaultItem: 'Focus Sash', defaultTera: 'Fairy', defaultSpread: 'fast_spa',
         moves: ['Astral Barrage', 'Psychic', 'Psyshock', 'Expanding Force', 'Nasty Plot', 'Protect', 'Encore']
       },
       {
-        id: 'Calyrex-Ice', zh: '蕾冠王-骑白马', dex: 898, artId: '10171', types: ['Psychic', 'Ice'], tier: 'restricted',
+        id: 'Calyrex-Ice', slug: 'calyrex-ice', zh: '蕾冠王-骑白马', dex: 898, artId: '10193', types: ['Psychic', 'Ice'], tier: 'restricted',
         stats: { hp: 100, atk: 165, def: 150, spa: 85, spd: 130, spe: 50 },
         abilities: ['As One (人马一体·白)'],
         defaultItem: 'Clear Amulet', defaultTera: 'Fire', defaultSpread: 'tr_atk',
@@ -799,7 +1032,7 @@
       {
         id: 'Kyogre', zh: '盖欧卡', dex: 382, types: ['Water'], tier: 'restricted',
         stats: { hp: 100, atk: 100, def: 90, spa: 150, spd: 140, spe: 90 },
-        abilities: ['Drizzle (降雨)'],
+        abilities: ['Keen Eye (锐利目光)', 'Drizzle (降雨)', 'Rain Dish (雨盘 · 梦特性)'],
         defaultItem: 'Choice Scarf', defaultTera: 'Water', defaultSpread: 'fast_spa',
         moves: ['Water Spout', 'Origin Pulse', 'Ice Beam', 'Thunder', 'Protect', 'Calm Mind']
       },
@@ -892,26 +1125,26 @@
       {
         id: 'Tornadus', zh: '龙卷云', dex: 641, types: ['Flying'], tier: 'paradox_sub',
         stats: { hp: 79, atk: 115, def: 70, spa: 125, spd: 80, spe: 111 },
-        abilities: ['Prankster (恶作剧之心)'],
+        abilities: ['Prankster (恶作剧之心)', 'Defiant (不服输 · 梦特性)'],
         defaultItem: 'Covert Cloak', defaultTera: 'Dark', defaultSpread: 'mixed_support',
         moves: ['Bleakwind Storm', 'Tailwind', 'Taunt', 'Protect', 'Icy Wind', 'Rain Dance']
       },
       {
         id: 'Landorus', zh: '土地云-化身', dex: 645, types: ['Ground', 'Flying'], tier: 'paradox_sub',
         stats: { hp: 89, atk: 125, def: 90, spa: 115, spd: 80, spe: 101 },
-        abilities: ['Sheer Force (强行)'],
+        abilities: ['Sand Force (沙之力)', 'Sheer Force (强行 · 梦特性)'],
         defaultItem: 'Life Orb', defaultTera: 'Poison', defaultSpread: 'fast_spa',
         moves: ['Earth Power', 'Sludge Bomb', 'Sandsear Storm', 'Protect', 'Stealth Rock', 'U-turn']
       },
       {
-        id: 'Ogerpon-Wellspring', zh: '厄诡椪-水井', dex: 1017, artId: '10273', types: ['Grass', 'Water'], tier: 'paradox_sub',
+        id: 'Ogerpon-Wellspring', slug: 'ogerpon-wellspring-mask', zh: '厄诡椪-水井', dex: 1017, artId: '10273', types: ['Grass', 'Water'], tier: 'paradox_sub',
         stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
         abilities: ['Water Absorb (储水)'],
         defaultItem: 'Wellspring Mask', defaultTera: 'Water', defaultSpread: 'fast_atk',
         moves: ['Ivy Cudgel', 'Horn Leech', 'Follow Me', 'Spiky Shield', 'U-turn', 'Knock Off', 'Swords Dance']
       },
       {
-        id: 'Ogerpon-Hearthflame', zh: '厄诡椪-火灶', dex: 1017, artId: '10274', types: ['Grass', 'Fire'], tier: 'paradox_sub',
+        id: 'Ogerpon-Hearthflame', slug: 'ogerpon-hearthflame-mask', zh: '厄诡椪-火灶', dex: 1017, artId: '10274', types: ['Grass', 'Fire'], tier: 'paradox_sub',
         stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
         abilities: ['Mold Breaker (破格)'],
         defaultItem: 'Hearthflame Mask', defaultTera: 'Fire', defaultSpread: 'fast_atk',
@@ -936,35 +1169,35 @@
       {
         id: 'Incineroar', zh: '炽焰咆哮虎', dex: 727, types: ['Fire', 'Dark'], tier: 'standard',
         stats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 },
-        abilities: ['Intimidate (威吓)'],
-        defaultItem: 'Safety Goggles', defaultTera: 'Ghost', defaultSpread: 'mixed_support',
+        abilities: ['Blaze (猛火)', 'Intimidate (威吓 · 梦特性)'],
+        defaultAbilityIdx: 1, defaultItem: 'Safety Goggles', defaultTera: 'Ghost', defaultSpread: 'mixed_support',
         moves: ['Fake Out', 'Flare Blitz', 'Knock Off', 'Parting Shot', 'Will-O-Wisp', 'U-turn', 'Protect']
       },
       {
         id: 'Rillaboom', zh: '轰擂金刚猩', dex: 812, types: ['Grass'], tier: 'standard',
         stats: { hp: 100, atk: 125, def: 90, spa: 60, spd: 70, spe: 85 },
-        abilities: ['Grassy Surge (青草制造者)'],
-        defaultItem: 'Assault Vest', defaultTera: 'Fire', defaultSpread: 'bulky_atk',
+        abilities: ['Overgrow (茂盛)', 'Grassy Surge (青草制造者 · 梦特性)'],
+        defaultAbilityIdx: 1, defaultItem: 'Assault Vest', defaultTera: 'Fire', defaultSpread: 'bulky_atk',
         moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn', 'High Horsepower', 'Knock Off', 'Protect']
       },
       {
         id: 'Amoonguss', zh: '败露球菇', dex: 591, types: ['Grass', 'Poison'], tier: 'standard',
         stats: { hp: 114, atk: 85, def: 70, spa: 85, spd: 80, spe: 30 },
-        abilities: ['Regenerator (再生力)'],
+        abilities: ['Effect Spore (孢子)', 'Regenerator (再生力 · 梦特性)'],
         defaultItem: 'Rocky Helmet', defaultTera: 'Water', defaultSpread: 'phys_wall',
         moves: ['Spore', 'Rage Powder', 'Pollen Puff', 'Sludge Bomb', 'Protect']
       },
       {
         id: 'Farigiraf', zh: '奇麒麟', dex: 981, types: ['Normal', 'Psychic'], tier: 'standard',
         stats: { hp: 120, atk: 90, def: 70, spa: 110, spd: 70, spe: 60 },
-        abilities: ['Armor Tail (尾甲)'],
+        abilities: ['Cud Chew (反刍)', 'Armor Tail (尾甲)', 'Sap Sipper (食草 · 梦特性)'],
         defaultItem: 'Sitrus Berry', defaultTera: 'Fairy', defaultSpread: 'mixed_support',
         moves: ['Psychic', 'Hyper Voice', 'Trick Room', 'Helping Hand', 'Protect', 'Dazzling Gleam']
       },
       {
         id: 'Whimsicott', zh: '风妖精', dex: 547, types: ['Grass', 'Fairy'], tier: 'standard',
         stats: { hp: 60, atk: 67, def: 85, spa: 77, spd: 75, spe: 116 },
-        abilities: ['Prankster (恶作剧之心)'],
+        abilities: ['Prankster (恶作剧之心)', 'Infiltrator (穿透)', 'Chlorophyll (叶绿素 · 梦特性)'],
         defaultItem: 'Focus Sash', defaultTera: 'Ghost', defaultSpread: 'fast_spa',
         moves: ['Moonblast', 'Tailwind', 'Encore', 'Taunt', 'Helping Hand', 'Protect']
       },
@@ -978,14 +1211,14 @@
       {
         id: 'Pelipper', zh: '大嘴鸥', dex: 279, types: ['Water', 'Flying'], tier: 'standard',
         stats: { hp: 60, atk: 50, def: 100, spa: 95, spd: 70, spe: 65 },
-        abilities: ['Drizzle (降雨)'],
+        abilities: ['Keen Eye (锐利目光)', 'Drizzle (降雨)', 'Rain Dish (雨盘 · 梦特性)'],
         defaultItem: 'Focus Sash', defaultTera: 'Ghost', defaultSpread: 'fast_spa',
         moves: ['Weather Ball', 'Hurricane', 'Tailwind', 'Wide Guard', 'Protect', 'U-turn']
       },
       {
         id: 'Archaludon', zh: '铝钢桥龙', dex: 1018, types: ['Steel', 'Dragon'], tier: 'standard',
         stats: { hp: 90, atk: 105, def: 130, spa: 125, spd: 65, spe: 85 },
-        abilities: ['Stamina (持久力)', 'Stalwart (坚毅)'],
+        abilities: ['Stamina (持久力)', 'Sturdy (结实)', 'Stalwart (坚毅 · 梦特性)'],
         defaultItem: 'Assault Vest', defaultTera: 'Grass', defaultSpread: 'bulky_spa',
         moves: ['Electro Shot', 'Flash Cannon', 'Dragon Pulse', 'Body Press', 'Snarl', 'Protect']
       },
@@ -999,28 +1232,28 @@
       {
         id: 'Kingambit', zh: '仆刀将军', dex: 983, types: ['Dark', 'Steel'], tier: 'standard',
         stats: { hp: 100, atk: 135, def: 120, spa: 60, spd: 85, spe: 50 },
-        abilities: ['Supreme Overlord (大将)', 'Defiant (不服输)'],
+        abilities: ['Defiant (不服输)', 'Supreme Overlord (大将)', 'Pressure (压迫感 · 梦特性)'],
         defaultItem: 'Leftovers', defaultTera: 'Flying', defaultSpread: 'bulky_atk',
         moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Swords Dance', 'Protect']
       },
       {
         id: 'Dragapult', zh: '多龙巴鲁托', dex: 887, types: ['Dragon', 'Ghost'], tier: 'standard',
         stats: { hp: 88, atk: 120, def: 75, spa: 100, spd: 75, spe: 142 },
-        abilities: ['Clear Body (恒净之躯)', 'Infiltrator (穿透)'],
+        abilities: ['Clear Body (恒净之躯)', 'Infiltrator (穿透)', 'Cursed Body (诅咒之躯 · 梦特性)'],
         defaultItem: 'Choice Band', defaultTera: 'Ghost', defaultSpread: 'fast_atk',
         moves: ['Dragon Darts', 'Shadow Ball', 'U-turn', 'Sucker Punch', 'Will-O-Wisp', 'Protect']
       },
       {
         id: 'Dragonite', zh: '快龙', dex: 149, types: ['Dragon', 'Flying'], tier: 'standard',
         stats: { hp: 91, atk: 134, def: 95, spa: 100, spd: 100, spe: 80 },
-        abilities: ['Multiscale (多重鳞片)', 'Inner Focus (精神力)'],
+        abilities: ['Inner Focus (精神力)', 'Multiscale (多重鳞片 · 梦特性)'],
         defaultItem: 'Choice Band', defaultTera: 'Normal', defaultSpread: 'fast_atk',
         moves: ['Extreme Speed', 'Outrage', 'Earthquake', 'Dragon Dance', 'Roost', 'Protect']
       },
       {
         id: 'Sneasler', zh: '大纽拉', dex: 903, types: ['Fighting', 'Poison'], tier: 'standard',
         stats: { hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120 },
-        abilities: ['Unburden (轻装)'],
+        abilities: ['Pressure (压迫感)', 'Unburden (轻装)', 'Poison Touch (毒手 · 梦特性)'],
         defaultItem: 'Focus Sash', defaultTera: 'Dark', defaultSpread: 'fast_atk',
         moves: ['Dire Claw', 'Close Combat', 'Acrobatics', 'Fake Out', 'Protect', 'Swords Dance']
       },
@@ -1041,7 +1274,7 @@
       {
         id: 'Garchomp', zh: '烈咬陆鲨', dex: 445, types: ['Dragon', 'Ground'], tier: 'standard',
         stats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 },
-        abilities: ['Rough Skin (粗糙皮肤)', 'Sand Veil (沙隐)'],
+        abilities: ['Sand Veil (沙隐)', 'Rough Skin (粗糙皮肤 · 梦特性)'],
         defaultItem: 'Rocky Helmet', defaultTera: 'Ground', defaultSpread: 'fast_atk',
         moves: ['Earthquake', 'Outrage', 'Rock Slide', 'Stealth Rock', 'Swords Dance', 'Protect']
       },
@@ -1055,28 +1288,28 @@
       {
         id: 'Heatran', zh: '席多蓝恩', dex: 485, types: ['Fire', 'Steel'], tier: 'paradox_sub',
         stats: { hp: 91, atk: 90, def: 106, spa: 130, spd: 106, spe: 77 },
-        abilities: ['Flash Fire (引火)'],
+        abilities: ['Flash Fire (引火)', 'Flame Body (火焰之躯 · 梦特性)'],
         defaultItem: 'Leftovers', defaultTera: 'Grass', defaultSpread: 'bulky_spa',
         moves: ['Heat Wave', 'Flash Cannon', 'Earth Power', 'Stealth Rock', 'Protect']
       },
       {
         id: 'Politoed', zh: '蚊香蛙皇', dex: 186, types: ['Water'], tier: 'standard',
         stats: { hp: 90, atk: 75, def: 75, spa: 90, spd: 100, spe: 70 },
-        abilities: ['Drizzle (降雨)'],
+        abilities: ['Water Absorb (储水)', 'Damp (湿气)', 'Drizzle (降雨 · 梦特性)'],
         defaultItem: 'Sitrus Berry', defaultTera: 'Water', defaultSpread: 'phys_wall',
         moves: ['Weather Ball', 'Ice Beam', 'Helping Hand', 'Protect']
       },
       {
         id: 'Tapu Koko', zh: '卡璞·鸣鸣', dex: 785, types: ['Electric', 'Fairy'], tier: 'paradox_sub',
         stats: { hp: 70, atk: 115, def: 85, spa: 95, spd: 75, spe: 130 },
-        abilities: ['Electric Surge (电气制造者)'],
+        abilities: ['Electric Surge (电气制造者)', 'Telepathy (心灵感应 · 梦特性)'],
         defaultItem: 'Life Orb', defaultTera: 'Electric', defaultSpread: 'fast_spa',
         moves: ['Thunderbolt', 'Dazzling Gleam', 'Volt Switch', 'Protect', 'Taunt']
       },
       {
         id: 'Volcarona', zh: '火神蛾', dex: 637, types: ['Bug', 'Fire'], tier: 'standard',
         stats: { hp: 85, atk: 60, def: 65, spa: 135, spd: 105, spe: 100 },
-        abilities: ['Flame Body (火焰之躯)'],
+        abilities: ['Flame Body (火焰之躯)', 'Swarm (虫之预感 · 梦特性)'],
         defaultItem: 'Leftovers', defaultTera: 'Grass', defaultSpread: 'fast_spa',
         moves: ['Heat Wave', 'Flamethrower', 'Tailwind', 'Rage Powder', 'Protect']
       }
@@ -1212,6 +1445,7 @@
       formatId: 'vgc_reg_g',
       team: [null, null, null, null, null, null],
       activePickerSlot: null,
+      pickerTarget: 'team',
       pickerTab: 'all',
       pickerQuery: '',
       dexIndex: [],
@@ -1227,11 +1461,14 @@
       moveQuery: '',
       moveCatTab: 'all',
       activeItemSlot: null,
+      itemTarget: 'team',
+      calcCustomDef: null,
       itemQuery: '',
       itemCatTab: 'all',
       savedTeams: [],
       compareTeamId: null,
-      compareMetaId: ''
+      compareMetaId: '',
+      defMatrixMode: 'normal'
     };
 
     const RESTRICTED_SPECIES_IDS = new Set([
@@ -1309,6 +1546,16 @@
       return rows;
     }
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchPokeCsv(filename) {
       const urls = [
         `https://cdn.jsdelivr.net/gh/PokeAPI/pokeapi@master/data/v2/csv/${filename}`,
@@ -1316,7 +1563,7 @@
       ];
       for (const url of urls) {
         try {
-          const resp = await fetch(url);
+          const resp = await fetchWithTimeout(url, {}, 5500);
           if (resp.ok) {
             const txt = await resp.text();
             if (txt && txt.length > 50) return parseCsv(txt);
@@ -1362,6 +1609,30 @@
       const parts = slug.split('-');
       if (parts.length > 1) return `${baseZh} (${parts.slice(1).join('-')})`;
       return baseZh;
+    }
+
+    let abilityZhMap = {};
+    let abilityDbLoaded = false;
+    async function loadAllAbilityDatabase() {
+      if (abilityDbLoaded) return;
+      try {
+        const [abRows, abNameRows] = await Promise.all([
+          fetchPokeCsv('abilities.csv'),
+          fetchPokeCsv('ability_names.csv')
+        ]);
+        const zhHans = {}, zhHant = {}, en = {};
+        abNameRows.forEach(r => {
+          if (r.local_language_id === '12') zhHans[r.ability_id] = r.name;
+          else if (r.local_language_id === '4') zhHant[r.ability_id] = r.name;
+          else if (r.local_language_id === '9') en[r.ability_id] = r.name;
+        });
+        abRows.forEach(a => {
+          const enName = en[a.id] || titleCaseMove(a.identifier);
+          const zhName = zhHans[a.id] || zhHant[a.id] || enName;
+          abilityZhMap[a.identifier] = `${enName} (${zhName})`;
+        });
+        abilityDbLoaded = true;
+      } catch (e) {}
     }
 
     let moveDbLoaded = false;
@@ -1480,6 +1751,13 @@
         }).filter(Boolean);
 
         if (list.length > 900) {
+          // Auto-sync built-in POKEDEX artIds against exact pokemon.csv IDs
+          const slugToId = {};
+          list.forEach(item => { slugToId[item.slug] = item.artId; });
+          POKEDEX.forEach(p => {
+            const sl = (p.slug || p.id).toLowerCase();
+            if (slugToId[sl]) p.artId = slugToId[sl];
+          });
           state.dexIndex = list;
           state.dexLoaded = true;
           state.dexLoading = false;
@@ -1592,6 +1870,13 @@
               p.moves.push(enKey);
             }
           });
+          await loadAllAbilityDatabase();
+          if (Array.isArray(data.abilities) && data.abilities.length > p.abilities.length) {
+            p.abilities = data.abilities.map(a => {
+              const base = abilityZhMap[a.ability.name] || titleCaseMove(a.ability.name);
+              return a.is_hidden ? (base.includes('(') ? base.replace(/\)$/, ' · 梦特性)') : `${base} (梦特性)`) : base;
+            });
+          }
           p.fullMovesLoaded = true;
           return;
         }
@@ -1678,15 +1963,16 @@
         return existing;
       }
 
-      await loadAllMoveDatabase();
+      loadAllMoveDatabase();
+      loadAllAbilityDatabase();
 
       let data;
       try {
-        const resp = await fetch(`https://pokeapi.co/api/v2/pokemon/${entry.artId || entry.slug}`);
+        const resp = await fetchWithTimeout(`https://pokeapi.co/api/v2/pokemon/${entry.artId || entry.slug}`, {}, 6000);
         if (!resp.ok) throw new Error('无法获取宝可梦数据');
         data = await resp.json();
       } catch (restErr) {
-        throw new Error('网络请求失败，请检查网络连接');
+        throw new Error('网络请求超时或失败，请检查网络连接');
       }
 
       const types = data.types.map(t => titleCaseMove(t.type.name));
@@ -1699,7 +1985,10 @@
         if (st.stat.name === 'special-defense') stats.spd = st.base_stat;
         if (st.stat.name === 'speed') stats.spe = st.base_stat;
       });
-      const abilities = data.abilities.map(a => titleCaseMove(a.ability.name));
+      const abilities = data.abilities.map(a => {
+        const base = abilityZhMap[a.ability.name] || titleCaseMove(a.ability.name);
+        return a.is_hidden ? base.replace(/\)$/, ' · 梦特性)') + (base.includes('(') ? '' : ' (梦特性)') : base;
+      });
 
       const moveSet = new Set();
       const moveKeys = [];
@@ -1753,6 +2042,43 @@
     let radarChart = null;
     let toastTimer = null;
 
+
+    // ==========================================
+    // POKEMON ROLE CLASSIFICATION (轮转/干扰/核心/辅助)
+    // ==========================================
+    const KNOWN_PIVOTS = new Set(['Incineroar', 'Rillaboom', 'Landorus', 'Landorus-Therian', 'Pelipper', 'Tornadus']);
+    const DISRUPTION_MOVES = new Set(['Fake Out', 'Parting Shot', 'U-turn', 'Volt Switch', 'Flip Turn', 'Knock Off', 'Snarl', 'Will-O-Wisp', 'Taunt', 'Encore', 'Spore', 'Icy Wind', 'Electroweb', 'Thunder Wave']);
+
+    function getPokemonRole(m, p) {
+      const mvs = m.moves || [];
+      const hasPivotMove = mvs.some(mv => MOVES[mv]?.tags.includes('pivot'));
+      const hasFakeOut = mvs.includes('Fake Out');
+      const disruptCnt = mvs.filter(mv => DISRUPTION_MOVES.has(mv)).length;
+      const hasRedirection = mvs.some(mv => MOVES[mv]?.tags.includes('redirection'));
+      const hasSpeedCtrl = mvs.some(mv => MOVES[mv]?.tags.includes('tailwind') || MOVES[mv]?.tags.includes('trickroom'));
+      const hasHazardOrRemoval = mvs.some(mv => MOVES[mv]?.tags.includes('hazard') || MOVES[mv]?.tags.includes('removal'));
+
+      if (p.id === 'Incineroar' || (hasPivotMove && disruptCnt >= 2) || (hasFakeOut && disruptCnt >= 2)) {
+        return { id: 'pivot_disruptor', label: '轮转干扰手', cls: 'bg-orange-500/20 text-orange-300 border-orange-500/40' };
+      }
+      if (hasRedirection) {
+        return { id: 'redirection_support', label: '掩护辅助手', cls: 'bg-pink-500/20 text-pink-300 border-pink-500/40' };
+      }
+      if (hasSpeedCtrl && Math.max(p.stats.atk, p.stats.spa) < 120) {
+        return { id: 'speed_support', label: '控速辅助手', cls: 'bg-teal-500/20 text-teal-300 border-teal-500/40' };
+      }
+      if (hasHazardOrRemoval && Math.max(p.stats.def, p.stats.spd) >= 100) {
+        return { id: 'wall_utility', label: '联防工兵', cls: 'bg-sky-500/20 text-sky-300 border-sky-500/40' };
+      }
+      if (p.stats.spe <= 60 && Math.max(p.stats.atk, p.stats.spa) >= 115) {
+        return { id: 'tr_attacker', label: '空间重炮手', cls: 'bg-purple-500/20 text-purple-300 border-purple-500/40' };
+      }
+      if (Math.max(p.stats.atk, p.stats.spa) >= 110) {
+        return { id: 'core_attacker', label: '核心输出手', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' };
+      }
+      return { id: 'flex_support', label: '功能均衡位', cls: 'bg-slate-700/60 text-slate-300 border-slate-600' };
+    }
+
     function getPoke(id) {
       return POKEDEX.find(p => p.id === id);
     }
@@ -1802,7 +2128,7 @@
           totalScore: 0, grade: '--', summary: '请先添加宝可梦或导入示例队伍开始分析。',
           isLegal: false, dims: { def: 0, atk: 0, spd: 0, fmt: 0, syn: 0 },
           criticals: [{ title: '队伍为空', detail: '请在左侧选择至少 1 只宝可梦（完整竞技评估建议填满 6 只）。' }],
-          suggestions: [], strengths: [], defMatrix
+          suggestions: [], strengths: [], defMatrix, megaDefMatrix: defMatrix, teraDefMatrix: defMatrix
         };
       }
 
@@ -1814,24 +2140,25 @@
         fmtScore -= (6 - count) * 18;
         suggestions.push({
           title: `队伍人数未满 (${count}/6)`,
-          detail: '完整竞技队伍需要 6 只宝可梦以覆盖联防、选出博弈与备选对策，缺员会大幅拉低评分上限。'
+          detail: '还没满 6 只，少带一只就少很多轮转和选出空间，先把空位补齐再看。'
         });
       }
 
-      // Species Clause (each form treated as a distinct species)
+      // Species Clause: Mega & alternate forms belong to the SAME species (by National Dex)
       if (fmt.speciesClause) {
-        const seenForms = {};
+        const seenDex = {};
         activeMembers.forEach(m => {
           const p = getPoke(m.id);
-          if (seenForms[p.id]) {
+          const key = p.dex || p.id;
+          if (seenDex[key]) {
             isLegal = false;
             fmtScore -= 35;
             criticals.push({
-              title: `违反物种条款：${p.zh} 重复`,
-              detail: `${fmt.name} 禁止携带两只完全相同的宝可梦形态，请更换其中一只（不同形态视为不同种类）。`
+              title: `重复带了同一种宝可梦：${p.zh}`,
+              detail: `${fmt.name} 规定同图鉴编号的宝可梦只能带一只（换形态或 Mega 形态也算同一只），请把其中一只换掉。`
             });
           }
-          seenForms[p.id] = true;
+          seenDex[key] = p.zh;
         });
       }
 
@@ -1961,6 +2288,13 @@
         if (moveObjs.some(mv => mv.tags.includes('removal'))) removalUsers++;
       });
 
+      // Count roles across team
+      const roleCounts = { pivot_disruptor: 0, redirection_support: 0, speed_support: 0, core_attacker: 0, tr_attacker: 0 };
+      activeMembers.forEach(m => {
+        const r = getPokemonRole(m, getPoke(m.id));
+        if (roleCounts[r.id] !== undefined) roleCounts[r.id]++;
+      });
+
       if (fmt.isDoubles && count >= 4) {
         if (protectUsers <= 1) {
           fmtScore -= 25;
@@ -2017,18 +2351,44 @@
 
       fmtScore = Math.max(0, Math.min(100, fmtScore));
 
-      // 2. Defensive Synergy (Strict)
+      // 2. Layered Defensive Synergy: Normal + Mega + Tera-Flexible (1 Tera per battle)
+      const megaDefMatrix = {};
+      const teraDefMatrix = {};
+      TYPES.forEach(t => {
+        megaDefMatrix[t] = { weak: 0, resist: 0, immune: 0 };
+        teraDefMatrix[t] = { weak: 0, resist: 0, immune: 0, teraSaved: false };
+      });
+
       let frailCount = 0;
+      let megaCount = 0;
       activeMembers.forEach(m => {
         const p = getPoke(m.id);
         const bulk = p.stats.hp + p.stats.def + p.stats.spd;
         if (bulk < 210) frailCount++;
+        const megaState = getMemberMegaState(m, p);
+        if (megaState.isMega) megaCount++;
+
         TYPES.forEach(atkType => {
-          let eff = getEffectiveness(atkType, p.types);
-          if (atkType === 'Water' && m.ability.includes('Water Absorb')) eff = 0;
-          if (eff >= 2) defMatrix[atkType].weak++;
-          else if (eff === 0) defMatrix[atkType].immune++;
-          else if (eff <= 0.5) defMatrix[atkType].resist++;
+          const effNorm = getAbilityDefMultiplier(atkType, p, m.ability);
+          if (effNorm >= 2) defMatrix[atkType].weak++;
+          else if (effNorm === 0) defMatrix[atkType].immune++;
+          else if (effNorm <= 0.5) defMatrix[atkType].resist++;
+
+          const effMega = getAbilityDefMultiplier(atkType, { types: megaState.types }, megaState.ability);
+          if (effMega >= 2) megaDefMatrix[atkType].weak++;
+          else if (effMega === 0) megaDefMatrix[atkType].immune++;
+          else if (effMega <= 0.5) megaDefMatrix[atkType].resist++;
+
+          if (fmt.allowTera && m.tera && m.tera !== 'Stellar') {
+            const effTera = getAbilityDefMultiplier(atkType, { types: [m.tera] }, m.ability);
+            if (effTera <= 0.5) {
+              teraDefMatrix[atkType].teraSaved = true;
+              if (effTera === 0) teraDefMatrix[atkType].immune++;
+              else teraDefMatrix[atkType].resist++;
+            } else if (effTera >= 2) {
+              teraDefMatrix[atkType].weak++;
+            }
+          }
         });
       });
 
@@ -2076,7 +2436,31 @@
         });
       }
 
-      const defScore = Math.max(5, Math.min(100, Math.round((count / 6) * 76 - defPenalty + Math.min(20, defBonus))));
+      let teraFlexBonus = 0;
+      if (fmt.allowTera && count >= 4) {
+        const distinctTeras = new Set(activeMembers.map(m => m.tera).filter(Boolean));
+        const savedWeakTypes = TYPES.filter(t => defMatrix[t].weak >= 2 && (defMatrix[t].resist + defMatrix[t].immune) === 0 && teraDefMatrix[t].teraSaved);
+        if (savedWeakTypes.length > 0) {
+          teraFlexBonus += Math.min(8, savedWeakTypes.length * 3);
+          strengths.push({
+            title: `太晶联防能救场 (${savedWeakTypes.map(t => TYPE_ZH[t]).join('、')})`,
+            detail: `一局虽然只能太晶一次，但你的太晶属性分布刚好能帮队伍挡住【${savedWeakTypes.map(t => TYPE_ZH[t]).join('、')}】系的盲区，残局很灵活。`
+          });
+        }
+        if (distinctTeras.size >= 4) teraFlexBonus += 4;
+      }
+      let megaFixBonus = 0;
+      if (megaCount > 0) {
+        const megaSaved = TYPES.filter(t => defMatrix[t].weak >= 2 && (megaDefMatrix[t].resist + megaDefMatrix[t].immune) > (defMatrix[t].resist + defMatrix[t].immune));
+        if (megaSaved.length > 0) {
+          megaFixBonus = Math.min(6, megaSaved.length * 2);
+          strengths.push({
+            title: `Mega 进化补强联防`,
+            detail: `携带超进化石触发 Mega 后，队伍在【${megaSaved.map(t => TYPE_ZH[t]).join('、')}】系上的抗性明显更稳了。`
+          });
+        }
+      }
+      const defScore = Math.max(5, Math.min(100, Math.round((count / 6) * 74 - defPenalty + Math.min(20, defBonus) + teraFlexBonus + megaFixBonus)));
 
       // 3. Offensive Coverage & Phys/Spec Split (Strict)
       let physAttackers = 0;
@@ -2334,9 +2718,72 @@
         synScore += 7;
         strengths.push({ title: '晴天 + 古代活性联动', detail: '晴天可直接激活悖谬宝可梦的古代活性，省下驱劲能量道具位。' });
       }
+      // Niche & Advanced Ability Mechanics Coverage
+      const hasUnaware = activeMembers.some(m => m.ability.toLowerCase().includes('unaware'));
+      const hasMagicGuard = activeMembers.some(m => m.ability.toLowerCase().includes('magic guard'));
+      const hasMoldBreaker = activeMembers.some(m => /mold breaker|teravolt|turboblaze/i.test(m.ability));
+      const hasAntiPriority = activeMembers.some(m => /armor tail|dazzling|queenly majesty/i.test(m.ability));
+      const hasNeutralizingGas = activeMembers.some(m => m.ability.toLowerCase().includes('neutralizing gas'));
+      const hasGoodAsGold = activeMembers.some(m => m.ability.toLowerCase().includes('good as gold'));
+      const hasTintedLens = activeMembers.some(m => m.ability.toLowerCase().includes('tinted lens'));
+
+      if (hasUnaware) {
+        synScore += 5;
+        strengths.push({ title: '冷门机制：纯朴反强化核心', detail: '队内拥有【纯朴】特性，可无视对手剑舞/诡计/冥想强化，有效防止对手强化推队。' });
+      }
+      if (hasMagicGuard && fmt.is6v6) {
+        synScore += 5;
+        strengths.push({ title: '冷门机制：魔法防守免钉免反伤', detail: '【魔法防守】免疫隐形岩、撒菱与生命宝珠反伤，在 6v6 消耗战中优势极大。' });
+      }
+      if (hasMoldBreaker) {
+        synScore += 4;
+        strengths.push({ title: '冷门机制：破格穿透', detail: '【破格】可无视对手飘浮、储水、结实与多重鳞片，稳定击穿常规联防盲区。' });
+      }
+      if (hasAntiPriority && fmt.isDoubles) {
+        synScore += 6;
+        strengths.push({ title: '双打先制封锁 (尾甲/鲜艳之躯)', detail: '可保护全队免疫击掌奇袭、神速、水流喷射与迅雷等高威胁先制招式。' });
+      }
+      if (hasGoodAsGold) {
+        synScore += 5;
+        strengths.push({ title: '黄金之躯抗干扰', detail: '免疫所有变化招式（蘑菇孢子、挑衅、清除浓雾、抛下狠话等），保护队伍战术轴。' });
+      }
+      if (hasTintedLens) {
+        synScore += 4;
+        strengths.push({ title: '冷门机制：有色眼镜破防', detail: '【有色眼镜】使效果不佳的招式伤害翻倍，大幅降低对手换防抗性位的收益。' });
+      }
+      if (hasNeutralizingGas && (hasElectricTerrain || hasGrassyTerrain || hasSun || hasRain || activeMembers.some(m => m.ability.includes('Intimidate')))) {
+        synScore -= 10;
+        suggestions.push({
+          title: '特性冲突警告：化学变化气体会关闭队友特性',
+          detail: '队内存在【化学变化气体】，上场时会同时屏蔽队友的威吓/天气/场地特性，双打站位需特别注意轮换顺序。'
+        });
+      }
+
+      // Role-aware Pivot & Disruption synergy
+      activeMembers.forEach(m => {
+        const p = getPoke(m.id);
+        const role = getPokemonRole(m, p);
+        if (role.id === 'pivot_disruptor') {
+          const hasKnockOrSnarl = m.moves.includes('Knock Off') || m.moves.includes('Snarl') || m.moves.includes('Will-O-Wisp');
+          const hasPivot = m.moves.some(mv => MOVES[mv]?.tags.includes('pivot'));
+          if (hasKnockOrSnarl && hasPivot) {
+            synScore += 4;
+            strengths.push({
+              title: `定位精准：${p.zh} (轮转干扰轴)`,
+              detail: `${p.zh} 兼具轮转与干扰技能（击掌/拍落/大声咆哮/抛下狠话），无需强行带守住即可最大化团队轮转价值。`
+            });
+          } else if (!hasKnockOrSnarl) {
+            suggestions.push({
+              title: `【定位技能建议】${p.zh} 建议补充干扰招式`,
+              detail: `作为轮转干扰位，${p.zh} 可将多余输出招式替换为【拍落】、【大声咆哮】或【鬼火】以强化削弱与控场能力。`
+            });
+          }
+        }
+      });
+
       if (fmt.isDoubles && activeMembers.some(m => m.ability.includes('Intimidate'))) {
         synScore += 5;
-        strengths.push({ title: '威吓轮转减伤', detail: '队内拥有【威吓】特性宝可梦，能有效削弱敌方物攻输出并配合折返技能反复轮转。' });
+        strengths.push({ title: '威吓轮转减伤', detail: '带了威吓手，开局能压对面物攻手的伤害，配合轮转很好用。' });
       }
 
       synScore = Math.max(5, Math.min(100, synScore));
@@ -2365,6 +2812,9 @@
         // Specific Move Swap suggestions (missing Protect on non-Choice/non-AV Doubles mons)
         if (fmt.isDoubles) {
           const needProtectMons = activeMembers.filter(m => {
+            const p = getPoke(m.id);
+            const role = getPokemonRole(m, p);
+            if (role.id === 'pivot_disruptor' || role.id === 'redirection_support') return false;
             const isLocked = ['Assault Vest', 'Choice Specs', 'Choice Band', 'Choice Scarf'].includes(m.item);
             const hasProt = m.moves.some(mv => MOVES[mv]?.tags.includes('protect'));
             return !isLocked && !hasProt;
@@ -2422,11 +2872,11 @@
       if (count < 6) totalScore = Math.min(totalScore, Math.round((count / 6) * 85));
 
       let grade = 'D';
-      let summary = '队伍存在多处明显短板或规则冲突，实战容错率较低，建议优先处理下方红/黄项。';
-      if (totalScore >= 88 && isLegal) { grade = 'S'; summary = '一线大赛级构筑！联防、打击面、控速与道具协同均达到高分段水准。'; }
-      else if (totalScore >= 75 && isLegal) { grade = 'A'; summary = '强度优秀的实战阵容，整体框架完整，针对性微调细节即可冲击更高分段。'; }
-      else if (totalScore >= 60) { grade = 'B'; summary = '具备基础作战思路，但在联防抗性、控速轴或道具协同上仍有明显提升空间。'; }
-      else if (totalScore >= 45) { grade = 'C'; summary = '构筑存在较多短板或属性盲点，遇到主流队伍容易被针对突破。'; }
+      let summary = '这队目前硬伤有点多（或者有规则冲突），先按下面的提示把红黄项改顺。';
+      if (totalScore >= 88 && isLegal) { grade = 'S'; summary = '非常扎实的实战阵容，联防、打击面和控速节奏都很到位，可以直接拿去打排位。'; }
+      else if (totalScore >= 75 && isLegal) { grade = 'A'; summary = '底子不错，把几处联防缺口或控速细节抠一抠，上分基本稳了。'; }
+      else if (totalScore >= 60) { grade = 'B'; summary = '思路是对的，但有几处短板比较吃亏，打主流队容易被针对。'; }
+      else if (totalScore >= 45) { grade = 'C'; summary = '这套目前漏洞偏多，遇到常见热门体系会很难受，建议按下面先补齐。'; }
 
       return {
         totalScore,
@@ -2437,7 +2887,9 @@
         criticals,
         suggestions,
         strengths,
-        defMatrix
+        defMatrix,
+        megaDefMatrix,
+        teraDefMatrix
       };
     }
 
@@ -2502,6 +2954,7 @@
         }
 
         const p = getPoke(member.id);
+        const old_ms = getMemberMegaState(member, p).isMega;
         const tierBadge = p.tier === 'restricted'
           ? '<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 border border-amber-500/30">一级神</span>'
           : p.tier === 'mega'
@@ -2514,9 +2967,11 @@
           `<option value="${t}" ${member.tera === t ? 'selected' : ''}>太晶：${TYPE_ZH[t]}</option>`
         ).join('');
 
-        const abilityOptions = p.abilities.map(ab =>
-          `<option value="${ab}" ${member.ability === ab ? 'selected' : ''}>${ab}</option>`
-        ).join('');
+        const abPrefix = (member.ability || '').split(' (')[0].toLowerCase();
+        const abilityOptions = p.abilities.map(ab => {
+          const isSel = member.ability === ab || ab.split(' (')[0].toLowerCase() === abPrefix;
+          return `<option value="${ab}" ${isSel ? 'selected' : ''}>${ab}</option>`;
+        }).join('');
 
         const itemObj = ITEMS.find(it => it.id === member.item);
         const itemLabel = member.item ? (itemObj ? itemObj.zh : member.item) : '无携带道具';
@@ -2537,18 +2992,19 @@
         }).join('');
 
         return `
-          <div class="glass-card flex flex-col justify-between rounded-2xl p-4 transition hover:border-slate-600">
+          <div class="glass-card card-animate group relative flex flex-col justify-between overflow-hidden rounded-3xl p-4 transition-all duration-200 hover:-translate-y-1 hover:border-amber-400/70">
+            <div class="absolute inset-x-0 top-0 h-1.5" style="background: linear-gradient(90deg, ${TYPE_COLOR[p.types[0]]}, ${TYPE_COLOR[p.types[1] || p.types[0]]});"></div>
             <!-- Card Header -->
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3">
                 <div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-800/80 p-1">
-                  <img src="${getSpriteUrl(p)}" alt="${p.zh}" class="h-full w-full object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <img src="${getSpriteUrl(p)}" data-artid="${p.artId || p.dex}" alt="${p.zh}" class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/'+(this.dataset.artid||'')+'.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
                   <div class="hidden h-full w-full items-center justify-center rounded-lg text-xs font-bold text-white" style="background:${TYPE_COLOR[p.types[0]]}">${p.zh.slice(0,2)}</div>
                 </div>
                 <div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-change-slot="${idx}" class="text-left text-sm font-bold text-white hover:text-indigo-300 transition">${p.zh}</button>
-                    ${tierBadge}
+                    ${tierBadge}${old_ms ? `<span class="rounded border border-fuchsia-400/50 bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-fuchsia-200">可Mega</span>` : ""}<span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${getPokemonRole(member, p).cls}">${getPokemonRole(member, p).label}</span>
                   </div>
                   <div class="mt-1 flex items-center gap-1">
                     ${p.types.map(t => typeBadge(t, true)).join('')}
@@ -2788,11 +3244,18 @@
       });
       sugList.innerHTML = cards.join('');
 
-      // 18-Type Matrix
+      // 18-Type Matrix Mode Tabs & Grid
+      document.querySelectorAll('[data-def-mode]').forEach(btn => {
+        const active = btn.dataset.defMode === state.defMatrixMode;
+        btn.className = `rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${active ? 'bg-amber-400 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-800'}`;
+      });
       const matrixEl = document.getElementById('type-matrix');
       matrixEl.innerHTML = TYPES.map(t => {
-        const d = res.defMatrix[t];
+        const dBase = res.defMatrix[t];
+        const dMode = state.defMatrixMode === 'mega' ? res.megaDefMatrix[t] : (state.defMatrixMode === 'tera' ? res.teraDefMatrix[t] : dBase);
+        const d = dMode || dBase;
         const resTotal = d.resist + d.immune;
+        const teraTag = (state.defMatrixMode === 'tera' && dBase.weak >= 2 && res.teraDefMatrix[t]?.teraSaved) ? '<span class="ml-0.5 text-[9px] text-cyan-300">★太晶可挡</span>' : '';
         let boxBorder = 'border-slate-800 bg-slate-900/70';
         if (d.weak >= 3 && resTotal <= 1) boxBorder = 'border-rose-500/60 bg-rose-950/40';
         else if (resTotal >= 2 && d.weak <= 1) boxBorder = 'border-emerald-500/40 bg-emerald-950/25';
@@ -2801,7 +3264,7 @@
           <div class="rounded-xl border p-2.5 text-center ${boxBorder}">
             <div class="mb-1.5 flex items-center justify-center gap-1">
               ${typeBadge(t, true)}
-              ${d.covered ? '<span title="我方有2倍克制招式" class="h-2 w-2 rounded-full bg-amber-400"></span>' : ''}
+              ${dBase.covered ? '<span title="我方有2倍克制招式" class="h-2 w-2 rounded-full bg-amber-400"></span>' : ''}${teraTag}
             </div>
             <div class="flex justify-around text-[11px]">
               <span class="${d.weak >= 3 ? 'font-bold text-rose-400' : 'text-slate-400'}">弱 ${d.weak}</span>
@@ -2969,8 +3432,7 @@
         const defChecks = active.filter(m => {
           const p = getPoke(m.id);
           return th.atkTypes.every(at => {
-            let eff = getEffectiveness(at, p.types);
-            if (at === 'Water' && m.ability.includes('Water Absorb')) eff = 0;
+            const eff = getAbilityDefMultiplier(at, p, m.ability);
             return eff <= 0.5;
           });
         }).map(m => getPoke(m.id).zh);
@@ -3303,18 +3765,436 @@
       showToast(`成功导入 ${importedCount} 只宝可梦！`, 'success');
     }
 
+
+    // ==========================================
+    // LV.50 DAMAGE CALCULATOR & KO SIMULATOR
+    // ==========================================
+    const CALC_DEFENDERS = [
+      { id: 'Incineroar_sp', name: '炽焰咆哮虎 (252HP/140特防 慎重)', baseId: 'Incineroar', types: ['Fire', 'Dark'], stats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 }, evs: { hp: 252, def: 116, spd: 140 }, nature: 'Careful', item: 'Safety Goggles', ability: 'Intimidate (威吓 · 梦特性)', abilities: ['Blaze (猛火)', 'Intimidate (威吓 · 梦特性)'] },
+      { id: 'Calyrex-Shadow', name: '蕾冠王-骑黑马 (4HP 极速披带)', baseId: 'Calyrex-Shadow', types: ['Psychic', 'Ghost'], stats: { hp: 100, atk: 85, def: 80, spa: 165, spd: 100, spe: 150 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Timid', item: 'Focus Sash', ability: 'As One' },
+      { id: 'Miraidon', name: '密勒顿 (4HP 极速眼镜)', baseId: 'Miraidon', types: ['Electric', 'Dragon'], stats: { hp: 100, atk: 85, def: 100, spa: 135, spd: 115, spe: 135 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Timid', item: 'Choice Specs', ability: 'Hadron Engine' },
+      { id: 'Calyrex-Ice', name: '蕾冠王-骑白马 (252HP 空间耐久)', baseId: 'Calyrex-Ice', types: ['Psychic', 'Ice'], stats: { hp: 100, atk: 165, def: 150, spa: 85, spd: 130, spe: 50 }, evs: { hp: 252, def: 4, spd: 0 }, nature: 'Brave', item: 'Clear Amulet', ability: 'As One' },
+      { id: 'Iron Hands', name: '铁臂膀 (252HP 突击背心)', baseId: 'Iron Hands', types: ['Fighting', 'Electric'], stats: { hp: 154, atk: 140, def: 108, spa: 50, spd: 68, spe: 50 }, evs: { hp: 252, def: 0, spd: 4 }, nature: 'Adamant', item: 'Assault Vest', ability: 'Quark Drive' },
+      { id: 'Urshifu-Rapid-Strike', name: '武道熊师-连击 (4HP 极速)', baseId: 'Urshifu-Rapid-Strike', types: ['Fighting', 'Water'], stats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Jolly', item: 'Mystic Water', ability: 'Unseen Fist' },
+      { id: 'Flutter Mane', name: '振翼发 (4HP 极速脆皮)', baseId: 'Flutter Mane', types: ['Ghost', 'Fairy'], stats: { hp: 55, atk: 55, def: 55, spa: 135, spd: 135, spe: 135 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Timid', item: 'Booster Energy', ability: 'Protosynthesis' },
+      { id: 'Amoonguss', name: '败露球菇 (252HP/252物防 大胆)', baseId: 'Amoonguss', types: ['Grass', 'Poison'], stats: { hp: 114, atk: 85, def: 70, spa: 85, spd: 80, spe: 30 }, evs: { hp: 252, def: 252, spd: 4 }, nature: 'Bold', item: 'Rocky Helmet', ability: 'Regenerator (再生力 · 梦特性)', abilities: ['Effect Spore (孢子)', 'Regenerator (再生力 · 梦特性)'] },
+      { id: 'Rillaboom', name: '轰擂金刚猩 (252HP 突击背心)', baseId: 'Rillaboom', types: ['Grass'], stats: { hp: 100, atk: 125, def: 90, spa: 60, spd: 70, spe: 85 }, evs: { hp: 252, def: 4, spd: 0 }, nature: 'Adamant', item: 'Assault Vest', ability: 'Grassy Surge (青草制造者 · 梦特性)', abilities: ['Overgrow (茂盛)', 'Grassy Surge (青草制造者 · 梦特性)'] },
+      { id: 'Archaludon', name: '铝钢桥龙 (252HP 突击背心)', baseId: 'Archaludon', types: ['Steel', 'Dragon'], stats: { hp: 90, atk: 105, def: 130, spa: 125, spd: 65, spe: 85 }, evs: { hp: 252, def: 0, spd: 4 }, nature: 'Modest', item: 'Assault Vest', ability: 'Stamina (持久力)', abilities: ['Stamina (持久力)', 'Sturdy (结实)', 'Stalwart (坚毅 · 梦特性)'] },
+      { id: 'Gholdengo', name: '赛富豪 (4HP 极速特攻)', baseId: 'Gholdengo', types: ['Steel', 'Ghost'], stats: { hp: 87, atk: 60, def: 95, spa: 133, spd: 91, spe: 84 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Timid', item: 'Choice Specs', ability: 'Good as Gold' },
+      { id: 'Dondozo', name: '吃吼霸 (252HP/252物防 纯朴)', baseId: 'Dondozo', types: ['Water'], stats: { hp: 150, atk: 100, def: 115, spa: 65, spd: 65, spe: 35 }, evs: { hp: 252, def: 252, spd: 4 }, nature: 'Impish', item: 'Leftovers', ability: 'Unaware (纯朴)', abilities: ['Unaware (纯朴)', 'Oblivious (迟钝)', 'Water Veil (水幕 · 梦特性)'] },
+      { id: 'Kingambit', name: '仆刀将军 (252HP 耐久物攻)', baseId: 'Kingambit', types: ['Dark', 'Steel'], stats: { hp: 100, atk: 135, def: 120, spa: 60, spd: 85, spe: 50 }, evs: { hp: 252, def: 4, spd: 0 }, nature: 'Adamant', item: 'Leftovers', ability: 'Supreme Overlord (大将)', abilities: ['Defiant (不服输)', 'Supreme Overlord (大将)', 'Pressure (压迫感 · 梦特性)'] },
+      { id: 'Great Tusk', name: '雄伟牙 (4HP 极速物攻)', baseId: 'Great Tusk', types: ['Ground', 'Fighting'], stats: { hp: 115, atk: 131, def: 131, spa: 53, spd: 53, spe: 87 }, evs: { hp: 4, def: 0, spd: 0 }, nature: 'Jolly', item: 'Heavy-Duty Boots', ability: 'Protosynthesis' }
+    ];
+
+    const ALWAYS_CRIT_MOVES = new Set(['Surging Strikes', 'Wicked Blow', 'Frost Breath', 'Storm Throw', 'Flower Trick', 'Zippy Zap']);
+    const HIGH_CRIT_MOVES = new Set(['Stone Edge', 'Shadow Claw', 'Night Slash', 'Psycho Cut', 'Leaf Blade', 'Cross Chop', 'Razor Leaf', 'Slash', 'Drill Run', 'Crabhammer', 'Snipe Shot', 'Ivy Cudgel', 'Aqua Cutter', 'Air Cutter', 'Aeroblast']);
+
+    function getCritInfo(mvName, atkMember, defObj, forceCrit) {
+      const defAb = (defObj.ability || '').toLowerCase();
+      if (defAb.includes('battle armor') || defAb.includes('shell armor')) {
+        return { stage: 0, pct: '0%', label: '硬壳防会心 (0%)', isCrit: false };
+      }
+      let stage = 0;
+      if (ALWAYS_CRIT_MOVES.has(mvName)) stage = 3;
+      else if (HIGH_CRIT_MOVES.has(mvName)) stage += 1;
+      if (atkMember.item === 'Scope Lens' || atkMember.item === 'Razor Claw') stage += 1;
+      if ((atkMember.ability || '').toLowerCase().includes('super luck')) stage += 1;
+      stage = Math.min(3, stage);
+      const rates = ['4.17%', '12.5%', '50%', '100%'];
+      const isCrit = forceCrit || stage >= 3;
+      const label = stage >= 3 ? '必定会心 (100%)' : `会心率 ${rates[stage]}`;
+      return { stage, pct: rates[stage], label, isCrit };
+    }
+
+    function applyStatStage(val, stage) {
+      if (!stage) return val;
+      return stage > 0 ? Math.floor(val * (2 + stage) / 2) : Math.floor(val * 2 / (2 - stage));
+    }
+
+    function calcMoveDamageRolls(atkMember, atkPoke, mvName, defObj, options) {
+      const mv = MOVES[mvName];
+      if (!mv || mv.cat === 'Status' || mv.pwr <= 0) return null;
+
+      const isPhys = mv.cat === 'Physical';
+      let pwr = mv.pwr;
+      const rawAtkAb = (atkMember.ability || '').toLowerCase();
+      const rawDefAb = (defObj.ability || '').toLowerCase();
+      const gasActive = rawAtkAb.includes('neutralizing gas') || rawDefAb.includes('neutralizing gas');
+      const atkAb = gasActive ? '' : rawAtkAb;
+      const defAb = gasActive ? '' : rawDefAb;
+      const ignoreDefAb = atkAb.includes('mold breaker') || atkAb.includes('teravolt') || atkAb.includes('turboblaze');
+
+      const BULLET_MOVES = new Set(['Shadow Ball', 'Sludge Bomb', 'Energy Ball', 'Aura Sphere', 'Focus Blast', 'Pollen Puff', 'Weather Ball', 'Electro Ball', 'Gyro Ball', 'Seed Bomb', 'Pyro Ball', 'Rock Blast', 'Acid Spray', 'Mud Bomb', 'Octazooka', 'Zap Cannon']);
+      const SOUND_MOVES = new Set(['Hyper Voice', 'Boomburst', 'Snarl', 'Overdrive', 'Bug Buzz', 'Torch Song', 'Alluring Voice', 'Psychic Noise', 'Relic Song', 'Disarming Voice', 'Echoed Voice', 'Round', 'Uproar']);
+      const WIND_MOVES = new Set(['Bleakwind Storm', 'Hurricane', 'Icy Wind', 'Heat Wave', 'Air Cutter', 'Blizzard', 'Twister', 'Gust', 'Fairy Wind', 'Sandsear Storm', 'Wildbolt Storm', 'Springtide Storm']);
+
+      if (atkAb.includes('technician') && pwr <= 60) pwr = Math.floor(pwr * 1.5);
+      if (atkAb.includes('sheer force')) pwr = Math.floor(pwr * 1.3);
+      if (atkAb.includes('punk rock') && SOUND_MOVES.has(mvName)) pwr = Math.floor(pwr * 1.3);
+      let mvType = mv.type;
+      if (atkAb.includes('aerilate') && mvType === 'Normal') { mvType = 'Flying'; pwr = Math.floor(pwr * 1.2); }
+      if (atkAb.includes('pixilate') && mvType === 'Normal') { mvType = 'Fairy'; pwr = Math.floor(pwr * 1.2); }
+      if (atkAb.includes('refrigerate') && mvType === 'Normal') { mvType = 'Ice'; pwr = Math.floor(pwr * 1.2); }
+      if (atkAb.includes('water bubble') && mvType === 'Water') pwr = Math.floor(pwr * 2.0);
+
+      const activeDefTypes = options.defTera ? [options.defTera] : defObj.types;
+      const isGrounded = !activeDefTypes.includes('Flying') && (ignoreDefAb || !defAb.includes('levitate'));
+
+      // Priority-blocking abilities (Armor Tail / Dazzling / Queenly Majesty) & Psychic Terrain
+      const isPriorityMove = mv.tags.includes('priority') || atkAb.includes('prankster');
+      if (!ignoreDefAb && (defAb.includes('armor tail') || defAb.includes('dazzling') || defAb.includes('queenly majesty')) && isPriorityMove) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '先制封锁', verdict: '受击方特性免疫先制招式 (0x)' };
+      }
+      if (options.terrain === 'psychic' && isGrounded && isPriorityMove) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '精神场地拦截', verdict: '精神场地免疫先制招式 (0x)' };
+      }
+
+      // Bulletproof / Soundproof / Wind Rider
+      if (!ignoreDefAb && defAb.includes('bulletproof') && BULLET_MOVES.has(mvName)) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '防弹免疫', verdict: '防弹特性免疫球/弹类招式 (0x)' };
+      }
+      if (!ignoreDefAb && defAb.includes('soundproof') && SOUND_MOVES.has(mvName)) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '隔音免疫', verdict: '隔音特性免疫声音招式 (0x)' };
+      }
+      if (!ignoreDefAb && (defAb.includes('wind rider') || defAb.includes('wind power')) && WIND_MOVES.has(mvName)) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '乘风免疫', verdict: '乘风特性免疫风系招式 (0x)' };
+      }
+
+      // Harsh Sun blocks Water; Heavy Rain blocks Fire
+      if (options.weather === 'harsh_sun' && mvType === 'Water') {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '-', verdict: '大日照蒸发水系招式 (0x)' };
+      }
+      if (options.weather === 'heavy_rain' && mvType === 'Fire') {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, critLabel: '-', verdict: '大雨熄灭火系招式 (0x)' };
+      }
+
+      const crit = getCritInfo(mvName, atkMember, { ability: defAb }, options.forceCrit);
+      const isUnawareDef = defAb.includes('unaware') && !ignoreDefAb;
+
+      // Stat stages (Crit ignores negative Atk/SpA and positive Def/SpD)
+      let atkStage = isPhys ? options.atkStage : options.spaStage;
+      let defStage = isPhys ? options.defStage : options.spdStage;
+      if (isUnawareDef) atkStage = 0;
+      if (crit.isCrit) {
+        if (atkStage < 0) atkStage = 0;
+        if (defStage > 0) defStage = 0;
+      }
+
+      let atkStat = isPhys
+        ? calcLv50Stat(atkPoke.stats.atk, atkMember.evs.atk, 'atk', atkMember.nature)
+        : calcLv50Stat(atkPoke.stats.spa, atkMember.evs.spa, 'spa', atkMember.nature);
+      atkStat = applyStatStage(atkStat, atkStage);
+
+      if (isPhys && atkMember.item === 'Choice Band') atkStat = Math.floor(atkStat * 1.5);
+      if (!isPhys && atkMember.item === 'Choice Specs') atkStat = Math.floor(atkStat * 1.5);
+      if (!isPhys && atkAb.includes('hadron engine') && options.terrain === 'electric') atkStat = Math.floor(atkStat * 1.333);
+      if (isPhys && atkAb.includes('orichalcum pulse') && (options.weather === 'sun' || options.weather === 'harsh_sun')) atkStat = Math.floor(atkStat * 1.333);
+      if (atkAb.includes('intrepid sword') && isPhys) atkStat = Math.floor(atkStat * 1.5);
+      if (atkAb.includes('huge power') && isPhys) atkStat = atkStat * 2;
+
+      let defStat = isPhys
+        ? calcLv50Stat(defObj.stats.def, defObj.evs.def || 0, 'def', defObj.nature)
+        : calcLv50Stat(defObj.stats.spd, defObj.evs.spd || 0, 'spd', defObj.nature);
+      defStat = applyStatStage(defStat, defStage);
+
+      if (!isPhys && defObj.item === 'Assault Vest') defStat = Math.floor(defStat * 1.5);
+      if (defObj.item === 'Eviolite') defStat = Math.floor(defStat * 1.5);
+      if (options.weather === 'sand' && !isPhys && activeDefTypes.includes('Rock')) defStat = Math.floor(defStat * 1.5);
+      if (options.weather === 'snow' && isPhys && activeDefTypes.includes('Ice')) defStat = Math.floor(defStat * 1.5);
+      if (isPhys && atkAb.includes('sword of ruin')) defStat = Math.floor(defStat * 0.75);
+      if (!isPhys && atkAb.includes('beads of ruin')) defStat = Math.floor(defStat * 0.75);
+      if (isPhys && defAb.includes('tablets of ruin')) atkStat = Math.floor(atkStat * 0.75);
+      if (!isPhys && defAb.includes('vessel of ruin')) atkStat = Math.floor(atkStat * 0.75);
+      if (isPhys && !ignoreDefAb && defAb.includes('fur coat')) defStat = defStat * 2;
+
+      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs.hp || 0, 'hp', defObj.nature);
+
+      let base = Math.floor(Math.floor(Math.floor(2 * 50 / 5 + 2) * pwr * atkStat / Math.max(1, defStat)) / 50) + 2;
+
+      if (options.isDoubles && mv.tags.includes('spread')) {
+        base = Math.floor(base * 0.75);
+      }
+
+      // Weather modifiers
+      if (options.weather === 'sun' || options.weather === 'harsh_sun') {
+        if (mvType === 'Fire') base = Math.floor(base * 1.5);
+        else if (mvType === 'Water') base = Math.floor(base * 0.5);
+      } else if (options.weather === 'rain' || options.weather === 'heavy_rain') {
+        if (mvType === 'Water') base = Math.floor(base * 1.5);
+        else if (mvType === 'Fire') base = Math.floor(base * 0.5);
+      }
+
+      // Terrain modifiers
+      if (options.terrain === 'electric' && mvType === 'Electric') base = Math.floor(base * 1.3);
+      if (options.terrain === 'grassy' && mvType === 'Grass') base = Math.floor(base * 1.3);
+      if (options.terrain === 'grassy' && isGrounded && mvName === 'Earthquake') base = Math.floor(base * 0.5);
+      if (options.terrain === 'psychic' && mvType === 'Psychic') base = Math.floor(base * 1.3);
+      if (options.terrain === 'misty' && isGrounded && mvType === 'Dragon') base = Math.floor(base * 0.5);
+
+      // Effectiveness + Strong Winds (Delta Stream)
+      let eff = getAbilityDefMultiplier(mvType, { types: activeDefTypes }, defObj.ability, atkMember.ability);
+      if (options.weather === 'strong_winds' && activeDefTypes.includes('Flying') && ['Electric', 'Ice', 'Rock'].includes(mvType)) {
+        // Strong winds removes Flying's 2x weakness to Electric/Ice/Rock
+        const otherTypes = activeDefTypes.filter(t => t !== 'Flying');
+        eff = otherTypes.length ? getEffectiveness(mvType, otherTypes) : 1;
+      }
+      if (eff === 0) {
+        return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp, eff: 0, mvType, critLabel: crit.label, verdict: '免疫无效 (0x)' };
+      }
+
+      // Critical Hit x1.5
+      if (crit.isCrit) {
+        base = Math.floor(base * 1.5);
+      }
+
+      // STAB
+      const isOrigStab = atkPoke.types.includes(mvType);
+      const isTeraStab = options.atkTera && atkMember.tera === mvType;
+      let stab = 1;
+      if (isOrigStab && isTeraStab) stab = atkAb.includes('adaptability') ? 2.25 : 2.0;
+      else if (isOrigStab || isTeraStab) stab = atkAb.includes('adaptability') ? 2.0 : 1.5;
+
+      const tinted = (atkAb.includes('tinted lens') && eff < 1) ? 2 : 1;
+      let itemMult = 1;
+      if (atkMember.item === 'Life Orb') itemMult = 1.3;
+      else if (atkMember.item === 'Expert Belt' && eff >= 2) itemMult = 1.2;
+      else if (atkMember.item === 'Mystic Water' && mvType === 'Water') itemMult = 1.2;
+      else if (atkMember.item === 'Miracle Seed' && mvType === 'Grass') itemMult = 1.2;
+
+      // Defender damage-reduction/amplification abilities (Ice Scales, Fluffy, Multiscale, Heatproof, Water Bubble, Punk Rock)
+      let defAbMult = 1;
+      if (!ignoreDefAb) {
+        if (!isPhys && defAb.includes('ice scales')) defAbMult *= 0.5;
+        if (isPhys && defAb.includes('fluffy')) defAbMult *= 0.5;
+        if (mvType === 'Fire' && defAb.includes('fluffy')) defAbMult *= 2.0;
+        if (mvType === 'Fire' && (defAb.includes('heatproof') || defAb.includes('water bubble'))) defAbMult *= 0.5;
+        if (mvType === 'Fire' && defAb.includes('dry skin')) defAbMult *= 1.25;
+        if (defAb.includes('punk rock') && SOUND_MOVES.has(mvName)) defAbMult *= 0.5;
+        if (defAb.includes('multiscale') || defAb.includes('shadow shield') || defAb.includes('tera shell')) defAbMult *= 0.5;
+      }
+
+      const rolls = [];
+      for (let r = 85; r <= 100; r++) {
+        let d = Math.floor(base * (r / 100));
+        d = Math.floor(d * stab);
+        d = Math.floor(d * eff * tinted);
+        d = Math.floor(d * itemMult * defAbMult);
+        rolls.push(Math.max(1, d));
+      }
+
+      const minDmg = rolls[0];
+      const maxDmg = rolls[15];
+      const minPct = Number(((minDmg / defHp) * 100).toFixed(1));
+      const maxPct = Number(((maxDmg / defHp) * 100).toFixed(1));
+      const koRolls = rolls.filter(d => d >= defHp).length;
+
+      let verdict = '';
+      if (koRolls === 16) verdict = '确定一击必杀 (100% OHKO)';
+      else if (koRolls > 0) verdict = `乱数一击必杀 (${((koRolls / 16) * 100).toFixed(1)}% OHKO)`;
+      else if (minDmg * 2 >= defHp) verdict = '确定二击必杀 (Guaranteed 2HKO)';
+      else if (maxDmg * 2 >= defHp) verdict = '乱数二击必杀 (Possible 2HKO)';
+      else if (minDmg * 3 >= defHp) verdict = '确定三击击倒 (3HKO)';
+      else verdict = '难以突破 (4HKO+)';
+
+      return { rolls, minDmg, maxDmg, minPct, maxPct, defHp, eff, mvType, critLabel: crit.label, isCritApplied: crit.isCrit, verdict };
+    }
+
+    function populateStageSelects() {
+      const ids = ['calc-atk-stg', 'calc-spa-stg', 'calc-def-stg', 'calc-spd-stg'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.options.length > 0) return;
+        let opts = '';
+        for (let st = 6; st >= -6; st--) {
+          const label = st > 0 ? `+${st} 级` : (st === 0 ? '0 (无升降)' : `${st} 级`);
+          opts += `<option value="${st}" ${st === 0 ? 'selected' : ''}>${label}</option>`;
+        }
+        el.innerHTML = opts;
+      });
+    }
+
+    function syncDefenderInputsFromObj(defObj) {
+      document.getElementById('calc-def-name-label').textContent = defObj.name || defObj.zh;
+      document.getElementById('calc-def-base-hp').value = defObj.stats.hp;
+      document.getElementById('calc-def-base-def').value = defObj.stats.def;
+      document.getElementById('calc-def-base-spd').value = defObj.stats.spd;
+      document.getElementById('calc-def-ev-hp').value = defObj.evs.hp || 0;
+      document.getElementById('calc-def-ev-def').value = defObj.evs.def || 0;
+      document.getElementById('calc-def-ev-spd').value = defObj.evs.spd || 0;
+      const itemObj = ITEMS.find(i => i.id === defObj.item);
+      document.getElementById('calc-def-item-label').textContent = defObj.item ? (itemObj ? itemObj.zh : defObj.item) : '无道具';
+
+      // Sync defender ability dropdown
+      const abSel = document.getElementById('calc-def-ability');
+      const pRef = getPoke(defObj.baseId || defObj.id);
+      const abList = defObj.abilities || (pRef ? pRef.abilities : null) || [defObj.ability || 'Pressure'];
+      const curPrefix = (defObj.ability || '').split(' (')[0].toLowerCase();
+      abSel.innerHTML = abList.map(ab => {
+        const isSel = ab === defObj.ability || ab.split(' (')[0].toLowerCase() === curPrefix;
+        return `<option value="${ab}" ${isSel ? 'selected' : ''}>${ab}</option>`;
+      }).join('');
+
+      // Sync calc-defender dropdown if custom full-dex Pokémon is active
+      const defSel = document.getElementById('calc-defender');
+      let customOpt = defSel.querySelector('option[value="__custom__"]');
+      if (state.calcCustomDef) {
+        if (!customOpt) {
+          customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          defSel.insertBefore(customOpt, defSel.firstChild);
+        }
+        customOpt.textContent = `全图鉴：${state.calcCustomDef.name}`;
+        defSel.value = '__custom__';
+      } else if (customOpt) {
+        customOpt.remove();
+      }
+    }
+
+    function getActiveDefenderObj() {
+      const defSel = document.getElementById('calc-defender');
+      const baseObj = state.calcCustomDef || CALC_DEFENDERS.find(d => d.id === defSel.value) || CALC_DEFENDERS[0];
+      const abSel = document.getElementById('calc-def-ability');
+      return {
+        ...baseObj,
+        ability: abSel?.value || baseObj.ability || '',
+        stats: {
+          ...baseObj.stats,
+          hp: Math.max(1, Math.min(255, Number(document.getElementById('calc-def-base-hp').value) || baseObj.stats.hp)),
+          def: Math.max(1, Math.min(255, Number(document.getElementById('calc-def-base-def').value) || baseObj.stats.def)),
+          spd: Math.max(1, Math.min(255, Number(document.getElementById('calc-def-base-spd').value) || baseObj.stats.spd))
+        },
+        evs: {
+          hp: Math.max(0, Math.min(252, Number(document.getElementById('calc-def-ev-hp').value) || 0)),
+          def: Math.max(0, Math.min(252, Number(document.getElementById('calc-def-ev-def').value) || 0)),
+          spd: Math.max(0, Math.min(252, Number(document.getElementById('calc-def-ev-spd').value) || 0))
+        }
+      };
+    }
+
+    function renderDamageCalculator() {
+      populateStageSelects();
+      const active = state.team.map((m, idx) => m ? { m, idx } : null).filter(Boolean);
+      const atkSel = document.getElementById('calc-attacker');
+      const defSel = document.getElementById('calc-defender');
+      const teraSel = document.getElementById('calc-def-tera');
+      const resBox = document.getElementById('calc-results');
+      const infoBox = document.getElementById('calc-summary-info');
+
+      if (!atkSel || !defSel) return;
+
+      if (defSel.options.length === 0) {
+        defSel.innerHTML = CALC_DEFENDERS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        teraSel.innerHTML = '<option value="">不开启太晶 (原属性)</option>' + TYPES.map(t => `<option value="${t}">太晶：${TYPE_ZH[t]}</option>`).join('');
+        syncDefenderInputsFromObj(CALC_DEFENDERS[0]);
+      }
+
+      if (active.length === 0) {
+        atkSel.innerHTML = '<option value="">队伍为空</option>';
+        resBox.innerHTML = '<div class="py-8 text-center text-xs text-slate-500">请先添加宝可梦后再进行伤害模拟</div>';
+        return;
+      }
+
+      const prevAtk = atkSel.value;
+      atkSel.innerHTML = active.map(({ m, idx }) => {
+        const p = getPoke(m.id);
+        return `<option value="${idx}">${p.zh} (${ITEMS.find(i => i.id === m.item)?.zh || '无道具'})</option>`;
+      }).join('');
+      if (prevAtk && active.some(x => String(x.idx) === prevAtk)) atkSel.value = prevAtk;
+
+      const atkSlot = Number(atkSel.value);
+      const atkMember = state.team[atkSlot] || active[0].m;
+      if (!atkMember) return;
+      const atkPoke = getPoke(atkMember.id);
+      if (!atkPoke) return;
+      const defObj = getActiveDefenderObj();
+
+      const options = {
+        defTera: teraSel.value,
+        weather: document.getElementById('calc-weather').value,
+        terrain: document.getElementById('calc-terrain').value,
+        atkTera: document.getElementById('calc-atk-tera').checked,
+        isDoubles: document.getElementById('calc-doubles').checked,
+        forceCrit: document.getElementById('calc-force-crit').checked,
+        atkStage: Number(document.getElementById('calc-atk-stg').value) || 0,
+        spaStage: Number(document.getElementById('calc-spa-stg').value) || 0,
+        defStage: Number(document.getElementById('calc-def-stg').value) || 0,
+        spdStage: Number(document.getElementById('calc-spd-stg').value) || 0
+      };
+
+      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs.hp || 0, 'hp', defObj.nature);
+      const defDef = calcLv50Stat(defObj.stats.def, defObj.evs.def || 0, 'def', defObj.nature);
+      const defSpd = calcLv50Stat(defObj.stats.spd, defObj.evs.spd || 0, 'spd', defObj.nature);
+      const abNotes = [];
+      const aL = (atkMember.ability || '').toLowerCase();
+      const dL = (defObj.ability || '').toLowerCase();
+      if (aL.includes('neutralizing gas') || dL.includes('neutralizing gas')) abNotes.push('化学变化气体生效：双方其余特性已失效');
+      else {
+        if (/mold breaker|teravolt|turboblaze/.test(aL)) abNotes.push('破格生效：无视受击方减伤/免疫特性');
+        if (dL.includes('unaware') && !/mold breaker|teravolt|turboblaze/.test(aL)) abNotes.push('纯朴生效：无视进攻方能力提升');
+        if (dL.includes('intimidate') && /clear body|inner focus|full metal body|hyper cutter/.test(aL)) abNotes.push('威吓被进攻方特性免疫');
+        if (dL.includes('intimidate') && (aL.includes('defiant') || aL.includes('competitive'))) abNotes.push('受击方威吓会反触发不服输/好胜 (+2攻)');
+        if (dL.includes('multiscale') || dL.includes('shadow shield') || dL.includes('tera shell')) abNotes.push('满血减伤特性按 0.5x 计算');
+        if (dL.includes('ice scales')) abNotes.push('冰鳞粉：特攻伤害减半');
+        if (dL.includes('fur coat')) abNotes.push('毛皮大衣：物防翻倍');
+        if (dL.includes('fluffy')) abNotes.push('毛茸茸：物理减半 / 火系翻倍');
+      }
+      infoBox.innerHTML = `
+        <div><strong>进攻方：</strong>${atkPoke.zh} · ${NATURES.find(n => n.id === atkMember.nature)?.zh.split(' ')[0] || atkMember.nature} · ${atkMember.ability.split(' (')[0]}</div>
+        <div class="mt-0.5"><strong>防守方：</strong>${defObj.name} · <strong>${defHp} HP / ${defDef} 防 / ${defSpd} 特防</strong> · ${(defObj.ability || '').split(' (')[0]}</div>
+        ${abNotes.length ? `<div class="mt-1 rounded bg-amber-500/15 px-2 py-1 text-[10px] text-amber-200">⚡ 特性交互：${abNotes.join('；')}</div>` : ''}
+      `;
+
+      resBox.innerHTML = atkMember.moves.filter(Boolean).map(mvName => {
+        const mv = MOVES[mvName] || { zh: mvName, type: 'Normal', cat: 'Status', pwr: 0 };
+        const calc = calcMoveDamageRolls(atkMember, atkPoke, mvName, defObj, options);
+        if (!calc) {
+          return `
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-xs">
+              <div class="flex items-center gap-2">${typeBadge(mv.type, true)} <span class="font-bold text-slate-300">${mv.zh}</span></div>
+              <span class="text-slate-500">变化招式 (无直接伤害)</span>
+            </div>
+          `;
+        }
+        const barW = Math.min(100, calc.maxPct);
+        const barColor = calc.maxPct >= 100 ? 'bg-rose-500' : (calc.maxPct >= 50 ? 'bg-amber-400' : 'bg-indigo-500');
+        const verdictColor = calc.maxPct >= 100 ? 'text-rose-300' : (calc.maxPct >= 50 ? 'text-amber-300' : 'text-slate-400');
+
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                ${typeBadge(calc.mvType, true)}
+                <span class="font-bold text-white">${mv.zh}</span>
+                <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] ${calc.isCritApplied ? 'text-rose-300 font-bold' : 'text-slate-400'}">${calc.critLabel}</span>
+              </div>
+              <div class="font-mono font-bold text-white">${calc.minPct}% – ${calc.maxPct}% <span class="text-[10px] font-normal text-slate-400">(${calc.minDmg || 0}–${calc.maxDmg || 0} HP)</span></div>
+            </div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full ${barColor} transition-all" style="width: ${barW}%"></div>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">${calc.eff >= 2 ? '效果绝佳' : (calc.eff < 1 && calc.eff > 0 ? '效果微弱' : (calc.eff === 0 ? '无效' : '等倍'))}</span>
+              <span class="font-semibold ${verdictColor}">${calc.verdict}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       renderTeamGrid();
       renderAnalysis();
       renderSpeedTiers();
       renderMetaThreats();
       renderSavedTeams();
+      renderDamageCalculator();
     }
 
     // ==========================================
     // 10. POKÉMON PICKER MODAL
     // ==========================================
     function openPicker(slotIdx) {
+      state.pickerTarget = 'team';
       state.activePickerSlot = slotIdx;
       state.pickerQuery = '';
       state.pickerTab = 'all';
@@ -3437,25 +4317,47 @@
         btn.addEventListener('click', async () => {
           const pickId = btn.dataset.pickId;
           const slot = state.activePickerSlot;
-          if (slot === null) return;
+          if (state.pickerTarget !== 'calc_def' && slot === null) return;
           let p = getPoke(pickId);
           if (!p) {
             const entry = state.dexIndex.find(x => x.id === pickId);
             if (!entry) return;
             btn.disabled = true;
-            btn.querySelector('span.text-indigo-400, span.text-rose-300').textContent = '加载中...';
+            const statusSpan = btn.querySelector('span.text-indigo-400, span.text-rose-300');
+            const origLabel = statusSpan ? statusSpan.textContent : '选择';
+            if (statusSpan) statusSpan.textContent = '加载中...';
             try {
               p = await fetchPokemonFullDetails(entry);
             } catch (err) {
               showToast(`加载 ${entry.zh} 数据失败，请检查网络连接`, 'warn');
+              if (statusSpan) statusSpan.textContent = origLabel;
               btn.disabled = false;
               return;
             }
           }
+          if (state.pickerTarget === 'calc_def') {
+            state.calcCustomDef = {
+              id: p.id,
+              baseId: p.id,
+              name: `${p.zh}`,
+              types: p.types,
+              stats: { ...p.stats },
+              evs: { hp: 252, def: 4, spd: 0 },
+              nature: 'Serious',
+              item: p.defaultItem || '',
+              abilities: [...p.abilities],
+              ability: p.abilities[p.defaultAbilityIdx || 0] || p.abilities[0]
+            };
+            closePicker();
+            syncDefenderInputsFromObj(state.calcCustomDef);
+            renderDamageCalculator();
+            showToast(`已切换受击方为 ${p.zh}`, 'success');
+            return;
+          }
           const sp = SPREAD_DEFAULTS[p.defaultSpread] || SPREAD_DEFAULTS.fast_atk;
           state.team[slot] = {
             id: p.id,
-            ability: p.abilities[0],
+            ability: p.abilities[p.defaultAbilityIdx || 0] || p.abilities[0],
             item: p.defaultItem,
             tera: p.defaultTera,
             nature: sp.nature,
@@ -3780,6 +4682,7 @@
     // ALL ITEMS MODAL
     // ==========================================
     function openItemModal(slotIdx) {
+      state.itemTarget = 'team';
       state.activeItemSlot = slotIdx;
       state.itemQuery = '';
       state.itemCatTab = 'all';
@@ -3787,7 +4690,8 @@
       document.getElementById('item-modal-poke').textContent = p.zh;
       document.getElementById('item-search').value = '';
       loadAllBattleItems();
-    loadAllMoveDatabase();
+
+
       renderItemCatTabs();
       renderItemList();
       const modal = document.getElementById('item-modal');
@@ -3857,6 +4761,17 @@
 
       listEl.querySelectorAll('[data-pick-item]').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (state.itemTarget === 'calc_def') {
+            if (!state.calcCustomDef) {
+              const cur = CALC_DEFENDERS.find(d => d.id === document.getElementById('calc-defender').value) || CALC_DEFENDERS[0];
+              state.calcCustomDef = JSON.parse(JSON.stringify(cur));
+            }
+            state.calcCustomDef.item = btn.dataset.pickItem;
+            syncDefenderInputsFromObj(state.calcCustomDef);
+            closeItemModal();
+            renderDamageCalculator();
+            return;
+          }
           state.team[state.activeItemSlot].item = btn.dataset.pickItem;
           closeItemModal();
           renderAll();
@@ -3957,6 +4872,62 @@
       loadPreset(id);
     });
 
+    document.getElementById('calc-defender').addEventListener('change', (e) => {
+      state.calcCustomDef = null;
+      const defObj = CALC_DEFENDERS.find(d => d.id === e.target.value) || CALC_DEFENDERS[0];
+      syncDefenderInputsFromObj(defObj);
+      renderDamageCalculator();
+    });
+    document.getElementById('calc-pick-def-btn').addEventListener('click', () => {
+      state.pickerTarget = 'calc_def';
+      state.activePickerSlot = null;
+      state.pickerQuery = '';
+      state.pickerTab = 'all';
+      document.getElementById('picker-slot-num').textContent = '受击方';
+      document.getElementById('picker-search').value = '';
+      loadFullNationalDex();
+      updateDexStatusUI();
+      renderPickerTabs();
+      renderPickerList();
+      const modal = document.getElementById('picker-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('picker-search').focus();
+    });
+    document.getElementById('calc-pick-def-item').addEventListener('click', () => {
+      state.itemTarget = 'calc_def';
+      state.activeItemSlot = null;
+      state.itemQuery = '';
+      state.itemCatTab = 'all';
+      document.getElementById('item-modal-poke').textContent = '伤害计算受击方';
+      document.getElementById('item-search').value = '';
+      loadAllBattleItems();
+      renderItemCatTabs();
+      renderItemList();
+      const modal = document.getElementById('item-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('item-search').focus();
+    });
+    ['calc-attacker', 'calc-def-ability', 'calc-def-tera', 'calc-weather', 'calc-terrain', 'calc-atk-tera', 'calc-doubles', 'calc-force-crit', 'calc-atk-stg', 'calc-spa-stg', 'calc-def-stg', 'calc-spd-stg'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderDamageCalculator);
+    });
+    ['calc-def-base-hp', 'calc-def-base-def', 'calc-def-base-spd', 'calc-def-ev-hp', 'calc-def-ev-def', 'calc-def-ev-spd'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', renderDamageCalculator);
+      el.addEventListener('change', renderDamageCalculator);
+    });
+
+    document.querySelectorAll('[data-def-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.defMatrixMode = btn.dataset.defMode;
+        renderAnalysis();
+      });
+    });
+
+    loadAllAbilityDatabase();
+
+    loadAllMoveDatabase();
     loadSavedTeamsFromStorage();
 
     loadPreset('reg_g_miraidon');
