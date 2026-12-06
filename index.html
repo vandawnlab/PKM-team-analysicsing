@@ -856,6 +856,47 @@
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
+      <div class="flex flex-wrap items-center gap-3 border-b border-slate-800 bg-slate-950/80 px-5 py-3 text-xs">
+        <label class="inline-flex cursor-pointer items-center gap-1.5 text-amber-200 font-semibold">
+          <input id="png-hide-score" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+          <span>隐藏分数与评级</span>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">配色:</span>
+          <select id="png-theme" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white">
+            <option value="midnight">深海蓝</option>
+            <option value="scarlet_violet">朱紫</option>
+            <option value="crimson">炽焰红</option>
+            <option value="emerald">森之绿</option>
+            <option value="sakura">粉樱</option>
+            <option value="gold">冠军金</option>
+            <option value="volt">电光黄</option>
+            <option value="ghost">幽影紫</option>
+            <option value="glacier">冰晶青</option>
+            <option value="sunset">落日橙</option>
+            <option value="obsidian">黑曜石</option>
+            <option value="minimal">雪原白</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">花纹:</span>
+          <select id="png-pattern" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white">
+            <option value="pokeball">精灵球</option>
+            <option value="hex">六边晶</option>
+            <option value="stars">星芒</option>
+            <option value="stripes">斜纹</option>
+            <option value="dots">波点</option>
+            <option value="grid">格纹</option>
+            <option value="lightning">闪电</option>
+            <option value="waves">水波</option>
+            <option value="none">无花纹</option>
+          </select>
+        </div>
+        <label class="inline-flex cursor-pointer items-center gap-1.5 text-cyan-200">
+          <input id="png-show-deco" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-cyan-500" />
+          <span>精灵装饰</span>
+        </label>
+      </div>
       <div class="flex-1 overflow-y-auto bg-slate-950/60 p-4 text-center custom-scroll">
         <img id="png-preview-img" src="" alt="队伍长图" class="mx-auto max-w-full rounded-2xl border border-slate-700 shadow-xl" />
       </div>
@@ -1304,6 +1345,10 @@
       'Charizardite X': { target: 'Charizard', types: ['Fire', 'Dragon'], ability: 'Tough Claws (硬爪)' },
       'Charizardite Y': { target: 'Charizard', types: ['Fire', 'Flying'], ability: 'Drought (日照)' },
       'Salamencite': { target: 'Salamence', types: ['Dragon', 'Flying'], ability: 'Aerilate (飞行皮肤)' },
+      'Heatranite': { target: 'Heatran', types: ['Fire', 'Steel'], ability: 'Water Compaction (遇水凝固)' },
+      'Tatsugirinite': { target: 'Tatsugiri', types: ['Dragon', 'Water'], ability: 'Commander (发号施令)' },
+      'Latiasite': { target: 'Latias', types: ['Dragon', 'Psychic'], ability: 'Levitate (飘浮)' },
+      'Latiosite': { target: 'Latios', types: ['Dragon', 'Psychic'], ability: 'Levitate (飘浮)' },
       'Gyaradosite': { target: 'Gyarados', types: ['Water', 'Dark'], ability: 'Mold Breaker (破格)' },
       'Altarianite': { target: 'Altaria', types: ['Dragon', 'Fairy'], ability: 'Pixilate (妖精皮肤)' },
       'Sceptilite': { target: 'Sceptile', types: ['Grass', 'Dragon'], ability: 'Lightning Rod (避雷针)' },
@@ -1374,7 +1419,9 @@
     // 2. FORMATS (GROUNDED IN VGC 2025-2026 & SMOGON OU)
     // ==========================================
     const FORMAT_GROUPS = [
-      { label: '第九世代 Gen 9 朱紫 / Champions VGC 双打', ids: ['vgc_reg_a', 'vgc_reg_b', 'vgc_reg_c', 'vgc_reg_d', 'vgc_reg_e', 'vgc_reg_f', 'vgc_reg_g', 'vgc_reg_h', 'vgc_reg_i', 'vgc_reg_ma'] },
+      { label: '自由配队与宝可梦 OC 创作 (全开放)', ids: ['free_team_oc'] },
+      { label: '宝可梦冠军 Pokémon Champions 官方赛制 (含Mega)', ids: ['vgc_reg_md', 'vgc_reg_mc', 'vgc_reg_mb', 'vgc_reg_ma'] },
+      { label: '第九世代 Gen 9 朱紫 VGC 双打', ids: ['vgc_reg_a', 'vgc_reg_b', 'vgc_reg_c', 'vgc_reg_d', 'vgc_reg_e', 'vgc_reg_f', 'vgc_reg_g', 'vgc_reg_h', 'vgc_reg_i'] },
       { label: '第九世代 Gen 9 排位单打 (BSS 3v3)', ids: ['bss_3v3', 'bss_reg_h', 'bss_reg_i'] },
       { label: '经典历史世代 VGC 双打 (Gen 5 – Gen 8)', ids: ['vgc_gen8_s12', 'vgc_gen7_usum', 'vgc_gen6_oras', 'vgc_gen5_bw'] },
       { label: 'Smogon 6v6 跨世代与分级单打 (Singles)', ids: ['smogon_ubers', 'smogon_ou', 'smogon_uu', 'smogon_ru', 'smogon_lc', 'smogon_monotype', 'smogon_national_dex', 'smogon_gen8_ou', 'smogon_gen7_ou', 'smogon_gen6_ou', 'smogon_gen5_ou'] },
@@ -1391,7 +1438,10 @@
       vgc_reg_g: { id: 'vgc_reg_g', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 VGC Reg G (单一级神)', isDoubles: true, is6v6: false, maxRestricted: 1, allowParadoxSub: true, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 4选4双打 · 限带1只一级神 · 道具/物种不重复 · 允许太晶化' },
       vgc_reg_h: { id: 'vgc_reg_h', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 VGC Reg H (无神兽/悖谬)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 4选4双打 · 禁用一级神/二级神/悖谬 · 允许太晶化' },
       vgc_reg_i: { id: 'vgc_reg_i', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 VGC Reg I (双一级神)', isDoubles: true, is6v6: false, maxRestricted: 2, allowParadoxSub: true, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 4选4双打 · 限带2只一级神 · 高火力环境 · 允许太晶化' },
-      vgc_reg_ma: { id: 'vgc_reg_ma', gen: 9, maxDex: 1025, allowTera: false, name: 'VGC 2026 Champions Reg M-A (含Mega)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: true, allowMega: true, itemClause: true, speciesClause: true, desc: '2026 Champions 官方双打 · 允许 Mega 进化 · 禁用一级神 · 道具不重复' },
+      vgc_reg_md: { id: 'vgc_reg_md', gen: 9, maxDex: 1025, allowTera: false, championsTier: 4, name: 'Champions Reg M-D (当前赛制 · 2026.12–2027.3)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '当前生效 (2026.12.2–2027.3.3) · 开放席多蓝恩/吃吼霸/米立龙/拉帝兄妹及对应Mega，开放讲究系列与突击背心' },
+      vgc_reg_mc: { id: 'vgc_reg_mc', gen: 9, maxDex: 1025, allowTera: false, championsTier: 3, name: 'Champions Reg M-C (2026.9–12 · Z-Mega/暴飞龙)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026.9–12 赛制 · 新增 Mega 暴飞龙/路卡Z/烈咬Z/阿勃Z、轰擂金刚猩、爱管侍等，开放凹凸头与气球' },
+      vgc_reg_mb: { id: 'vgc_reg_mb', gen: 9, maxDex: 1025, allowTera: false, championsTier: 2, name: 'Champions Reg M-B (2026.6–9 · 世锦赛)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026 世锦赛赛制 · 新增16只 Mega 进化，开放生命宝珠、达人带、力量头带与博识眼镜' },
+      vgc_reg_ma: { id: 'vgc_reg_ma', gen: 9, maxDex: 1025, allowTera: false, championsTier: 1, name: 'Champions Reg M-A (2026.4–6 · 首发赛制)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026 Champions 首发双打 · 允许初代 Mega 进化 · 无命玉/背心/讲究道具 · 禁用一级神与悖谬' },
 
       bss_3v3: { id: 'bss_3v3', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 朱紫排位单打 BSS 3v3 (单一级神)', isDoubles: false, is6v6: false, maxRestricted: 1, allowParadoxSub: true, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 6选3单打 · 限带1只一级神 · 道具不重复 · 允许太晶化' },
       bss_reg_h: { id: 'bss_reg_h', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 排位单打 BSS Reg H (无神兽)', isDoubles: false, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 6选3单打 · 禁用一级神/二级神/悖谬 · 允许太晶化' },
@@ -1406,7 +1456,7 @@
       smogon_ou: { id: 'smogon_ou', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon OU (6v6 标准单打)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6全队单打 · 禁用一级神 · 允许重复道具 · 重出钉与清钉' },
       smogon_uu: { id: 'smogon_uu', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon UU (6v6 次级单打)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6次级分级 · 禁用 OU 及以上热门 · 允许重复道具' },
       smogon_ru: { id: 'smogon_ru', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon RU (6v6 低分级单打)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6低分级 · 禁用 UU 及以上 · 允许重复道具' },
-      smogon_lc: { id: 'smogon_lc', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon LC (小小杯 5级)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6小小杯 · 仅限 Lv.5 未进化初阶宝可梦' },
+      smogon_lc: { id: 'smogon_lc', gen: 9, maxDex: 1025, allowTera: true, isLc: true, name: 'Gen 9 Smogon LC (小小杯 5级)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6小小杯 · 仅限 Lv.5 未进化初阶宝可梦' },
       smogon_monotype: { id: 'smogon_monotype', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon Monotype (同属性 6v6)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, monotype: true, desc: 'Gen 9 同属性赛制 · 全队必须共享至少 1 个相同属性' },
       smogon_national_dex: { id: 'smogon_national_dex', gen: 9, maxDex: 1025, allowTera: true, name: 'Smogon National Dex (全国图鉴 6v6)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: true, itemClause: false, speciesClause: true, desc: '全国图鉴 6v6 单打 · 开放 Mega 进化与历代宝可梦/招式 · 禁用一级神' },
       smogon_gen8_ou: { id: 'smogon_gen8_ou', gen: 8, maxDex: 905, allowTera: false, name: 'Gen 8 SwSh OU (剑盾 6v6 单打)', isDoubles: false, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 8 6v6 单打 (#1–#905) · 禁用极巨化与 Gen 9 内容' },
@@ -1416,6 +1466,7 @@
 
       smogon_doubles_ou: { id: 'smogon_doubles_ou', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon Doubles OU (6v6 双打)', isDoubles: true, is6v6: true, maxRestricted: 0, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6全队双打 · 禁用一级神 · 允许重复道具' },
       smogon_doubles_ubers: { id: 'smogon_doubles_ubers', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 Smogon Doubles Ubers (6v6 神战双打)', isDoubles: true, is6v6: true, maxRestricted: 6, allowParadoxSub: true, allowMega: false, itemClause: false, speciesClause: true, desc: 'Gen 9 6v6全队双打 · 不限一级神数量 · 允许重复道具' },
+      free_team_oc: { id: 'free_team_oc', gen: 9, maxDex: 1025, allowTera: true, isDoubles: true, is6v6: true, maxRestricted: 6, allowParadoxSub: true, allowMega: true, itemClause: false, speciesClause: false, isFreeOc: true, name: '自由配队 (全开放 · 对战/宝OC适用)', desc: '无任何赛制/世代/物种/道具限制 · 全图鉴1025+、Mega与太晶全开放，适合自由对战或宝可梦OC展示' },
       free_no_limits: { id: 'free_no_limits', gen: 9, maxDex: 1025, allowTera: true, name: '自由无限制规则 (Free / Anything Goes)', isDoubles: true, is6v6: true, maxRestricted: 6, allowParadoxSub: true, allowMega: true, itemClause: false, speciesClause: false, desc: '无限制自由测试模式 · 不限一级神、允许 Mega 进化与太晶化、允许重复道具与物种' }
     };
 
@@ -1521,6 +1572,11 @@
       'Make It Rain': { zh: '淘金潮', type: 'Steel', cat: 'Special', pwr: 120, tags: ['spread'] },
       'Hurricane': { zh: '暴风', type: 'Flying', cat: 'Special', pwr: 110, tags: [] },
       'Weather Ball': { zh: '气象球', type: 'Normal', cat: 'Special', pwr: 50, tags: [] },
+      'Muddy Water': { zh: '浊流', type: 'Water', cat: 'Special', pwr: 90, tags: ['spread'] },
+      'Dragon Claw': { zh: '龙爪', type: 'Dragon', cat: 'Physical', pwr: 80, tags: [] },
+      'Perish Song': { zh: '灭亡之歌', type: 'Normal', cat: 'Status', pwr: 0, tags: [] },
+      'Crunch': { zh: '咬碎', type: 'Dark', cat: 'Physical', pwr: 80, tags: [] },
+      'Low Kick': { zh: '踢倒', type: 'Fighting', cat: 'Physical', pwr: 60, tags: [] },
       'Electro Shot': { zh: '电光束', type: 'Electric', cat: 'Special', pwr: 130, tags: [] },
       'Flash Cannon': { zh: '加农光炮', type: 'Steel', cat: 'Special', pwr: 80, tags: [] },
       'Blood Moon': { zh: '血月', type: 'Normal', cat: 'Special', pwr: 140, tags: [] },
@@ -1570,6 +1626,10 @@
       { id: 'Rusted Shield', zh: '腐朽的盾', tag: 'signature' },
       { id: 'Charizardite Y', zh: '喷火龙进化石Y', tag: 'mega' },
       { id: 'Salamencite', zh: '暴飞龙进化石', tag: 'mega' },
+      { id: 'Heatranite', zh: '席多蓝恩进化石', tag: 'mega' },
+      { id: 'Tatsugirinite', zh: '米立龙进化石', tag: 'mega' },
+      { id: 'Latiasite', zh: '拉帝亚斯进化石', tag: 'mega' },
+      { id: 'Latiosite', zh: '拉帝欧斯进化石', tag: 'mega' },
       { id: 'Eviolite', zh: '进化奇石', tag: 'tank' },
       { id: 'Muscle Band', zh: '力量头带', tag: 'offense' },
       { id: 'Wise Glasses', zh: '博识眼镜', tag: 'offense' },
@@ -1932,6 +1992,48 @@
         moves: ['Dire Claw', 'Close Combat', 'Acrobatics', 'Fake Out', 'Protect', 'Swords Dance']
       },
       {
+        id: 'Dondozo', zh: '吃吼霸', dex: 977, types: ['Water'], tier: 'standard',
+        stats: { hp: 150, atk: 100, def: 115, spa: 65, spd: 65, spe: 35 },
+        abilities: ['Unaware (纯朴)', 'Oblivious (迟钝)', 'Water Veil (水幕 · 梦特性)'],
+        defaultItem: 'Leftovers', defaultTera: 'Grass', defaultSpread: 'bulky_atk',
+        moves: ['Wave Crash', 'Order Up', 'Earthquake', 'Protect', 'Body Press', 'Heavy Slam']
+      },
+      {
+        id: 'Gengar', zh: '耿鬼', dex: 94, types: ['Ghost', 'Poison'], tier: 'standard',
+        stats: { hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110 },
+        abilities: ['Cursed Body (诅咒之躯)'],
+        defaultItem: 'Focus Sash', defaultTera: 'Ghost', defaultSpread: 'fast_spa',
+        moves: ['Shadow Ball', 'Sludge Bomb', 'Perish Song', 'Protect', 'Icy Wind', 'Will-O-Wisp']
+      },
+      {
+        id: 'Tatsugiri', zh: '米立龙', dex: 978, types: ['Dragon', 'Water'], tier: 'standard',
+        stats: { hp: 68, atk: 50, def: 60, spa: 120, spd: 95, spe: 82 },
+        abilities: ['Commander (发号施令)', 'Storm Drain (引水 · 梦特性)'],
+        defaultItem: 'Focus Sash', defaultTera: 'Dragon', defaultSpread: 'fast_spa',
+        moves: ['Draco Meteor', 'Muddy Water', 'Icy Wind', 'Protect', 'Helping Hand', 'Taunt']
+      },
+      {
+        id: 'Salamence', zh: '暴飞龙', dex: 373, types: ['Dragon', 'Flying'], tier: 'standard',
+        stats: { hp: 95, atk: 135, def: 80, spa: 110, spd: 80, spe: 100 },
+        abilities: ['Intimidate (威吓)', 'Moxie (自信过度 · 梦特性)'],
+        defaultItem: 'Salamencite', defaultTera: 'Flying', defaultSpread: 'fast_spa',
+        moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect', 'Heat Wave', 'Double-Edge']
+      },
+      {
+        id: 'Latias', zh: '拉帝亚斯', dex: 380, types: ['Dragon', 'Psychic'], tier: 'paradox_sub',
+        stats: { hp: 80, atk: 80, def: 90, spa: 110, spd: 130, spe: 110 },
+        abilities: ['Levitate (飘浮)'],
+        defaultItem: 'Latiasite', defaultTera: 'Fairy', defaultSpread: 'fast_spa',
+        moves: ['Mist Ball', 'Draco Meteor', 'Tailwind', 'Protect', 'Helping Hand', 'Recover']
+      },
+      {
+        id: 'Latios', zh: '拉帝欧斯', dex: 381, types: ['Dragon', 'Psychic'], tier: 'paradox_sub',
+        stats: { hp: 80, atk: 90, def: 80, spa: 130, spd: 110, spe: 110 },
+        abilities: ['Levitate (飘浮)'],
+        defaultItem: 'Latiosite', defaultTera: 'Steel', defaultSpread: 'fast_spa',
+        moves: ['Luster Purge', 'Draco Meteor', 'Tailwind', 'Protect', 'Ice Beam', 'Aura Sphere']
+      },
+      {
         id: 'Charizard-Mega-Y', zh: 'Mega喷火龙Y', dex: 6, artId: '10035', types: ['Fire', 'Flying'], tier: 'mega',
         stats: { hp: 78, atk: 104, def: 78, spa: 159, spd: 115, spe: 100 },
         abilities: ['Drought (日照)'],
@@ -2008,11 +2110,11 @@
       },
       {
         id: 'reg_i_dual_caly',
-        label: 'Reg I 双马神空间顺风',
+        label: 'Reg I 黑马苍盾双神',
         format: 'vgc_reg_i',
         members: [
           { id: 'Calyrex-Shadow', ability: 'As One (人马一体·黑)', item: 'Focus Sash', tera: 'Fairy', spread: 'fast_spa', moves: ['Astral Barrage', 'Psychic', 'Nasty Plot', 'Protect'] },
-          { id: 'Calyrex-Ice', ability: 'As One (人马一体·白)', item: 'Clear Amulet', tera: 'Fire', spread: 'tr_atk', moves: ['Glacial Lance', 'High Horsepower', 'Trick Room', 'Protect'] },
+          { id: 'Zamazenta-Crowned', ability: 'Dauntless Shield (不屈之盾)', item: 'Rusted Shield', tera: 'Dragon', spread: 'bulky_atk', moves: ['Body Press', 'Heavy Slam', 'Wide Guard', 'Protect'] },
           { id: 'Incineroar', ability: 'Intimidate (威吓)', item: 'Sitrus Berry', tera: 'Ghost', spread: 'mixed_support', moves: ['Fake Out', 'Flare Blitz', 'Knock Off', 'Parting Shot'] },
           { id: 'Rillaboom', ability: 'Grassy Surge (青草制造者)', item: 'Assault Vest', tera: 'Fire', spread: 'bulky_atk', moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn'] },
           { id: 'Amoonguss', ability: 'Regenerator (再生力)', item: 'Rocky Helmet', tera: 'Water', spread: 'phys_wall', moves: ['Spore', 'Rage Powder', 'Pollen Puff', 'Protect'] },
@@ -2046,16 +2148,29 @@
         ]
       },
       {
+        id: 'reg_md_heatran_dozo',
+        label: 'Reg M-D 席多蓝恩吃吼霸Mega',
+        format: 'vgc_reg_md',
+        members: [
+          { id: 'Heatran', ability: 'Flash Fire (引火)', item: 'Heatranite', tera: 'Grass', spread: 'bulky_spa', moves: ['Heat Wave', 'Flash Cannon', 'Earth Power', 'Protect'] },
+          { id: 'Dondozo', ability: 'Unaware (纯朴)', item: 'Leftovers', tera: 'Grass', spread: 'bulky_atk', moves: ['Wave Crash', 'Order Up', 'Earthquake', 'Protect'] },
+          { id: 'Tatsugiri', ability: 'Commander (发号施令)', item: 'Focus Sash', tera: 'Dragon', spread: 'fast_spa', moves: ['Draco Meteor', 'Muddy Water', 'Icy Wind', 'Protect'] },
+          { id: 'Rillaboom', ability: 'Grassy Surge (青草制造者)', item: 'Assault Vest', tera: 'Fire', spread: 'bulky_atk', moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn'] },
+          { id: 'Salamence', ability: 'Intimidate (威吓)', item: 'Salamencite', tera: 'Flying', spread: 'fast_spa', moves: ['Hyper Voice', 'Draco Meteor', 'Tailwind', 'Protect'] },
+          { id: 'Kingambit', ability: 'Supreme Overlord (大将)', item: 'Black Glasses', tera: 'Dark', spread: 'bulky_atk', moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Protect'] }
+        ]
+      },
+      {
         id: 'reg_ma_mega_sun',
         label: 'Reg M-A Mega喷火龙Y晴天',
         format: 'vgc_reg_ma',
         members: [
           { id: 'Charizard-Mega-Y', ability: 'Drought (日照)', item: 'Charizardite Y', tera: 'Fire', spread: 'fast_spa', moves: ['Heat Wave', 'Solar Beam', 'Tailwind', 'Protect'] },
-          { id: 'Rillaboom', ability: 'Grassy Surge (青草制造者)', item: 'Assault Vest', tera: 'Fire', spread: 'bulky_atk', moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn'] },
-          { id: 'Heatran', ability: 'Flash Fire (引火)', item: 'Leftovers', tera: 'Grass', spread: 'bulky_spa', moves: ['Heat Wave', 'Flash Cannon', 'Earth Power', 'Protect'] },
+          { id: 'Kingambit', ability: 'Defiant (不服输)', item: 'Safety Goggles', tera: 'Dark', spread: 'bulky_atk', moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Protect'] },
+          { id: 'Garchomp', ability: 'Rough Skin (粗糙皮肤)', item: 'Clear Amulet', tera: 'Ground', spread: 'fast_atk', moves: ['Earthquake', 'Dragon Claw', 'Rock Slide', 'Protect'] },
           { id: 'Sneasler', ability: 'Unburden (轻装)', item: 'Focus Sash', tera: 'Dark', spread: 'fast_atk', moves: ['Fake Out', 'Dire Claw', 'Close Combat', 'Protect'] },
           { id: 'Whimsicott', ability: 'Prankster (恶作剧之心)', item: 'Covert Cloak', tera: 'Ghost', spread: 'fast_spa', moves: ['Moonblast', 'Tailwind', 'Encore', 'Protect'] },
-          { id: 'Ursaluna-Bloodmoon', ability: 'Mind\'s Eye (心眼)', item: 'Life Orb', tera: 'Normal', spread: 'tr_spa', moves: ['Blood Moon', 'Earth Power', 'Hyper Voice', 'Protect'] }
+          { id: 'Gengar', ability: 'Cursed Body (诅咒之躯)', item: 'Sitrus Berry', tera: 'Ghost', spread: 'fast_spa', moves: ['Shadow Ball', 'Sludge Bomb', 'Perish Song', 'Protect'] }
         ]
       },
       {
@@ -2713,7 +2828,7 @@
 
       let data;
       try {
-        const resp = await fetchWithTimeout(`https://pokeapi.co/api/v2/pokemon/${entry.artId || entry.slug}`, {}, 6000);
+        const resp = await fetchWithTimeout(`https://pokeapi.co/api/v2/pokemon/${entry.artId || entry.slug}`, {}, 10000);
         if (!resp.ok) throw new Error('无法获取宝可梦数据');
         data = await resp.json();
       } catch (restErr) {
@@ -2769,6 +2884,8 @@
         id: entry.id,
         slug: entry.slug,
         zh: entry.zh,
+        zhAlt: entry.zhAlt || '',
+        ja: entry.ja || '',
         dex: entry.dex || data.id,
         artId: data.id,
         types,
@@ -2858,10 +2975,16 @@
     function getPoke(id) {
       let p = POKEDEX.find(x => x.id === id);
       if (!p && id) {
-        // Safe placeholder so rendering never crashes while hydrating from PokéAPI
+        const idxEntry = (state.dexIndex || []).find(x => x.id === id || x.slug === id);
         p = {
-          id, slug: id.toLowerCase().replace(/\s+/g, '-'), zh: id, dex: 0, artId: 0,
-          types: ['Normal'], tier: 'standard',
+          id,
+          slug: idxEntry ? idxEntry.slug : id.toLowerCase().replace(/\s+/g, '-'),
+          zh: idxEntry ? idxEntry.zh : id,
+          zhAlt: idxEntry ? (idxEntry.zhAlt || '') : '',
+          ja: idxEntry ? (idxEntry.ja || '') : '',
+          dex: idxEntry ? (idxEntry.dex || 0) : 0,
+          artId: idxEntry ? (idxEntry.artId || idxEntry.dex || 0) : 0,
+          types: ['Normal'], tier: idxEntry ? (idxEntry.tier || 'standard') : 'standard',
           stats: { hp: 80, atk: 80, def: 80, spa: 80, spd: 80, spe: 80 },
           abilities: ['Pressure'], defaultItem: 'Leftovers', defaultTera: 'Normal',
           defaultSpread: 'fast_atk', moves: ['Protect'], _isPlaceholder: true
@@ -2921,6 +3044,129 @@
     // ==========================================
     // 8. STRICT SCORING & OPTIMIZATION ENGINE
     // ==========================================
+    // ==========================================
+    // FORMAT VISA / LEGALITY ENGINE (ALL FORMATS)
+    // ==========================================
+    const VISA_PARADOX = new Set([
+      'Great Tusk', 'Scream Tail', 'Brute Bonnet', 'Flutter Mane', 'Slither Wing', 'Sandy Shocks',
+      'Roaring Moon', 'Walking Wake', 'Gouging Fire', 'Raging Bolt',
+      'Iron Treads', 'Iron Bundle', 'Iron Hands', 'Iron Jugulis', 'Iron Moth', 'Iron Thorns',
+      'Iron Valiant', 'Iron Leaves', 'Iron Boulder', 'Iron Crown'
+    ]);
+    const VISA_RUINS = new Set(['Wo-Chien', 'Chien-Pao', 'Ting-Lu', 'Chi-Yu']);
+    const VISA_HOME_REG_D = new Set([
+      'Urshifu', 'Urshifu-Rapid-Strike', 'Landorus', 'Landorus-Therian', 'Tornadus', 'Tornadus-Therian',
+      'Thundurus', 'Thundurus-Therian', 'Enamorus', 'Enamorus-Therian', 'Cresselia', 'Heatran',
+      'Ursaluna', 'Rillaboom', 'Sneasler', 'Arcanine-Hisui', 'Goodra-Hisui', 'Basculegion',
+      'Zapdos', 'Moltres', 'Articuno', 'Zapdos-Galar', 'Moltres-Galar', 'Articuno-Galar', 'Regidrago', 'Regieleki'
+    ]);
+    const VISA_KITAKAMI_REG_E = new Set([
+      'Ogerpon', 'Ogerpon-Wellspring', 'Ogerpon-Hearthflame', 'Ogerpon-Cornerstone',
+      'Ursaluna-Bloodmoon', 'Sinistcha', 'Okidogi', 'Munkidori', 'Fezandipiti'
+    ]);
+    const VISA_INDIGO_REG_F = new Set([
+      'Incineroar', 'Whimsicott', 'Archaludon', 'Hydrapple', 'Porygon2', 'Smeargle', 'Primarina',
+      'Duraludon', 'Terapagos', 'Terapagos-Terastal', 'Excadrill', 'Metagross', 'Latias', 'Latios',
+      'Entei', 'Raikou', 'Suicune', 'Cobalion', 'Terrakion', 'Virizion'
+    ]);
+    const VISA_CHAMPIONS_BAN = new Set([
+      ...VISA_PARADOX, ...VISA_RUINS,
+      'Urshifu', 'Urshifu-Rapid-Strike', 'Ogerpon', 'Ogerpon-Wellspring', 'Ogerpon-Hearthflame', 'Ogerpon-Cornerstone',
+      'Terapagos', 'Terapagos-Terastal', 'Pecharunt', 'Okidogi', 'Munkidori', 'Fezandipiti',
+      'Walking Wake', 'Iron Leaves', 'Gouging Fire', 'Raging Bolt', 'Iron Boulder', 'Iron Crown',
+      'Landorus', 'Landorus-Therian', 'Tornadus', 'Tornadus-Therian', 'Thundurus', 'Thundurus-Therian', 'Enamorus',
+      'Cresselia', 'Regidrago', 'Regieleki', 'Archaludon', 'Ursaluna-Bloodmoon'
+    ]);
+    const VISA_CHAMPIONS_MC = new Set([
+      'Salamence', 'Salamence-Mega', 'Rillaboom', 'Cinderace', 'Inteleon', 'Indeedee', 'Indeedee-F',
+      'Baxcalibur', 'Golisopod', 'Sirfetch\'d', 'Toxtricity', 'Pawmot', 'Mabosstiff', 'Arboliva',
+      'Lucario-Mega-Z', 'Garchomp-Mega-Z', 'Absol-Mega-Z', 'Golisopod-Mega', 'Baxcalibur-Mega'
+    ]);
+    const VISA_CHAMPIONS_MD = new Set([
+      'Heatran', 'Heatran-Mega', 'Dondozo', 'Tatsugiri', 'Tatsugiri-Mega',
+      'Latias', 'Latias-Mega', 'Latios', 'Latios-Mega'
+    ]);
+    const CHAMPIONS_ITEM_TIER = {
+      'Life Orb': 2, 'Expert Belt': 2, 'Muscle Band': 2, 'Wise Glasses': 2, 'Iron Ball': 2,
+      'Heat Rock': 2, 'Damp Rock': 2, 'Smooth Rock': 2, 'Icy Rock': 2, 'Light Clay': 2, 'Wide Lens': 2, 'Metronome': 2,
+      'Rocky Helmet': 3, 'Air Balloon': 3, 'Electric Seed': 3, 'Psychic Seed': 3, 'Misty Seed': 3, 'Grassy Seed': 3,
+      'Terrain Extender': 3, 'Red Card': 3, 'Eject Button': 3, 'Salamencite': 3,
+      'Choice Band': 4, 'Choice Specs': 4, 'Assault Vest': 4, 'Weakness Policy': 4, 'Mirror Herb': 4,
+      'Flame Orb': 4, 'Toxic Orb': 4, 'Adrenaline Orb': 4, 'Heatranite': 4, 'Tatsugirinite': 4, 'Latiasite': 4, 'Latiosite': 4
+    };
+
+    function checkPokemonVisa(p, fmt, item = '') {
+      if (!p || !fmt) return { legal: true, reason: '' };
+      if (fmt.isFreeOc || fmt.id === 'free_no_limits' || fmt.id === 'smogon_national_dex') {
+        if (fmt.id === 'smogon_national_dex' && p.tier === 'restricted') {
+          return { legal: false, reason: 'National Dex OU 禁用一级神' };
+        }
+        return { legal: true, reason: '' };
+      }
+
+      const slug = (p.slug || p.id || '').toLowerCase();
+      if (p.dex && fmt.maxDex && p.dex > fmt.maxDex) {
+        return { legal: false, reason: `图鉴 #${p.dex} 超出 Gen ${fmt.gen} 范围 (#1–#${fmt.maxDex})` };
+      }
+      if ((slug.includes('-alola') && fmt.gen < 7) || ((slug.includes('-galar') || slug.includes('-hisui')) && fmt.gen < 8) || (slug.includes('-paldea') && fmt.gen < 9)) {
+        return { legal: false, reason: `该地区形态在 Gen ${fmt.gen} 尚未登场` };
+      }
+      if (p.tier === 'restricted' && fmt.maxRestricted === 0) {
+        return { legal: false, reason: `${fmt.name} 禁用一级神` };
+      }
+      if (p.tier === 'mega' && !fmt.allowMega) {
+        return { legal: false, reason: `${fmt.name} 不支持 Mega 进化` };
+      }
+      if (fmt.isLc && !isNfePokemon(p)) {
+        return { legal: false, reason: '小小杯 (LC) 仅限未进化初阶宝可梦' };
+      }
+
+      if (fmt.championsTier) {
+        const tier = fmt.championsTier;
+        if (VISA_CHAMPIONS_BAN.has(p.id) || VISA_PARADOX.has(p.id) || VISA_RUINS.has(p.id)) {
+          return { legal: false, reason: `暂无 Pokémon Champions 签证 (${p.zh} 尚未在该系列开放)` };
+        }
+        if (tier < 3 && VISA_CHAMPIONS_MC.has(p.id)) {
+          return { legal: false, reason: `${p.zh} 于 Reg M-C 才解锁签证` };
+        }
+        if (tier < 4 && VISA_CHAMPIONS_MD.has(p.id)) {
+          return { legal: false, reason: `${p.zh} 于 Reg M-D 才解锁签证` };
+        }
+        if (item && CHAMPIONS_ITEM_TIER[item] && CHAMPIONS_ITEM_TIER[item] > tier) {
+          const tName = ['','M-A','M-B','M-C','M-D'][CHAMPIONS_ITEM_TIER[item]];
+          return { legal: false, reason: `道具【${ITEMS.find(x => x.id === item)?.zh || item}】于 Reg ${tName} 才开放` };
+        }
+        return { legal: true, reason: '' };
+      }
+
+      if (p.tier === 'paradox_sub' && !fmt.allowParadoxSub) {
+        return { legal: false, reason: `${fmt.name} 禁用悖谬与二级神` };
+      }
+      if (fmt.id === 'vgc_reg_a') {
+        if (VISA_PARADOX.has(p.id) || VISA_RUINS.has(p.id) || VISA_HOME_REG_D.has(p.id) || VISA_KITAKAMI_REG_E.has(p.id) || VISA_INDIGO_REG_F.has(p.id)) {
+          return { legal: false, reason: 'Reg A 仅限帕底亚本土图鉴（无悖谬/四灾/HOME/DLC签证）' };
+        }
+      } else if (fmt.id === 'vgc_reg_b') {
+        if (VISA_RUINS.has(p.id) || VISA_HOME_REG_D.has(p.id) || VISA_KITAKAMI_REG_E.has(p.id) || VISA_INDIGO_REG_F.has(p.id)) {
+          return { legal: false, reason: 'Reg B 尚未开放四灾厄、HOME 与 DLC 宝可梦签证' };
+        }
+      } else if (fmt.id === 'vgc_reg_c') {
+        if (VISA_HOME_REG_D.has(p.id) || VISA_KITAKAMI_REG_E.has(p.id) || VISA_INDIGO_REG_F.has(p.id)) {
+          return { legal: false, reason: 'Reg C 尚未开放 HOME 与 DLC 宝可梦签证' };
+        }
+      } else if (fmt.id === 'vgc_reg_d') {
+        if (VISA_KITAKAMI_REG_E.has(p.id) || VISA_INDIGO_REG_F.has(p.id)) {
+          return { legal: false, reason: 'Reg D 尚未开放碧之假面与蓝之圆盘 DLC 宝可梦签证' };
+        }
+      } else if (fmt.id === 'vgc_reg_e') {
+        if (VISA_INDIGO_REG_F.has(p.id)) {
+          return { legal: false, reason: 'Reg E 尚未开放蓝之圆盘 DLC 宝可梦签证（如炽焰咆哮虎/猛雷鼓等）' };
+        }
+      }
+
+      return { legal: true, reason: '' };
+    }
+
     function analyzeTeam(customTeam = null, customFormatId = null) {
       const fmt = FORMATS[customFormatId || state.formatId];
       const teamArr = customTeam || state.team;
@@ -3023,7 +3269,7 @@
         // Check each move's generation
         m.moves.forEach(mvName => {
           const mv = MOVES[mvName];
-          const isNatDexOrFree = fmt.id === 'smogon_national_dex' || fmt.id === 'free_no_limits';
+          const isNatDexOrFree = fmt.id === 'smogon_national_dex' || fmt.id === 'free_no_limits' || fmt.isFreeOc;
           if (mv && mv.gen && fmt.gen && mv.gen > fmt.gen) {
             isLegal = false;
             fmtScore -= 12;
@@ -3042,25 +3288,32 @@
         });
       });
 
-      // Restricted / Paradox / Mega Legality
+      // Assault Vest + Status Move Tactical Conflict Check
+      activeMembers.forEach(m => {
+        if (m.item === 'Assault Vest') {
+          const p = getPoke(m.id);
+          const badStatus = (m.moves || []).filter(mvN => MOVES[mvN]?.cat === 'Status').map(mvN => MOVES[mvN]?.zh || mvN);
+          if (badStatus.length > 0 && !fmt.isFreeOc) {
+            suggestions.push({
+              title: `突击背心招式冲突：${p.zh}`,
+              detail: `${p.zh} 携带了【突击背心】时对战中无法点出变化技能（当前含：${badStatus.join('、')}），建议更换为攻击招式或调整道具。`
+            });
+          }
+        }
+      });
+
+      // Restricted / Paradox / Mega / Format Visa Legality
       let restrictedCount = 0;
       activeMembers.forEach(m => {
         const p = getPoke(m.id);
         if (p.tier === 'restricted') restrictedCount++;
-        if (p.tier === 'paradox_sub' && !fmt.allowParadoxSub) {
+        const visa = checkPokemonVisa(p, fmt, m.item);
+        if (!visa.legal) {
           isLegal = false;
           fmtScore -= 35;
           criticals.push({
-            title: `赛制禁用宝可梦：${p.zh}`,
-            detail: `${fmt.name} 禁止使用二级神与悖谬宝可梦，请将 ${p.zh} 替换为常规宝可梦。`
-          });
-        }
-        if (p.tier === 'mega' && !fmt.allowMega) {
-          isLegal = false;
-          fmtScore -= 35;
-          criticals.push({
-            title: `赛制不支持 Mega 进化：${p.zh}`,
-            detail: `${p.zh} 仅可在支持 Mega 进化的赛制（如 Reg M-A 或 National Dex）中使用。`
+            title: `无当前赛制签证：${p.zh}`,
+            detail: visa.reason
           });
         }
       });
@@ -3827,7 +4080,7 @@
                 <div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-change-slot="${idx}" class="text-left text-sm font-bold text-white hover:text-indigo-300 transition">${tPokeName(p)}</button>
-                    ${tierBadge}${old_ms ? `<span class="rounded border border-fuchsia-400/50 bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-fuchsia-200">可Mega</span>` : ""}<span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${getPokemonRole(member, p).cls}">${getPokemonRole(member, p).label}</span>
+                    ${tierBadge}${(() => { const v = checkPokemonVisa(p, FORMATS[state.formatId], member.item); return v.legal ? '' : `<span title="${v.reason}" class="rounded border border-rose-500/60 bg-rose-500/25 px-1.5 py-0.5 text-[10px] font-bold text-rose-200">无签证</span>`; })()}${old_ms ? `<span class="rounded border border-fuchsia-400/50 bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-fuchsia-200">可Mega</span>` : ""}<span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${getPokemonRole(member, p).cls}">${getPokemonRole(member, p).label}</span>
                   </div>
                   <div class="mt-1 flex items-center gap-1">
                     ${p.types.map(t => typeBadge(t, true)).join('')}
@@ -4774,8 +5027,10 @@
       const defSpeCalc = calcLv50Stat(defObj.stats.spe, defObj.evs?.spe || 0, 'spe', defObj.nature) * (defObj.item === 'Choice Scarf' ? 1.5 : 1);
 
       let mvType = mv.type;
-      if (mvLow === 'tera blast' && options.atkTera && atkMember.tera && atkMember.tera !== 'Stellar') {
+      const isStellarAtk = options.atkTera && atkMember.tera === 'Stellar';
+      if ((mvLow === 'tera blast' || mvLow === 'tera starstorm') && options.atkTera && atkMember.tera) {
         mvType = atkMember.tera;
+        if (isStellarAtk && mvLow === 'tera blast') pwr = 100;
         const aVal = calcLv50Stat(atkPoke.stats.atk, atkMember.evs?.atk || 0, 'atk', atkMember.nature);
         const sVal = calcLv50Stat(atkPoke.stats.spa, atkMember.evs?.spa || 0, 'spa', atkMember.nature);
         if (aVal > sVal) isPhys = true;
@@ -4895,7 +5150,7 @@
         }
       }
 
-      const activeDefTypes = options.defTera ? [options.defTera] : defObj.types;
+      const activeDefTypes = (options.defTera && options.defTera !== 'Stellar') ? [options.defTera] : defObj.types;
       const isGrounded = !activeDefTypes.includes('Flying') && (ignoreDefAb || !defAb.includes('levitate'));
 
       // Priority-blocking, Bulletproof, Soundproof, Wind Rider, Weather immunities
@@ -4937,6 +5192,9 @@
       const defFullHp = options.defFullHp !== false;
       if (!ignoreDefAb && defAb.includes('tera shell') && defFullHp && eff > 0) {
         eff = 0.5;
+      }
+      if (mvType === 'Stellar') {
+        eff = options.defTera ? 2 : 1;
       }
       if (eff === 0) {
         return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, effPwr: pwr, critLabel: '-', verdict: '免疫无效 (0x)' };
@@ -5048,7 +5306,9 @@
       const isOrigStab = atkPoke.types.includes(mvType);
       const isTeraStab = options.atkTera && atkMember.tera === mvType;
       let stab = 1;
-      if (isOrigStab && isTeraStab) stab = atkAb.includes('adaptability') ? 2.25 : 2.0;
+      if (isStellarAtk) {
+        stab = isOrigStab ? 2.0 : 1.2;
+      } else if (isOrigStab && isTeraStab) stab = atkAb.includes('adaptability') ? 2.25 : 2.0;
       else if (isOrigStab || isTeraStab) stab = atkAb.includes('adaptability') ? 2.0 : 1.5;
 
       const tinted = (atkAb.includes('tinted lens') && eff < 1) ? 2 : ((atkAb.includes('neuroforce') && eff >= 2) ? 1.25 : 1);
@@ -5498,7 +5758,7 @@
         if (p.dex > (fmt.maxDex || 1025)) return false;
         if (p.tier === 'restricted' && curRestricted >= fmt.maxRestricted) return false;
         if (p.tier === 'paradox_sub' && !fmt.allowParadoxSub) return false;
-        if (p.tier === 'mega' && !fmt.allowMega) return false;
+        if (!checkPokemonVisa(p, fmt).legal) return false;
         return true;
       }).slice(0, 18);
 
@@ -5948,57 +6208,75 @@
     // ==========================================
     // TEAM CARD PNG GENERATOR (队伍长图导出)
     // ==========================================
-    function loadImgSafe(urls) {
+    async function loadImgSafe(urls) {
       const list = Array.isArray(urls) ? urls.filter(Boolean) : [urls];
+      // Primary: fetch as CORS blob with no-store so non-CORS <img> cache never breaks Canvas
+      for (const u of list) {
+        try {
+          const resp = await fetchWithTimeout(u, { mode: 'cors', cache: 'no-store' }, 4500);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            const objUrl = URL.createObjectURL(blob);
+            const loaded = await new Promise(res => {
+              const img = new Image();
+              img.onload = () => { URL.revokeObjectURL(objUrl); res(img); };
+              img.onerror = () => { URL.revokeObjectURL(objUrl); res(null); };
+              img.src = objUrl;
+            });
+            if (loaded) return loaded;
+          }
+        } catch (e) {}
+      }
+      // Fallback: direct Image with cache-busting query
       return new Promise(resolve => {
-        let idx = 0;
-        let done = false;
-        const timer = setTimeout(() => { if (!done) { done = true; resolve(null); } }, 5000);
+        let idx = 0, done = false;
+        const timer = setTimeout(() => { if (!done) { done = true; resolve(null); } }, 4000);
         function tryNext() {
-          if (done) return;
-          if (idx >= list.length) {
-            done = true;
-            clearTimeout(timer);
-            resolve(null);
+          if (done || idx >= list.length) {
+            if (!done) { done = true; clearTimeout(timer); resolve(null); }
             return;
           }
           const img = new Image();
           img.crossOrigin = 'anonymous';
-          img.onload = () => {
-            if (!done) { done = true; clearTimeout(timer); resolve(img); }
-          };
-          img.onerror = () => {
-            idx++;
-            tryNext();
-          };
-          img.src = list[idx];
+          img.onload = () => { if (!done) { done = true; clearTimeout(timer); resolve(img); } };
+          img.onerror = () => { idx++; tryNext(); };
+          const sep = list[idx].includes('?') ? '&' : '?';
+          img.src = list[idx] + sep + 'cors=1';
         }
         tryNext();
       });
     }
 
-    async function generateTeamCardPng() {
+    let cachedPngKey = '';
+    let cachedPngImgs = null;
+    async function generateTeamCardPng(isLiveUpdate = false) {
       const active = state.team.filter(Boolean);
       if (active.length === 0) {
         showToast('队伍为空，无法生成长图', 'warn');
         return;
       }
-      showToast('正在绘制含宝可梦立绘的高清长图...', 'info');
+      if (!isLiveUpdate) showToast('正在绘制含宝可梦立绘的高清长图...', 'info');
       const res = analyzeTeam();
       const fmt = FORMATS[state.formatId];
 
-      // Preload all 6 Pokemon artworks concurrently
-      const imgs = await Promise.all(state.team.map(m => {
-        if (!m) return Promise.resolve(null);
-        const p = getPoke(m.id);
-        const artId = p.artId || p.dex;
-        return loadImgSafe([
-          `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${artId}.png`,
-          `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${artId}.png`,
-          `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${artId}.png`,
-          `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${artId}.png`
-        ]);
-      }));
+      const teamImgKey = state.team.map(m => m ? m.id : '').join('|');
+      let imgs = cachedPngImgs;
+      const allCachedOk = imgs && state.team.every((m, idx) => !m || imgs[idx]);
+      if (!isLiveUpdate || !allCachedOk || cachedPngKey !== teamImgKey) {
+        imgs = await Promise.all(state.team.map(m => {
+          if (!m) return Promise.resolve(null);
+          const p = getPoke(m.id);
+          const artId = p.artId || p.dex;
+          return loadImgSafe([
+            `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${artId}.png`,
+            `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${artId}.png`,
+            `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${artId}.png`,
+            `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${artId}.png`
+          ]);
+        }));
+        cachedPngKey = teamImgKey;
+        cachedPngImgs = imgs;
+      }
 
       const canvas = document.createElement('canvas');
       const W = 1080;
@@ -6007,124 +6285,325 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
+      const hideScore = document.getElementById('png-hide-score')?.checked || false;
+      const themeKey = document.getElementById('png-theme')?.value || 'midnight';
+      const patternKey = document.getElementById('png-pattern')?.value || 'pokeball';
+      const showDeco = document.getElementById('png-show-deco')?.checked !== false;
+
+      const PNG_THEMES = {
+        midnight:       { bg: ['#1e3a8a', '#172554', '#0f172a'], hdr: ['#be123c', '#e11d48', '#be123c'], accent: '#facc15', card: 'rgba(15, 23, 42, 0.90)', cardBorder: 'rgba(96, 165, 250, 0.55)', text: '#ffffff', sub: '#93c5fd', muted: '#cbd5e1', pill: 'rgba(30, 41, 59, 0.92)', pillText: '#f1f5f9', hdrText: '#fde047', hdrSub: '#ffe4e6', pat: 'rgba(255,255,255,0.06)' },
+        scarlet_violet: { bg: ['#581c87', '#3b0764', '#1e1b4b'], hdr: ['#dc2626', '#7e22ce', '#4338ca'], accent: '#38bdf8', card: 'rgba(24, 16, 48, 0.88)', cardBorder: 'rgba(192, 132, 252, 0.6)', text: '#ffffff', sub: '#e9d5ff', muted: '#cbd5e1', pill: 'rgba(46, 26, 71, 0.9)', pillText: '#f8fafc', hdrText: '#fef08a', hdrSub: '#f3e8ff', pat: 'rgba(216,180,254,0.08)' },
+        crimson:        { bg: ['#7f1d1d', '#450a0a', '#18181b'], hdr: ['#ea580c', '#dc2626', '#991b1b'], accent: '#fbbf24', card: 'rgba(24, 24, 27, 0.90)', cardBorder: 'rgba(251, 146, 60, 0.6)', text: '#ffffff', sub: '#fed7aa', muted: '#d4d4d8', pill: 'rgba(39, 39, 42, 0.92)', pillText: '#fafafa', hdrText: '#fef08a', hdrSub: '#ffedd5', pat: 'rgba(251,146,60,0.08)' },
+        emerald:        { bg: ['#065f46', '#064e3b', '#022c22'], hdr: ['#059669', '#0d9488', '#047857'], accent: '#fde047', card: 'rgba(6, 36, 30, 0.90)', cardBorder: 'rgba(52, 211, 153, 0.55)', text: '#ffffff', sub: '#a7f3d0', muted: '#d1fae5', pill: 'rgba(17, 56, 46, 0.92)', pillText: '#ecfdf5', hdrText: '#fef08a', hdrSub: '#d1fae5', pat: 'rgba(110,231,183,0.08)' },
+        sakura:         { bg: ['#9d174d', '#831843', '#4c0519'], hdr: ['#ec4899', '#f472b6', '#db2777'], accent: '#fef08a', card: 'rgba(59, 7, 36, 0.86)', cardBorder: 'rgba(249, 168, 212, 0.65)', text: '#ffffff', sub: '#fbcfe8', muted: '#fce7f3', pill: 'rgba(80, 17, 52, 0.9)', pillText: '#fdf2f8', hdrText: '#ffffff', hdrSub: '#fce7f3', pat: 'rgba(251,207,232,0.10)' },
+        gold:           { bg: ['#78350f', '#451a03', '#09090b'], hdr: ['#d97706', '#f59e0b', '#b45309'], accent: '#fef08a', card: 'rgba(24, 20, 14, 0.90)', cardBorder: 'rgba(250, 204, 21, 0.65)', text: '#ffffff', sub: '#fde68a', muted: '#e7e5e4', pill: 'rgba(41, 32, 20, 0.92)', pillText: '#fefce8', hdrText: '#ffffff', hdrSub: '#fef3c7', pat: 'rgba(250,204,21,0.08)' },
+        volt:           { bg: ['#854d0e', '#422006', '#18181b'], hdr: ['#eab308', '#ca8a04', '#a16207'], accent: '#fef08a', card: 'rgba(24, 24, 27, 0.90)', cardBorder: 'rgba(250, 204, 21, 0.65)', text: '#ffffff', sub: '#fef08a', muted: '#e4e4e7', pill: 'rgba(39, 39, 42, 0.92)', pillText: '#fefce8', hdrText: '#0f172a', hdrSub: '#422006', pat: 'rgba(250,204,21,0.09)' },
+        ghost:          { bg: ['#312e81', '#1e1b4b', '#09090b'], hdr: ['#6366f1', '#4f46e5', '#3730a3'], accent: '#c4b5fd', card: 'rgba(15, 13, 35, 0.90)', cardBorder: 'rgba(167, 139, 250, 0.6)', text: '#ffffff', sub: '#ddd6fe', muted: '#cbd5e1', pill: 'rgba(30, 27, 75, 0.92)', pillText: '#f5f3ff', hdrText: '#fef08a', hdrSub: '#e0e7ff', pat: 'rgba(167,139,250,0.09)' },
+        glacier:        { bg: ['#0e7490', '#164e63', '#082f49'], hdr: ['#06b6d4', '#0891b2', '#0e7490'], accent: '#a5f3fc', card: 'rgba(8, 47, 73, 0.88)', cardBorder: 'rgba(103, 232, 249, 0.6)', text: '#ffffff', sub: '#cffafe', muted: '#bae6fd', pill: 'rgba(14, 65, 95, 0.92)', pillText: '#ecfeff', hdrText: '#ffffff', hdrSub: '#cffafe', pat: 'rgba(165,243,252,0.09)' },
+        sunset:         { bg: ['#9a3412', '#7c2d12', '#431407'], hdr: ['#f97316', '#ea580c', '#c2410c'], accent: '#fde047', card: 'rgba(43, 18, 8, 0.88)', cardBorder: 'rgba(253, 186, 116, 0.6)', text: '#ffffff', sub: '#fed7aa', muted: '#ffedd5', pill: 'rgba(67, 25, 12, 0.92)', pillText: '#fff7ed', hdrText: '#ffffff', hdrSub: '#ffedd5', pat: 'rgba(253,186,116,0.09)' },
+        obsidian:       { bg: ['#18181b', '#09090b', '#000000'], hdr: ['#27272a', '#3f3f46', '#18181b'], accent: '#38bdf8', card: 'rgba(24, 24, 27, 0.94)', cardBorder: 'rgba(113, 113, 122, 0.6)', text: '#ffffff', sub: '#38bdf8', muted: '#a1a1aa', pill: 'rgba(39, 39, 42, 0.95)', pillText: '#f4f4f5', hdrText: '#fde047', hdrSub: '#e4e4e7', pat: 'rgba(255,255,255,0.05)' },
+        minimal:        { bg: ['#f8fafc', '#e2e8f0', '#cbd5e1'], hdr: ['#1e293b', '#334155', '#0f172a'], accent: '#3b82f6', card: 'rgba(255, 255, 255, 0.95)', cardBorder: 'rgba(148, 163, 184, 0.6)', text: '#0f172a', sub: '#2563eb', muted: '#475569', pill: '#f1f5f9', pillText: '#1e293b', hdrText: '#fde047', hdrSub: '#e2e8f0', pat: 'rgba(15,23,42,0.05)' }
+      };
+      const th = PNG_THEMES[themeKey] || PNG_THEMES.midnight;
+
+      const drawRoundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      const drawPokeballDeco = (cx, cy, r, color, alpha = 1) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(2, r * 0.08);
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx - r * 0.32, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + r * 0.32, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r * 0.32, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r * 0.14, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+        ctx.restore();
+      };
+
+      const drawStarDeco = (cx, cy, r, color, alpha = 1) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.fill();
+        ctx.restore();
+      };
+
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#1e3a8a');
-      bg.addColorStop(0.5, '#172554');
-      bg.addColorStop(1, '#0f172a');
+      bg.addColorStop(0, th.bg[0]);
+      bg.addColorStop(0.5, th.bg[1]);
+      bg.addColorStop(1, th.bg[2]);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
+      // Background Pattern Layer
+      if (patternKey === 'pokeball') {
+        for (let py = 140; py < H; py += 110) {
+          for (let px = (Math.floor(py / 110) % 2) * 55 + 40; px < W; px += 120) {
+            drawPokeballDeco(px, py, 28, th.pat, 1);
+          }
+        }
+      } else if (patternKey === 'hex') {
+        ctx.save();
+        ctx.strokeStyle = th.pat;
+        ctx.lineWidth = 2;
+        const hr = 36;
+        for (let py = 120; py < H + 40; py += hr * 1.55) {
+          for (let px = (Math.floor(py / (hr * 1.55)) % 2) * hr * 0.88; px < W + 40; px += hr * 1.76) {
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const ang = (Math.PI / 3) * k + Math.PI / 6;
+              const vx = px + hr * Math.cos(ang), vy = py + hr * Math.sin(ang);
+              if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      } else if (patternKey === 'stars') {
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 197 + 43) % (W - 60)) + 30;
+          const sy = ((i * 131 + 120) % (H - 140)) + 120;
+          const sr = (i % 3 === 0) ? 14 : 8;
+          drawStarDeco(sx, sy, sr, th.accent, 0.22);
+        }
+      } else if (patternKey === 'stripes') {
+        ctx.save();
+        ctx.strokeStyle = th.pat;
+        ctx.lineWidth = 14;
+        for (let sx = -H; sx < W + H; sx += 56) {
+          ctx.beginPath(); ctx.moveTo(sx, 112); ctx.lineTo(sx + H, H + 112); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (patternKey === 'dots') {
+        ctx.save();
+        ctx.fillStyle = th.pat;
+        for (let py = 128; py < H; py += 42) {
+          for (let px = (Math.floor(py / 42) % 2) * 21 + 20; px < W; px += 42) {
+            ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+      } else if (patternKey === 'grid') {
+        ctx.save();
+        ctx.strokeStyle = th.pat;
+        ctx.lineWidth = 1.5;
+        for (let gx = 0; gx < W; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 112); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 112; gy < H; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        ctx.restore();
+      } else if (patternKey === 'lightning') {
+        ctx.save();
+        ctx.strokeStyle = th.accent;
+        ctx.globalAlpha = 0.14;
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 16; i++) {
+          const lx = ((i * 173 + 60) % (W - 80)) + 40;
+          const ly = ((i * 139 + 140) % (H - 180)) + 130;
+          ctx.beginPath();
+          ctx.moveTo(lx + 10, ly);
+          ctx.lineTo(lx - 6, ly + 18);
+          ctx.lineTo(lx + 6, ly + 18);
+          ctx.lineTo(lx - 8, ly + 38);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (patternKey === 'waves') {
+        ctx.save();
+        ctx.strokeStyle = th.pat;
+        ctx.lineWidth = 3;
+        for (let wy = 140; wy < H; wy += 52) {
+          ctx.beginPath();
+          for (let wx = 0; wx <= W; wx += 30) {
+            const yOff = Math.sin(wx * 0.03) * 10;
+            if (wx === 0) ctx.moveTo(wx, wy + yOff); else ctx.lineTo(wx, wy + yOff);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Extra Pokemon Decorations (Corner Emblems & Sparkles)
+      if (showDeco) {
+        drawPokeballDeco(W - 95, H - 95, 76, th.accent, 0.16);
+        drawPokeballDeco(90, H - 70, 52, th.accent, 0.12);
+        drawStarDeco(W - 48, 148, 14, th.accent, 0.65);
+        drawStarDeco(36, 142, 11, th.accent, 0.55);
+        drawStarDeco(W / 2, H - 46, 10, th.accent, 0.55);
+      }
+
       // Header Banner
       const hdrGrad = ctx.createLinearGradient(0, 0, W, 0);
-      hdrGrad.addColorStop(0, '#be123c');
-      hdrGrad.addColorStop(0.5, '#e11d48');
-      hdrGrad.addColorStop(1, '#be123c');
+      hdrGrad.addColorStop(0, th.hdr[0]);
+      hdrGrad.addColorStop(0.5, th.hdr[1]);
+      hdrGrad.addColorStop(1, th.hdr[2]);
       ctx.fillStyle = hdrGrad;
       ctx.fillRect(0, 0, W, 112);
-      ctx.fillStyle = '#facc15';
+      ctx.fillStyle = th.accent;
       ctx.fillRect(0, 108, W, 5);
+      if (showDeco) {
+        drawPokeballDeco(W - 36, 56, 44, '#ffffff', 0.18);
+      }
 
-      ctx.fillStyle = '#fde047';
+      // Top-Left Red & White Poké Ball Icon
+      {
+        const bx = 62, by = 56, br = 27;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(bx, by, br, Math.PI, 0); ctx.closePath();
+        ctx.fillStyle = '#ef4444'; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI); ctx.closePath();
+        ctx.fillStyle = '#ffffff'; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(bx - br + 1, by - 3, (br - 1) * 2, 6);
+        ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(bx, by, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#e2e8f0'; ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = th.hdrText;
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('PKM配队分析 · 战队配置卡片', 36, 54);
-      ctx.fillStyle = '#ffe4e6';
+      ctx.fillText('PKM配队分析 · 战队配置卡片', 106, 54);
+      ctx.fillStyle = th.hdrSub;
       ctx.font = '18px sans-serif';
-      ctx.fillText(`赛制：${fmt.name}  |  作者：Dawn`, 36, 86);
+      ctx.fillText(`赛制：${fmt.name}  |  作者：Dawn`, 106, 86);
 
-      // Score Badge
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-      ctx.fillRect(W - 240, 18, 204, 74);
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 38px sans-serif';
-      ctx.fillText(`${res.totalScore} 分`, W - 220, 62);
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(`${res.grade} 级`, W - 102, 60);
+      // Score Badge (Optional: Hidden when hideScore is checked!)
+      if (!hideScore) {
+        drawRoundRect(W - 242, 18, 206, 74, 14);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.fill();
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText(`${res.totalScore} 分`, W - 222, 62);
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(`${res.grade} 级`, W - 104, 60);
+      }
 
-      // Draw 6 Pokémon Cards (2 cols x 3 rows) with Artwork!
+      // Draw 6 Pokémon Cards (2 cols x 3 rows) with Artwork & Type Glow!
       const cardW = 496, cardH = 222, gap = 24, startX = 32, startY = 136;
       for (let i = 0; i < 6; i++) {
         const col = i % 2, row = Math.floor(i / 2);
         const x = startX + col * (cardW + gap);
         const y = startY + row * (cardH + 18);
 
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.55)';
+        drawRoundRect(x, y, cardW, cardH, 16);
+        ctx.fillStyle = th.card;
+        ctx.fill();
+        ctx.strokeStyle = th.cardBorder;
         ctx.lineWidth = 2;
-        ctx.fillRect(x, y, cardW, cardH);
-        ctx.strokeRect(x, y, cardW, cardH);
+        ctx.stroke();
 
         const m = state.team[i];
         if (!m) {
-          ctx.fillStyle = '#475569';
+          ctx.fillStyle = th.muted;
           ctx.font = '18px sans-serif';
-          ctx.fillText(`空槽位 ${i + 1}`, x + 200, y + 115);
+          ctx.fillText(`空槽位 ${i + 1}`, x + 204, y + 116);
           continue;
         }
         const p = getPoke(m.id);
-        ctx.fillStyle = TYPE_COLOR[p.types[0]] || '#6366f1';
-        ctx.fillRect(x, y, cardW, 6);
+        const mainTypeColor = TYPE_COLOR[p.types[0]] || '#6366f1';
+        ctx.fillStyle = mainTypeColor;
+        ctx.fillRect(x + 14, y, cardW - 28, 5);
 
-        // Draw Pokemon Artwork on left with glowing circle
+        // Glowing Aura Ring & Pokéball backdrop behind sprite
         ctx.save();
         ctx.beginPath();
-        ctx.arc(x + 62, y + 66, 44, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(51, 65, 85, 0.55)';
+        ctx.arc(x + 62, y + 66, 45, 0, Math.PI * 2);
+        ctx.fillStyle = mainTypeColor + '33';
         ctx.fill();
+        ctx.strokeStyle = mainTypeColor + 'aa';
+        ctx.lineWidth = 2;
+        ctx.stroke();
         ctx.restore();
+
+        if (showDeco) {
+          drawStarDeco(x + cardW - 22, y + 26, 8, th.accent, 0.7);
+        }
 
         if (imgs[i]) {
           try {
             ctx.drawImage(imgs[i], x + 18, y + 22, 88, 88);
           } catch (e) {}
         } else {
-          ctx.fillStyle = TYPE_COLOR[p.types[0]] || '#6366f1';
+          ctx.fillStyle = mainTypeColor;
           ctx.font = 'bold 20px sans-serif';
           ctx.fillText(tPokeName(p).slice(0, 2), x + 42, y + 73);
         }
 
-        // Name, Types, Ability & EVs shifted right of artwork
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = th.text;
         ctx.font = 'bold 22px sans-serif';
         ctx.fillText(tPokeName(p), x + 120, y + 40);
 
-        ctx.fillStyle = '#93c5fd';
+        ctx.fillStyle = th.sub;
         ctx.font = '14px sans-serif';
         const typesTxt = p.types.map(t => tType(t)).join(' / ');
         const itZh = ITEMS.find(it => it.id === m.item)?.zh || m.item || '无道具';
         ctx.fillText(`${typesTxt}  |  太晶：${tType(m.tera)}  |  ${itZh}`, x + 120, y + 68);
 
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = th.muted;
         ctx.font = '13px sans-serif';
         ctx.fillText(`特性：${tAbilityName(m.ability)} · ${formatEvSummary(m)}`, x + 120, y + 94);
 
-        // 4 Moves
         m.moves.slice(0, 4).forEach((mvN, mi) => {
           const mv = MOVES[mvN];
+          const mvCol = mv ? (TYPE_COLOR[mv.type] || '#64748b') : '#475569';
           const mx = x + 18 + (mi % 2) * 235;
           const my = y + 126 + Math.floor(mi / 2) * 40;
-          ctx.fillStyle = 'rgba(30, 41, 59, 0.92)';
-          ctx.fillRect(mx, my, 222, 32);
-          ctx.fillStyle = mv ? (TYPE_COLOR[mv.type] || '#64748b') : '#64748b';
-          ctx.fillRect(mx, my, 6, 32);
-          ctx.fillStyle = '#f1f5f9';
-          ctx.font = '14px sans-serif';
-          ctx.fillText(mv ? `${tMoveName(mvN)} (${tType(mv.type)})` : mvN, mx + 14, my + 21);
+          drawRoundRect(mx, my, 222, 32, 9);
+          ctx.fillStyle = mvCol;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.30)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.save();
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+          ctx.shadowBlur = 3;
+          ctx.font = 'bold 14px sans-serif';
+          ctx.fillText(mv ? `${tMoveName(mvN)} (${tType(mv.type)})` : (mvN || '—'), mx + 12, my + 21);
+          ctx.restore();
         });
       }
 
       if (state.teamNotes.trim()) {
-        ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
-        ctx.fillRect(32, 855, W - 64, 72);
-        ctx.fillStyle = '#fde047';
+        drawRoundRect(32, 855, W - 64, 72, 12);
+        ctx.fillStyle = th.card;
+        ctx.fill();
+        ctx.strokeStyle = th.cardBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = th.accent;
         ctx.font = 'bold 16px sans-serif';
         ctx.fillText('首发思路与备忘：', 48, 882);
-        ctx.fillStyle = '#e2e8f0';
+        ctx.fillStyle = th.text;
         ctx.font = '15px sans-serif';
         ctx.fillText(state.teamNotes.trim().slice(0, 68), 48, 910);
       }
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = th.muted;
       ctx.font = '14px sans-serif';
       ctx.fillText('PKM配队分析 · 作者：Dawn · 宝圈cn 兄贵 · 宝oc帕洛阿尔托&蒂法阿尔托', 32, H - 20);
 
@@ -6230,10 +6709,18 @@
         pool = POKEDEX.map(p => ({ ...p, isCurated: true }));
       } else {
         const map = new Map();
-        POKEDEX.forEach(p => map.set(p.id.toLowerCase(), { ...p, isCurated: true }));
+        const curatedDefaultDex = new Set();
+        const curatedArtIds = new Set();
+        POKEDEX.forEach(p => {
+          map.set(p.id.toLowerCase(), { ...p, isCurated: true });
+          if (p.artId) curatedArtIds.add(Number(p.artId));
+          if (p.dex && !p.slug && !p.id.includes('-')) curatedDefaultDex.add(Number(p.dex));
+        });
         state.dexIndex.forEach(d => {
           const key = d.id.toLowerCase();
-          if (!map.has(key)) {
+          const isDupDefault = Number(d.artId) === Number(d.dex) && curatedDefaultDex.has(Number(d.dex));
+          const isDupArt = d.artId && curatedArtIds.has(Number(d.artId));
+          if (!map.has(key) && !isDupDefault && !isDupArt) {
             map.set(key, { ...d, isCurated: false });
           }
         });
@@ -6261,15 +6748,8 @@
         : '';
 
       listEl.innerHTML = displayList.map(p => {
-        const slugLow = (p.slug || p.id).toLowerCase();
-        const illegalGen = (p.dex && fmt.maxDex && p.dex > fmt.maxDex) ||
-          (slugLow.includes('-alola') && fmt.gen < 7) ||
-          ((slugLow.includes('-galar') || slugLow.includes('-hisui')) && fmt.gen < 8) ||
-          (slugLow.includes('-paldea') && fmt.gen < 9);
-        const illegalInFmt = illegalGen ||
-          (p.tier === 'restricted' && fmt.maxRestricted === 0) ||
-          (p.tier === 'paradox_sub' && !fmt.allowParadoxSub) ||
-          (p.tier === 'mega' && !fmt.allowMega);
+        const visaCheck = checkPokemonVisa(p, fmt);
+        const illegalInFmt = !visaCheck.legal;
         const subInfo = p.types
           ? `${p.types.map(t => typeBadge(t, true)).join('')}<span class="ml-1 text-[11px] text-slate-400">${tUI('speShort')} ${p.stats.spe}</span>`
           : `<span class="text-[11px] text-slate-400">#${p.dex || p.artId} · 点击自动拉取属性与招式池</span>`;
@@ -6287,7 +6767,7 @@
                 </div>
               </div>
             </div>
-            ${illegalInFmt ? '<span class="shrink-0 rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] text-rose-300">当前赛制禁用</span>' : '<span class="text-xs font-medium text-indigo-400">选择</span>'}
+            ${illegalInFmt ? `<span title="${visaCheck.reason}" class="shrink-0 rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] text-rose-300">无签证/禁用</span>` : '<span class="text-xs font-medium text-indigo-400">选择</span>'}
           </button>
         `;
       }).join('') + extraNote;
@@ -6298,7 +6778,7 @@
           const slot = state.activePickerSlot;
           if (state.pickerTarget !== 'calc_def' && state.pickerTarget !== 'speed_slot' && slot === null) return;
           let p = getPoke(pickId);
-          if (!p) {
+          if (!p || p._isPlaceholder) {
             const entry = state.dexIndex.find(x => x.id === pickId);
             if (!entry) return;
             btn.disabled = true;
@@ -7610,6 +8090,11 @@
 
 
     document.getElementById('btn-export-png').addEventListener('click', generateTeamCardPng);
+    ['png-hide-score', 'png-theme', 'png-pattern', 'png-show-deco'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        if (!document.getElementById('png-modal')?.classList.contains('hidden')) generateTeamCardPng(true);
+      });
+    });
     document.getElementById('png-close').addEventListener('click', () => {
       const m = document.getElementById('png-modal');
       m.classList.add('hidden');
