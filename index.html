@@ -2274,6 +2274,10 @@
       716, 717, 718, 789, 790, 791, 792, 800, 888, 889, 890, 898,
       1007, 1008, 1024
     ]);
+    const PARADOX_SPECIES_IDS = new Set([
+      984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995,
+      1005, 1006, 1009, 1010, 1020, 1021, 1022, 1023
+    ]);
 
     function titleCaseMove(slug) {
       return slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -2519,7 +2523,7 @@
 
       // Check localStorage v2 cache (only accept if it actually has Chinese names)
       try {
-        const cached = localStorage.getItem('poketeam_full_dex_v2');
+        const cached = localStorage.getItem('poketeam_full_dex_v3');
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed) && parsed.length > 900 && /[\u4e00-\u9fa5]/.test(parsed[0]?.zh || '')) {
@@ -2570,7 +2574,7 @@
           let tier = 'standard';
           if (slug.includes('-mega')) tier = 'mega';
           else if (RESTRICTED_SPECIES_IDS.has(specId)) tier = 'restricted';
-          else if (meta.isLegend || meta.isMythic) tier = 'paradox_sub';
+          else if (meta.isLegend || meta.isMythic || PARADOX_SPECIES_IDS.has(specId)) tier = 'paradox_sub';
 
           return {
             id: titleCaseMove(slug),
@@ -2595,7 +2599,7 @@
           state.dexIndex = list;
           state.dexLoaded = true;
           state.dexLoading = false;
-          try { localStorage.setItem('poketeam_full_dex_v2', JSON.stringify(list)); } catch (e) {}
+          try { localStorage.setItem('poketeam_full_dex_v3', JSON.stringify(list)); } catch (e) {}
           updateDexStatusUI();
           if (state.activePickerSlot !== null) renderPickerList();
           return;
@@ -2639,7 +2643,7 @@
               let tier = 'standard';
               if (r.name.includes('-mega')) tier = 'mega';
               else if (RESTRICTED_SPECIES_IDS.has(spec.id)) tier = 'restricted';
-              else if (spec.is_legendary || spec.is_mythical) tier = 'paradox_sub';
+              else if (spec.is_legendary || spec.is_mythical || PARADOX_SPECIES_IDS.has(spec.id)) tier = 'paradox_sub';
               return {
                 id: titleCaseMove(r.name),
                 slug: r.name,
@@ -2654,7 +2658,7 @@
             state.dexIndex = list;
             state.dexLoaded = true;
             state.dexLoading = false;
-            try { localStorage.setItem('poketeam_full_dex_v2', JSON.stringify(list)); } catch (e) {}
+            try { localStorage.setItem('poketeam_full_dex_v3', JSON.stringify(list)); } catch (e) {}
             updateDexStatusUI();
             if (state.activePickerSlot !== null) renderPickerList();
             return;
