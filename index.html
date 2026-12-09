@@ -190,7 +190,10 @@
     <section class="glass-card rounded-2xl p-4 sm:p-5">
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-5">
-          <label for="format-select" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">选择对战赛制 (Battle Format)</label>
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <label for="format-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">选择对战赛制 (Battle Format)</label>
+            <button id="btn-format-guide" type="button" class="inline-flex items-center gap-1 rounded-lg border border-indigo-400/50 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-bold text-indigo-200 transition hover:bg-indigo-500/30 hover:text-white">📖 规则详解</button>
+          </div>
           <select id="format-select" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-white focus:border-indigo-500 focus:outline-none">
           </select>
           <p id="format-desc" class="mt-1.5 text-xs text-slate-400"></p>
@@ -906,6 +909,33 @@
     </div>
   </div>
 
+  <!-- Format & Rules Guide Modal -->
+  <div id="format-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm sm:p-6">
+    <div class="glass-card flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-indigo-500/40 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+        <div>
+          <h3 class="text-base font-extrabold text-white">📖 赛制与对战规则详解</h3>
+          <p class="mt-0.5 text-[11px] text-slate-400">涵盖 Pokémon Champions、Gen 9 VGC/BSS、历史世代、Smogon 分级、自由配队与对战术语科普</p>
+        </div>
+        <button id="format-guide-close" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white">✕ 关闭</button>
+      </div>
+      <div class="flex flex-col gap-2.5 border-b border-slate-800/80 bg-slate-900/50 px-5 py-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="format-guide-tabs"></div>
+        <div id="format-guide-inspector-bar" class="hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold text-slate-400">查看目标赛制：</span>
+            <select id="fg-inspect-format" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white focus:border-indigo-400 focus:outline-none"></select>
+          </div>
+          <div id="fg-inspect-summary" class="text-[11px] font-semibold text-slate-300"></div>
+        </div>
+        <div class="relative">
+          <input id="format-guide-search" type="text" placeholder="搜索赛制名称、宝可梦名/编号、道具名、机制（如 Mega、太晶、一级神、讲究、小小杯）..." class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none" />
+        </div>
+      </div>
+      <div id="format-guide-body" class="flex-1 space-y-3 overflow-y-auto p-5 custom-scroll"></div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // 1. TYPE SYSTEM & OFFICIAL 18-TYPE CHART
@@ -1439,7 +1469,7 @@
       vgc_reg_h: { id: 'vgc_reg_h', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 VGC Reg H (无神兽/悖谬)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 4选4双打 · 禁用一级神/二级神/悖谬 · 允许太晶化' },
       vgc_reg_i: { id: 'vgc_reg_i', gen: 9, maxDex: 1025, allowTera: true, name: 'Gen 9 VGC Reg I (双一级神)', isDoubles: true, is6v6: false, maxRestricted: 2, allowParadoxSub: true, allowMega: false, itemClause: true, speciesClause: true, desc: 'Gen 9 4选4双打 · 限带2只一级神 · 高火力环境 · 允许太晶化' },
       vgc_reg_md: { id: 'vgc_reg_md', gen: 9, maxDex: 1025, allowTera: false, championsTier: 4, name: 'Champions Reg M-D (当前赛制 · 2026.12–2027.3)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '当前生效 (2026.12.2–2027.3.3) · 开放席多蓝恩/吃吼霸/米立龙/拉帝兄妹及对应Mega，开放讲究系列与突击背心' },
-      vgc_reg_mc: { id: 'vgc_reg_mc', gen: 9, maxDex: 1025, allowTera: false, championsTier: 3, name: 'Champions Reg M-C (2026.9–12 · Z-Mega/暴飞龙)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026.9–12 赛制 · 新增 Mega 暴飞龙/路卡Z/烈咬Z/阿勃Z、轰擂金刚猩、爱管侍等，开放凹凸头与气球' },
+      vgc_reg_mc: { id: 'vgc_reg_mc', gen: 9, maxDex: 1025, allowTera: false, championsTier: 3, name: 'Champions Reg M-C (2026.9–12 · Z-Mega/暴飞龙)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026.9–12 赛制 · 新增 Mega 暴飞龙/路卡Z/烈咬Z/阿勃Z、轰擂金刚猩、爱管侍等，开放凸凸头盔与气球' },
       vgc_reg_mb: { id: 'vgc_reg_mb', gen: 9, maxDex: 1025, allowTera: false, championsTier: 2, name: 'Champions Reg M-B (2026.6–9 · 世锦赛)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026 世锦赛赛制 · 新增16只 Mega 进化，开放生命宝珠、达人带、力量头带与博识眼镜' },
       vgc_reg_ma: { id: 'vgc_reg_ma', gen: 9, maxDex: 1025, allowTera: false, championsTier: 1, name: 'Champions Reg M-A (2026.4–6 · 首发赛制)', isDoubles: true, is6v6: false, maxRestricted: 0, allowParadoxSub: false, allowMega: true, itemClause: true, speciesClause: true, desc: '2026 Champions 首发双打 · 允许初代 Mega 进化 · 无命玉/背心/讲究道具 · 禁用一级神与悖谬' },
 
@@ -1613,7 +1643,7 @@
       { id: 'Life Orb', zh: '生命宝珠', tag: 'offense' },
       { id: 'Clear Amulet', zh: '清净坠饰', tag: 'utility' },
       { id: 'Booster Energy', zh: '驱劲能量', tag: 'booster' },
-      { id: 'Rocky Helmet', zh: '凸凸头', tag: 'tank' },
+      { id: 'Rocky Helmet', zh: '凸凸头盔', tag: 'tank' },
       { id: 'Heavy-Duty Boots', zh: '厚底靴', tag: 'boots' },
       { id: 'Covert Cloak', zh: '密探斗篷', tag: 'utility' },
       { id: 'Mystic Water', zh: '神秘水滴', tag: 'offense' },
@@ -2277,6 +2307,18 @@
     const PARADOX_SPECIES_IDS = new Set([
       984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995,
       1005, 1006, 1009, 1010, 1020, 1021, 1022, 1023
+    ]);
+    const MYTHICAL_SPECIES_IDS = new Set([
+      151, 251, 385, 386, 489, 490, 491, 492, 493, 494, 647, 648, 649,
+      719, 720, 721, 801, 802, 807, 808, 809, 893, 1025
+    ]);
+    // Major competitive species absent from Gen 9 Scarlet/Violet (no SV Paldea/HOME/DLC visa)
+    const VISA_NO_GEN9_SV_IDS = new Set([
+      29, 30, 31, 32, 33, 34, 63, 64, 65, 104, 105, 115, 120, 121, 142,
+      175, 176, 290, 291, 292, 303, 304, 305, 306, 427, 428, 468,
+      597, 598, 679, 680, 681, 716, 717, 718,
+      785, 786, 787, 788, 793, 794, 795, 796, 797, 798, 799,
+      803, 804, 805, 806, 880, 881, 882, 883
     ]);
 
     function titleCaseMove(slug) {
@@ -3114,6 +3156,13 @@
       }
       if ((slug.includes('-alola') && fmt.gen < 7) || ((slug.includes('-galar') || slug.includes('-hisui')) && fmt.gen < 8) || (slug.includes('-paldea') && fmt.gen < 9)) {
         return { legal: false, reason: `该地区形态在 Gen ${fmt.gen} 尚未登场` };
+      }
+      const isOfficialVgcBssChamp = Boolean(fmt.championsTier || fmt.id.startsWith('vgc_') || fmt.id.startsWith('bss_'));
+      if (isOfficialVgcBssChamp && p.dex && MYTHICAL_SPECIES_IDS.has(Number(p.dex))) {
+        return { legal: false, reason: '幻之宝可梦在官方 VGC / BSS / Champions 赛制中禁用' };
+      }
+      if ((fmt.id.startsWith('vgc_reg_') || fmt.id.startsWith('bss_')) && p.dex && VISA_NO_GEN9_SV_IDS.has(Number(p.dex))) {
+        return { legal: false, reason: '未在《朱/紫》中登场（无 Gen 9 官方签证）' };
       }
       if (p.tier === 'restricted' && fmt.maxRestricted === 0) {
         return { legal: false, reason: `${fmt.name} 禁用一级神` };
@@ -8159,6 +8208,794 @@
       btn.addEventListener('click', () => switchMainTab(btn.dataset.mainTab));
     });
     switchMainTab('builder');
+
+    // ==========================================
+    // FORMAT & RULES GUIDE MODAL
+    // ==========================================
+    const FORMAT_GUIDE_EXTRA = {
+      free_team_oc: {
+        period: '常驻 · 全开放',
+        level: '自由 (默认 Lv.50 / Lv.100)',
+        pool: '全国图鉴全开放（含全部一级神、二级神、悖谬、幻兽及自定义 OC 展示）',
+        rules: '无物种重复限制、无道具重复限制、同时兼容 Mega 进化与太晶化，适合宝可梦 OC 展示、主题队、娱乐测试与跨世代混战。',
+        tips: '导出长图时可勾选「隐藏评分与评级」，配合 12 种配色、9 种花纹与精灵装饰制作纯展示卡片。'
+      },
+      vgc_reg_md: {
+        period: '2026.12.2 – 2027.3.3（当前官方赛制）',
+        level: '自动统一 Lv.50',
+        pool: 'Pokémon Champions 第 4 阶段图鉴：在 M-C 基础上新增 26 只宝可梦（含席多蓝恩、吃吼霸、米立龙、拉帝亚斯、拉帝欧斯）及 4 种新 Mega（Mega 席多蓝恩、Mega 米立龙、Mega 拉帝兄妹）。',
+        rules: '4v4 双打（6 选 4 出战），严格物种条款（图鉴编号不重复）与道具条款（道具不重复）；开放 Mega 进化（每场限 1 只），禁用太晶化、一级神与悖谬。道具池新增讲究头带、讲究眼镜、突击背心、弱点保险、模仿香草、火焰/剧毒宝珠等。',
+        tips: '讲究道具与突击背心首次进入 Champions 环境，吃吼霸+米立龙（含 Mega 米立龙）与高耐久 Mega 席多蓝恩（特性：遇水凝固）是当前核心轴。'
+      },
+      vgc_reg_mc: {
+        period: '2026.9.9 – 2026.12.2',
+        level: '自动统一 Lv.50',
+        pool: '第 3 阶段图鉴：在 M-B 基础上新增 29 只宝可梦（含暴飞龙、轰擂金刚猩、爱管侍、戟脊龙、具甲武者）及 6 种 Mega（Mega 暴飞龙、Mega 路卡利欧 Z、Mega 烈咬陆鲨 Z、Mega 阿勃梭鲁 Z、Mega 具甲武者、Mega 戟脊龙）。',
+        rules: '4v4 双打（6 选 4），禁用太晶化、一级神与悖谬。道具池新增凸凸头盔、气球、四种场地种子、红牌与逃脱按键；尚未解禁讲究系列与突击背心。',
+        tips: '轰擂金刚猩与爱管侍带来青草/精神场地争夺战，场地种子与凸凸头盔的联防节奏明显增强。'
+      },
+      vgc_reg_mb: {
+        period: '2026.6.17 – 2026.9.9（2026 WCS 世锦赛赛制）',
+        level: '自动统一 Lv.50',
+        pool: '第 2 阶段图鉴：在 M-A 基础上新增 22 只宝可梦与 16 种 Mega 进化。',
+        rules: '4v4 双打（6 选 4），禁用太晶化、一级神与悖谬。道具池开放生命宝珠、达人带、力量头带、博识眼镜、黑色铁球、光之黏土、天气岩石、广角镜与节拍器。',
+        tips: '生命宝珠解禁后速攻手破盾能力显著上升，围绕 Mega 核心与双墙/天气展开对攻。'
+      },
+      vgc_reg_ma: {
+        period: '2026.4.8 – 2026.6.17（Champions 首发赛制）',
+        level: '自动统一 Lv.50',
+        pool: '第 1 阶段首发图鉴：仅开放初期常规宝可梦与初代核心 Mega 进化。',
+        rules: '4v4 双打（6 选 4），允许 Mega 进化，禁用太晶化、一级神与悖谬；无生命宝珠、突击背心、讲究系列等高爆发/耐久道具，以基础树果与气势披带为主。',
+        tips: '道具池较克制，Mega 位选择与顺风/戏法空间控速权重极高。'
+      },
+      vgc_reg_a: {
+        period: 'Gen 9 朱紫早期（2022.12 – 2023.1）',
+        level: 'Lv.50',
+        pool: '仅限帕底亚地区图鉴常规宝可梦（#001–#375 等），禁用悖谬、四灾厄、二级神、一级神与 HOME 传回宝可梦。',
+        rules: '4v4 双打（6 选 4），允许太晶化，遵守物种条款与道具条款。',
+        tips: '赛富豪、吃吼霸+米立龙、弃世猴、一家鼠与晶光花主导的低种族上限环境。'
+      },
+      vgc_reg_b: {
+        period: 'Gen 9 Series 2（2023.2 – 2023.3）',
+        level: 'Lv.50',
+        pool: '帕底亚图鉴 + 全部未来/古代悖谬宝可梦（振翼发、铁臂膀、铁包袱、雄伟牙等），仍禁用四灾厄与一级神。',
+        rules: '4v4 双打（6 选 4），允许太晶化，遵守物种条款与道具条款。',
+        tips: '驱劲能量悖谬手首次登场，振翼发与铁臂膀确立极高使用率。'
+      },
+      vgc_reg_c: {
+        period: 'Gen 9 Rule Set C（2023.4 – 2023.6）',
+        level: 'Lv.50',
+        pool: '在 Reg B 基础上解禁四灾厄（古剑豹、古玉鱼、古简蜗、古鼎鹿）。',
+        rules: '4v4 双打（6 选 4），允许太晶化，遵守物种条款与道具条款。',
+        tips: '灾厄特性（降防/降特防/降攻/降特攻）让物理/特攻联攻体系威力暴涨。'
+      },
+      vgc_reg_d: {
+        period: 'Gen 9 Reg D（2023.7 – 2023.9）',
+        level: 'Lv.50',
+        pool: '开放 Pokémon HOME 传回的非封面传说与洗翠形态（武道熊师、土地云、龙卷云、闪电鸟、克雷色利亚、洗翠风速狗、月月熊等）。',
+        rules: '4v4 双打（6 选 4），允许太晶化，禁用一级神。',
+        tips: '武道熊师（水流连打/暗冥强击穿守住）与恶作剧之心龙卷云重塑双打控速与破盾格局。'
+      },
+      vgc_reg_e: {
+        period: 'Gen 9 Reg E（2023.10 – 2024.1）',
+        level: 'Lv.50',
+        pool: '在 Reg D 基础上开放 DLC《碧之假面》北上乡图鉴（厄诡椪四面具、赫月月月熊、够赞狗、愿增猿、吉雉鸡、怖纳噬草等）。',
+        rules: '4v4 双打（6 选 4），允许太晶化，禁用一级神。',
+        tips: '厄诡椪（看我嘛+面具固定太晶）与赫月月月熊（血月）月月熊成为核心输出与空间打手。'
+      },
+      vgc_reg_f: {
+        period: 'Gen 9 Reg F（2024.1 – 2024.4）',
+        level: 'Lv.50',
+        pool: '开放《蓝之圆盘》全图鉴（猛雷鼓、破空焰、铁头壳、铁磐岩、铝钢桥龙、炽焰咆哮虎、轰擂金刚猩、多边兽2等），禁用一级神。',
+        rules: '4v4 双打（6 选 4），允许太晶化，遵守物种与道具条款。',
+        tips: '公认平衡度极佳的“无一级神完全体”环境，猛雷鼓与炽焰咆哮虎登场率极高。'
+      },
+      vgc_reg_g: {
+        period: 'Gen 9 Reg G（单一级神规范）',
+        level: 'Lv.50',
+        pool: '全图鉴开放，全队最多携带 1 只一级神（如密勒顿、故勒顿、蕾冠王骑马、盖欧卡、苍响、太乐巴戈斯等）。',
+        rules: '4v4 双打（6 选 4），限 1 只一级神，允许太晶化，遵守物种与道具条款。',
+        tips: '围绕单核一级神建队，队友专注提供控速（顺风/空间）、掩护（看我嘛/击掌奇袭）与补盲。'
+      },
+      vgc_reg_h: {
+        period: 'Gen 9 Reg H（无神兽/无悖谬）',
+        level: 'Lv.50',
+        pool: '禁用所有一级神、二级神与悖谬宝可梦，仅允许常规宝可梦与洗翠/地区形态（如大狃拉、铝钢桥龙、赛富豪、赫月月月熊可用，注意赫月月月熊（血月）属于特例允许）。',
+        rules: '4v4 双打（6 选 4），允许太晶化，遵守物种与道具条款。',
+        tips: '沙暴、雨天（大嘴鸥+铝钢桥龙）、晴天（煤炭龟+裙儿小姐）与空间体系百花齐放。'
+      },
+      vgc_reg_i: {
+        period: 'Gen 9 Reg I（双一级神规范）',
+        level: 'Lv.50',
+        pool: '全图鉴开放，全队最多携带 2 只一级神（物种不重复，如黑马蕾冠王+密勒顿、白马+盖欧卡、故勒顿+露奈雅拉）。',
+        rules: '4v4 双打（6 选 4），限 2 只一级神，允许太晶化，遵守物种与道具条款。',
+        tips: '高火力双核时代，太晶属性分配与广域防守/看我嘛联防极为关键。'
+      },
+      bss_3v3: {
+        period: 'Gen 9 朱紫排位单打（单神规则）',
+        level: 'Lv.50',
+        pool: '全图鉴开放，限带 1 只一级神。',
+        rules: '3v3 单打（6 选 3），允许太晶化，遵守物种与道具条款。单打无守住泛用保护，更看重换人联防、先制与强化清场。',
+        tips: '气势披带、讲究围巾与凸凸头盔在 3v3 节奏中价值极高。'
+      },
+      bss_reg_h: {
+        period: 'Gen 9 排位单打 Reg H',
+        level: 'Lv.50',
+        pool: '禁用一级神、二级神与悖谬宝可梦。',
+        rules: '3v3 单打（6 选 3），允许太晶化，遵守物种与道具条款。',
+        tips: '快龙、赛富豪、吃吼霸、盐石巨灵与月月熊等常规高耐久/多面手主导。'
+      },
+      bss_reg_i: {
+        period: 'Gen 9 排位单打 Reg I',
+        level: 'Lv.50',
+        pool: '限带 2 只一级神。',
+        rules: '3v3 单打（6 选 3），允许太晶化，遵守物种与道具条款。',
+        tips: '双一级神带来极致单点爆破，需准备能接下两只神兽的联防支点或太晶反杀。'
+      },
+      vgc_gen8_s12: {
+        period: 'Gen 8 剑盾 Series 12（2022 WCS）',
+        level: 'Lv.50',
+        pool: '仅限 #001–#898（#905 含洗翠兼容上限），禁用 Gen 9 宝可梦与招式，限带 2 只一级神。',
+        rules: '4v4 双打（6 选 4），允许极巨化（3 回合 HP 翻倍+极巨招式），禁用太晶与 Mega，遵守物种与道具条款。',
+        tips: '苍响（无法极巨但高物攻）+ 盖欧卡/黑马/固拉多是经典双神组合，极巨飞冲提速是核心博弈。'
+      },
+      vgc_gen7_usum: {
+        period: 'Gen 7 究极日月 VGC 2018',
+        level: 'Lv.50',
+        pool: '仅限 #001–#809，禁用一级神与 Gen 8/9 内容，允许究极异兽与卡璞四神。',
+        rules: '4v4 双打（6 选 4），同时允许 Mega 进化与 Z 招式（各自占用道具栏），遵守物种与道具条款。',
+        tips: 'Mega 耿鬼/袋兽/巨金怪搭配卡璞·鸣鸣/蝶蝶/鳍鳍的场地与 Z 招式爆发。'
+      },
+      vgc_gen6_oras: {
+        period: 'Gen 6 欧米伽红宝石/阿尔法蓝宝石 VGC 2016',
+        level: 'Lv.50',
+        pool: '仅限 #001–#721，限带 2 只一级神（含原始固拉多/原始盖欧卡），禁用 Gen 7+ 内容。',
+        rules: '4v4 双打（6 选 4），允许 Mega 进化（Mega 烈空坐不占 Mega 石），遵守物种与道具条款。',
+        tips: '原始回归天气覆盖战与 Mega 袋兽/Mega 暴飞龙的经典“Big 6”时代。'
+      },
+      vgc_gen5_bw: {
+        period: 'Gen 5 黑白 VGC 2012',
+        level: 'Lv.50',
+        pool: '仅限 #001–#649，无妖精属性、无 Mega、无太晶，禁用 Gen 6+ 内容。',
+        rules: '4v4 双打（6 选 4），永续天气时代（牛蛙君/九尾/班基拉斯/暴雪王出场即无限回合天气）。',
+        tips: '无妖精属性让龙系与格斗系极其强势，克雷色利亚与土地云/闪电鸟为经典核心。'
+      },
+      smogon_ubers: {
+        period: 'Smogon Gen 9 6v6 最高分级',
+        level: 'Lv.100',
+        pool: '允许大部分一级神（除极少数被移入 Anything Goes 如 Mega 烈空坐类特例），开放常规与悖谬。',
+        rules: '6v6 全员单打，遵守物种条款、睡眠条款（不能主动催眠超过1只对手），允许重复携带道具，允许太晶化。',
+        tips: '注重隐形岩/撒菱出钉与高速旋转/清除浓雾清钉，故勒顿、密勒顿与阿尔宙斯形态为核心。'
+      },
+      smogon_ou: {
+        period: 'Smogon Gen 9 标准 6v6 单打',
+        level: 'Lv.100',
+        pool: '禁用一级神与部分超模宝可梦（Uber 分级），涵盖最主流的常规/二级神/悖谬强手。',
+        rules: '6v6 全员单打，允许重复道具、允许太晶化，遵守物种与睡眠条款。',
+        tips: '厚底靴（防钉子）与中转招式（急速折返/伏特替换/抛下狠话）极其重要。'
+      },
+      smogon_uu: {
+        period: 'Smogon Gen 9 次级 6v6 单打',
+        level: 'Lv.100',
+        pool: '禁用 OU 及以上高使用率宝可梦，给二线强手更大的发挥空间。',
+        rules: '6v6 全员单打，允许重复道具与太晶化，遵守物种与睡眠条款。',
+        tips: '环境速度线略低于 OU，平衡受队与特定强化手更容易成型。'
+      },
+      smogon_ru: {
+        period: 'Smogon Gen 9 低分级 6v6 单打',
+        level: 'Lv.100',
+        pool: '禁用 UU 及以上热门宝可梦，且本模拟器按低分级规则限制悖谬/神兽。',
+        rules: '6v6 全员单打，允许重复道具与太晶化，遵守物种与睡眠条款。',
+        tips: '适合冷门真爱宝可梦发挥，注意队伍基础属性联防与清钉手段。'
+      },
+      smogon_lc: {
+        period: 'Smogon Gen 9 小小杯 (Little Cup)',
+        level: 'Lv.5',
+        pool: '仅限处于最初进化阶段、且能够进化、等级为 Lv.5 的宝可梦（本工具会校验未进化初阶资格）。',
+        rules: '6v6 单打，Lv.5 下数值取整机制让进化奇石、树果与先制招式收益极高，允许重复道具。',
+        tips: 'Lv.5 下 1 点能力值差异影响巨大，努力值分配需精细到具体实数值档位。'
+      },
+      smogon_monotype: {
+        period: 'Smogon Gen 9 同属性 6v6',
+        level: 'Lv.100',
+        pool: '全队 6 只宝可梦必须共同拥有至少 1 个相同属性（例如全队均带有水属性或钢属性），禁用一级神。',
+        rules: '6v6 单打，允许重复道具；本工具会自动检查全队是否存在共同属性。',
+        tips: '善用双属性宝可梦免疫或抵抗本属性的共同弱点（如电队带闪电鸟/清洗洛托姆 免疫地面）。'
+      },
+      smogon_national_dex: {
+        period: 'Smogon 全国图鉴 6v6',
+        level: 'Lv.100',
+        pool: '开放历代全图鉴宝可梦与已删除招式（如觉醒力量、追打），禁用一级神。',
+        rules: '6v6 单打，同时开放 Mega 进化与太晶化（及 Z 招式），允许重复道具。',
+        tips: 'Mega 进化（如 Mega 巨沼怪、Mega 暴飞龙/喷火龙）与 Gen 9 新宠（如古鼎鹿、赛富豪）同台竞技。'
+      },
+      smogon_gen8_ou: {
+        period: 'Smogon Gen 8 剑盾 OU',
+        level: 'Lv.100',
+        pool: '仅限 #001–#905，禁用极巨化与 Gen 9 内容。',
+        rules: '6v6 单打，无 Mega/太晶/极巨化，厚底靴主导的传统联防对攻。',
+        tips: '闪电鸟、土地云-灵兽、坚果哑铃、超坏星与多龙巴鲁托为经典轴。'
+      },
+      smogon_gen7_ou: {
+        period: 'Smogon Gen 7 究极日月 OU',
+        level: 'Lv.100',
+        pool: '仅限 #001–#809，允许 Mega 进化与 Z 招式，禁用 Gen 8+ 内容。',
+        rules: '6v6 单打，全一环不互斥（可同时带 1 只 Mega 与 1 个 Z 招式位），允许重复道具。',
+        tips: '卡璞四神场地、Mega 恰雷姆/长耳兔与 Z 招式破盾为核心玩法。'
+      },
+      smogon_gen6_ou: {
+        period: 'Smogon Gen 6 ORAS OU',
+        level: 'Lv.100',
+        pool: '仅限 #001–#721，允许 Mega 进化，禁用 Gen 7+ 内容。',
+        rules: '6v6 单打，允许重复道具，无 Z 招式/极巨/太晶。',
+        tips: 'Mega 巨金怪、Mega 长耳兔、烈箭鹰（满血先制飞）与皮可西为核心。'
+      },
+      smogon_gen5_ou: {
+        period: 'Smogon Gen 5 黑白 OU',
+        level: 'Lv.100',
+        pool: '仅限 #001–#649，无妖精属性、无 Mega/Z/太晶。',
+        rules: '6v6 单打，永续天气时代（雨天/沙暴/晴天），隐藏特性（如梦特）确立。',
+        tips: '天气手抢夺战场环境是胜负关键，龙系（拉帝欧斯、快龙）极具压制力。'
+      },
+      smogon_doubles_ou: {
+        period: 'Smogon Gen 9 6v6 双打 OU',
+        level: 'Lv.100',
+        pool: '开放常规、二级神与悖谬宝可梦，禁用一级神。',
+        rules: '6v6 全员双打（无需 6 选 4），允许重复道具与太晶化，存在一定数量限制与催眠/特定分级规则。',
+        tips: '因为 6 只全部上场，双打中转（击掌奇袭+折返）与长期换人消耗比 VGC 4v4 更突出。'
+      },
+      smogon_doubles_ubers: {
+        period: 'Smogon Gen 9 6v6 神战双打',
+        level: 'Lv.100',
+        pool: '开放一级神且不限数量，允许悖谬与二级神。',
+        rules: '6v6 全员双打，允许重复道具与太晶化。',
+        tips: '全队满编顶级一级神的超规格火力双打，重控速与互相反制。'
+      },
+      free_no_limits: {
+        period: '无限制测试模式',
+        level: '自由 (默认 Lv.50 / Lv.100)',
+        pool: '全图鉴全开放（等价于 Anything Goes 测试环境）。',
+        rules: '不限一级神数量、不限物种与道具重复、同时允许 Mega 与太晶化。',
+        tips: '适合快速验证跨世代组合、伤害计算或任意队伍极限测试。'
+      }
+    };
+
+    const GLOSSARY_TERMS = [
+      {
+        title: '物种条款 (Species Clause)',
+        badge: '全官方赛制 & Smogon 通用',
+        desc: '同一支队伍（6只）中，不能出现两只图鉴编号（National Dex ID）相同的宝可梦。例如：即使形态不同，土地云（化身）与土地云（灵兽）、武道熊师（一击流）与（连击流）、厄诡椪不同面具形态，也视为同一物种不可同时入队。自由配队 (OC) 与无限制模式除外。'
+      },
+      {
+        title: '道具条款 (Item Clause)',
+        badge: 'VGC / BSS / Champions 强制',
+        desc: '同一支队伍的 6 只宝可梦不能携带相同的道具（例如不能同时带两个气势披带或两个吃剩的东西）。Smogon 6v6 分级默认不限制道具重复，可带多个厚底靴或讲究围巾。'
+      },
+      {
+        title: '6选4双打 / 6选3单打 vs 6v6全员出战',
+        badge: '出战机制差异',
+        desc: '官方排位与大会（VGC / Champions 双打 6 选 4；BSS 单打 6 选 3）会在预览对方 6 只阵容后挑选首发与后备出战，极其考验“选出博弈”与“首尾呼应”；Smogon 6v6 则全队 6 只均参战，更注重出钉（隐形岩/撒菱）、清钉与长线联防消耗。'
+      },
+      {
+        title: '一级神 (Restricted) vs 二级神 / 悖谬宝可梦',
+        badge: '名额限制核心区分',
+        desc: '一级神通常指封面传说与特定高种族神兽（如密勒顿、故勒顿、黑/白马蕾冠王、盖欧卡、固拉多、苍响、太乐巴戈斯、无极汰那等），赛制会明确标注“禁带 / 限1只 / 限2只”。二级神（如土地云、龙卷云、四灾厄、武道熊师）与悖谬宝可梦（振翼发、铁臂膀、猛雷鼓等）不占一级神名额，但在 Reg A、Reg H 与 Pokémon Champions 中会被整体禁用。'
+      },
+      {
+        title: '太晶化 / 星晶太晶 vs Mega 进化 / 极巨化 / Z招式',
+        badge: '对战核心系统',
+        desc: '太晶化不占道具栏，可将自身属性变为任意单属性（本系变为 2.0×），而星晶太晶 (Stellar) 保留原防御属性、对每种属性招式提供 1 次 1.2×（原属性 2.0×）并可强化晶光星群；Mega 进化与 Z 招式需占用对应道具栏（Mega 烈空坐除外）；极巨化持续 3 回合使 HP 翻倍并转化为极巨招式。多数官方规则每场战斗仅允许触发 1 次核心系统。'
+      },
+      {
+        title: 'Pokémon Champions 阶段赛制 (Reg M-A ~ M-D)',
+        badge: '2026–2027 新一代官方对战平台',
+        desc: 'Pokémon Champions 采用阶段性逐步解锁机制：2026.4 首发 Reg M-A 开放初代 Mega 与基础道具；M-B（世锦赛）加入 16 只 Mega 与生命宝珠/达人带；M-C 加入暴飞龙/路卡利欧Z/戟脊龙等 Z-Mega 与凸凸头盔/气球；当前 M-D（2026.12.2–2027.3.3）加入席多蓝恩/吃吼霸/米立龙/拉帝兄妹（含 Mega）与讲究系列/突击背心。禁用太晶化与一级神。'
+      },
+      {
+        title: 'BO1 闭牌 vs BO3 明牌 (Open Team Sheet)',
+        badge: '线下大赛与天梯区别',
+        desc: '天梯多为 BO1 闭牌（看不到对手道具、招式与太晶属性，偷袭与奇招收益高）；官方线下地区赛/世锦赛多采用 BO3 三局两胜制且公开队伍表 (OTS)，双方开局即互相知晓特性、道具、招式与太晶属性（仅隐藏努力值与性格），更考验稳定联防与读换技术。'
+      },
+      {
+        title: '同属性 (Monotype) 与 小小杯 (Little Cup)',
+        badge: '特色分级规则',
+        desc: 'Monotype 要求全队 6 只必须共享至少 1 个相同属性；Little Cup (LC) 要求全部宝可梦处于未进化初阶且能进化，等级统一 Lv.5，努力值与个体值在 5 级下的取整机制与 50/100 级完全不同。'
+      }
+    ];
+
+    let activeFormatGuideTab = 'current';
+    let fgInspectFormatId = null;
+    let fgPokeFilterStatus = 'all'; // 'all' | 'legal' | 'banned'
+    let fgPokeFilterTier = 'all';   // 'all' | 'restricted' | 'paradox_sub' | 'mega' | 'standard'
+    let fgPokeShowAll = false;
+    let fgItemFilterStatus = 'all'; // 'all' | 'legal' | 'banned'
+
+    function getCurrentFormatIdSafe() {
+      return state.formatId || document.getElementById('format-select')?.value || 'vgc_reg_g';
+    }
+
+    function getCombinedFormatPool() {
+      if (!state.dexLoaded || !Array.isArray(state.dexIndex) || state.dexIndex.length === 0) {
+        return POKEDEX.map(p => ({ ...p, isCurated: true }));
+      }
+      const map = new Map();
+      const curatedDefaultDex = new Set();
+      const curatedArtIds = new Set();
+      POKEDEX.forEach(p => {
+        map.set(p.id.toLowerCase(), { ...p, isCurated: true });
+        if (p.artId) curatedArtIds.add(Number(p.artId));
+        if (p.dex && !p.slug && !p.id.includes('-')) curatedDefaultDex.add(Number(p.dex));
+      });
+      state.dexIndex.forEach(d => {
+        const key = d.id.toLowerCase();
+        const isDupDefault = Number(d.artId) === Number(d.dex) && curatedDefaultDex.has(Number(d.dex));
+        const isDupArt = d.artId && curatedArtIds.has(Number(d.artId));
+        if (!map.has(key) && !isDupDefault && !isDupArt) {
+          map.set(key, { ...d, isCurated: false });
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => (a.dex || 9999) - (b.dex || 9999));
+    }
+
+    const GEN8_ITEMS = new Set(['Heavy-Duty Boots', 'Rusted Sword', 'Rusted Shield', 'Eject Pack', 'Blunder Policy', 'Room Service', 'Throat Spray', 'Utility Umbrella']);
+    const GEN9_ITEMS = new Set(['Clear Amulet', 'Covert Cloak', 'Loaded Dice', 'Punching Glove', 'Mirror Herb', 'Booster Energy', 'Fairy Feather', 'Wellspring Mask', 'Hearthflame Mask', 'Cornerstone Mask', 'Ability Shield']);
+
+    function checkItemLegalityForFormat(itemObj, fmt) {
+      if (!itemObj || !fmt) return { legal: true, reason: '' };
+      if (fmt.isFreeOc || fmt.id === 'free_no_limits') {
+        return { legal: true, reason: '自由模式全开放' };
+      }
+      const id = itemObj.id || '';
+      const isMegaStone = itemObj.tag === 'mega' || (/ite( [XY])?$/i.test(id) && id !== 'Eviolite' && id !== 'White Herb');
+      const isZCrystal = itemObj.tag === 'z-crystal' || /ium Z$/i.test(id);
+
+      if (isMegaStone) {
+        if (!fmt.allowMega) return { legal: false, reason: `${fmt.name} 不支持 Mega 进化，禁用 Mega 石` };
+        if (fmt.championsTier && CHAMPIONS_ITEM_TIER[id] && CHAMPIONS_ITEM_TIER[id] > fmt.championsTier) {
+          const tName = ['', 'M-A', 'M-B', 'M-C', 'M-D'][CHAMPIONS_ITEM_TIER[id]];
+          return { legal: false, reason: `于 Champions Reg ${tName} 才开放` };
+        }
+        return { legal: true, reason: '允许携带（每场限1只Mega）' };
+      }
+
+      if (isZCrystal) {
+        const allowZ = ['vgc_gen7_usum', 'smogon_gen7_ou', 'smogon_national_dex'].includes(fmt.id);
+        if (!allowZ) return { legal: false, reason: '仅 Gen 7 与 National Dex 可携带 Z 纯晶' };
+        return { legal: true, reason: '允许携带 Z 纯晶' };
+      }
+
+      if (fmt.championsTier) {
+        if (CHAMPIONS_ITEM_TIER[id] && CHAMPIONS_ITEM_TIER[id] > fmt.championsTier) {
+          const tName = ['', 'M-A', 'M-B', 'M-C', 'M-D'][CHAMPIONS_ITEM_TIER[id]];
+          return { legal: false, reason: `于 Champions Reg ${tName} 才开放` };
+        }
+        if (['Rusted Sword', 'Rusted Shield', 'Wellspring Mask', 'Hearthflame Mask', 'Cornerstone Mask', 'Booster Energy'].includes(id)) {
+          return { legal: false, reason: '对应专属宝可梦/悖谬在 Champions 暂无签证' };
+        }
+        return { legal: true, reason: '当前 Champions 阶段已开放' };
+      }
+
+      if (fmt.gen < 9 && GEN9_ITEMS.has(id)) {
+        return { legal: false, reason: `Gen 9 新增道具，Gen ${fmt.gen} 不可用` };
+      }
+      if (fmt.gen < 8 && GEN8_ITEMS.has(id)) {
+        return { legal: false, reason: `Gen 8 新增道具，Gen ${fmt.gen} 不可用` };
+      }
+      if (!fmt.allowParadoxSub && id === 'Booster Energy') {
+        return { legal: false, reason: '当前赛制禁用悖谬宝可梦，无法触发驱劲能量' };
+      }
+      return { legal: true, reason: fmt.itemClause ? '可用（全队不可重复）' : '可用（允许重复携带）' };
+    }
+
+    function getFormatItemRuleSummary(fmt) {
+      const clauseText = (fmt.isFreeOc || fmt.id === 'free_no_limits')
+        ? '无道具限制：全道具开放，允许重复携带'
+        : (fmt.itemClause ? '严格道具条款 (Item Clause)：全队 6 只宝可梦携带的道具不可重复' : '允许重复携带道具（无 Item Clause 限制）');
+      let special = '';
+      if (fmt.championsTier === 1) special = 'Reg M-A 道具池：仅开放基础树果、气势披带、吃剩的东西与初代 Mega 石；禁用命玉、讲究系列、突击背心、凸凸头盔、弱点保险。';
+      else if (fmt.championsTier === 2) special = 'Reg M-B 道具池：新增生命宝珠、达人带、力量头带、博识眼镜、黑色铁球、天气岩石、光之黏土、广角镜、节拍器及 16 种 Mega 石；仍无讲究/背心/凸凸头盔。';
+      else if (fmt.championsTier === 3) special = 'Reg M-C 道具池：新增凸凸头盔、气球、4 种场地种子、场地大地膜、红牌、逃脱按键及暴飞龙石等 Z-Mega 石；仍无讲究/背心。';
+      else if (fmt.championsTier === 4) special = 'Reg M-D 当前道具池：正式解禁讲究头带、讲究眼镜、突击背心、弱点保险、模仿香草、火焰宝珠、剧毒宝珠、胆怯球及席多蓝恩/米立龙/拉帝兄妹 Mega 石。';
+      else if (fmt.isFreeOc || fmt.id === 'free_no_limits') special = '全世代对战道具、Mega 石、面具、专属武器与 Z 纯晶全部开放，无任何携带限制。';
+      else if (fmt.allowMega && (fmt.id === 'vgc_gen7_usum' || fmt.id === 'smogon_gen7_ou' || fmt.id === 'smogon_national_dex')) special = '同时允许携带 Mega 石与 Z 纯晶（各自占用携带道具栏），全一环每场限触发。';
+      else if (fmt.allowMega) special = '允许携带 Mega 石（Mega 烈空坐除外均需占用道具栏），禁用 Z 纯晶与未来世代道具。';
+      else special = `禁用 Mega 石与 Z 纯晶；仅允许 Gen ${fmt.gen} 及以前版本存在的常规对战道具。`;
+      return { clauseText, special };
+    }
+
+    function getFormatGuideTabMatch(fmtId, tab) {
+      const curId = getCurrentFormatIdSafe();
+      if (tab === 'all') return true;
+      if (tab === 'current') return fmtId === curId;
+      if (tab === 'champions') return ['vgc_reg_md', 'vgc_reg_mc', 'vgc_reg_mb', 'vgc_reg_ma'].includes(fmtId);
+      if (tab === 'gen9_vgc_bss') return ['vgc_reg_a','vgc_reg_b','vgc_reg_c','vgc_reg_d','vgc_reg_e','vgc_reg_f','vgc_reg_g','vgc_reg_h','vgc_reg_i','bss_3v3','bss_reg_h','bss_reg_i'].includes(fmtId);
+      if (tab === 'classic_vgc') return ['vgc_gen8_s12','vgc_gen7_usum','vgc_gen6_oras','vgc_gen5_bw'].includes(fmtId);
+      if (tab === 'smogon') return fmtId.startsWith('smogon_') || fmtId === 'free_team_oc' || fmtId === 'free_no_limits';
+      return false;
+    }
+
+    function renderFormatGuideTabs() {
+      const tabs = [
+        { id: 'current', label: '📌 当前赛制' },
+        { id: 'pokemon_pool', label: '🐾 宝可梦过签全览' },
+        { id: 'item_pool', label: '🎒 道具携带规则' },
+        { id: 'all', label: '📚 全部赛制' },
+        { id: 'champions', label: '🏆 Champions' },
+        { id: 'gen9_vgc_bss', label: '⚡ Gen 9 VGC/BSS' },
+        { id: 'classic_vgc', label: '🕰️ 历史 VGC' },
+        { id: 'smogon', label: '🛡️ Smogon/自由' },
+        { id: 'glossary', label: '💡 术语科普' }
+      ];
+      const container = document.getElementById('format-guide-tabs');
+      if (!container) return;
+      container.innerHTML = tabs.map(t => {
+        const active = activeFormatGuideTab === t.id;
+        return `<button type="button" data-fg-tab="${t.id}" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${active ? 'bg-indigo-500 text-white shadow' : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-indigo-400 hover:text-white'}">${t.label}</button>`;
+      }).join('');
+      container.querySelectorAll('[data-fg-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFormatGuideTab = btn.dataset.fgTab;
+          fgPokeShowAll = false;
+          renderFormatGuideTabs();
+          renderFormatGuideBody();
+        });
+      });
+    }
+
+    function buildFormatRuleBadges(fmt) {
+      const badges = [];
+      if (fmt.isFreeOc || fmt.id === 'free_no_limits') {
+        badges.push({ text: '全开放 · 无限制', cls: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200' });
+      } else {
+        badges.push({
+          text: fmt.is6v6 ? (fmt.isDoubles ? '6v6 全员双打' : '6v6 全员单打') : (fmt.isDoubles ? '6选4 双打' : '6选3 单打'),
+          cls: 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+        });
+      }
+      if (fmt.isLc) badges.push({ text: 'Lv.5 初阶', cls: 'border-pink-500/40 bg-pink-500/15 text-pink-200' });
+      else if (!fmt.isFreeOc && fmt.id !== 'free_no_limits') {
+        badges.push({ text: fmt.is6v6 ? 'Lv.100' : 'Lv.50', cls: 'border-slate-600 bg-slate-800 text-slate-200' });
+      }
+      if (fmt.allowMega) badges.push({ text: '允许 Mega 进化', cls: 'border-amber-500/40 bg-amber-500/15 text-amber-200' });
+      if (fmt.allowTera) badges.push({ text: '允许太晶化', cls: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200' });
+      if (fmt.id === 'vgc_gen8_s12') badges.push({ text: '允许极巨化', cls: 'border-rose-500/40 bg-rose-500/15 text-rose-200' });
+      if (fmt.id === 'vgc_gen7_usum' || fmt.id === 'smogon_gen7_ou' || fmt.id === 'smogon_national_dex') {
+        badges.push({ text: '允许 Z 招式', cls: 'border-violet-500/40 bg-violet-500/15 text-violet-200' });
+      }
+      if (fmt.maxRestricted === 0) badges.push({ text: '禁用一级神', cls: 'border-slate-600 bg-slate-800/80 text-slate-300' });
+      else if (fmt.maxRestricted === 1) badges.push({ text: '限 1 只一级神', cls: 'border-amber-500/40 bg-amber-500/15 text-amber-200' });
+      else if (fmt.maxRestricted === 2) badges.push({ text: '限 2 只一级神', cls: 'border-orange-500/40 bg-orange-500/15 text-orange-200' });
+      else if (fmt.maxRestricted >= 6) badges.push({ text: '不限一级神', cls: 'border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-200' });
+
+      if (!fmt.allowParadoxSub && !fmt.isFreeOc && fmt.id !== 'free_no_limits') {
+        badges.push({ text: '禁用悖谬/部分二级神', cls: 'border-rose-500/30 bg-rose-500/10 text-rose-200' });
+      }
+      if (fmt.speciesClause) badges.push({ text: '物种不重复', cls: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-200' });
+      if (fmt.itemClause) badges.push({ text: '道具不重复', cls: 'border-teal-500/30 bg-teal-500/10 text-teal-200' });
+      if (fmt.monotype) badges.push({ text: '全队共享同属性', cls: 'border-lime-500/40 bg-lime-500/15 text-lime-200' });
+      return badges;
+    }
+
+    function syncInspectFormatSelect() {
+      const sel = document.getElementById('fg-inspect-format');
+      if (!sel) return;
+      if (!fgInspectFormatId || !FORMATS[fgInspectFormatId]) {
+        fgInspectFormatId = getCurrentFormatIdSafe();
+      }
+      if (sel.options.length === 0) {
+        sel.innerHTML = FORMAT_GROUPS.map(grp => `
+          <optgroup label="${grp.label}">
+            ${grp.ids.filter(id => FORMATS[id]).map(id => `<option value="${id}">${FORMATS[id].name}</option>`).join('')}
+          </optgroup>
+        `).join('');
+        sel.addEventListener('change', () => {
+          fgInspectFormatId = sel.value;
+          fgPokeShowAll = false;
+          renderFormatGuideBody();
+        });
+      }
+      sel.value = fgInspectFormatId;
+    }
+
+    function renderFormatGuideBody() {
+      const bodyEl = document.getElementById('format-guide-body');
+      const searchEl = document.getElementById('format-guide-search');
+      const inspBar = document.getElementById('format-guide-inspector-bar');
+      const inspSum = document.getElementById('fg-inspect-summary');
+      if (!bodyEl) return;
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const curFmtId = getCurrentFormatIdSafe();
+
+      const isInspectorTab = activeFormatGuideTab === 'pokemon_pool' || activeFormatGuideTab === 'item_pool';
+      if (inspBar) {
+        if (isInspectorTab) {
+          inspBar.classList.remove('hidden');
+          inspBar.classList.add('flex');
+          syncInspectFormatSelect();
+        } else {
+          inspBar.classList.add('hidden');
+          inspBar.classList.remove('flex');
+        }
+      }
+
+      if (activeFormatGuideTab === 'pokemon_pool') {
+        const fmt = FORMATS[fgInspectFormatId || curFmtId];
+        const pool = getCombinedFormatPool();
+        const evaluated = pool.map(p => ({ p, visa: checkPokemonVisa(p, fmt) }));
+        const legalCount = evaluated.filter(x => x.visa.legal).length;
+        const banCount = evaluated.length - legalCount;
+        if (inspSum) {
+          inspSum.innerHTML = `共 <span class="text-white">${evaluated.length}</span> 只${state.dexLoaded ? '（全图鉴）' : '（精选池，全图鉴加载中）'} · <span class="text-emerald-400">✓ 可用 ${legalCount}</span> · <span class="text-rose-400">✕ 不可用 ${banCount}</span>`;
+        }
+
+        const filtered = evaluated.filter(({ p, visa }) => {
+          if (fgPokeFilterStatus === 'legal' && !visa.legal) return false;
+          if (fgPokeFilterStatus === 'banned' && visa.legal) return false;
+          if (fgPokeFilterTier !== 'all' && p.tier !== fgPokeFilterTier) return false;
+          if (!q) return true;
+          const dexStr = p.dex ? `#${p.dex} ${p.dex}` : '';
+          return (p.zh || '').toLowerCase().includes(q) || (p.zhAlt || '').toLowerCase().includes(q) || (p.id || '').toLowerCase().includes(q) || dexStr.includes(q) || (visa.reason || '').toLowerCase().includes(q);
+        });
+
+        const limit = fgPokeShowAll ? filtered.length : 180;
+        const shown = filtered.slice(0, limit);
+        const tierLabelMap = { restricted: '一级神', paradox_sub: '悖谬/二级神', mega: 'Mega', standard: '常规' };
+
+        bodyEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-fg-pstatus="all" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgPokeFilterStatus==='all' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300'}">全部 (${evaluated.length})</button>
+              <button type="button" data-fg-pstatus="legal" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgPokeFilterStatus==='legal' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-emerald-300'}">✓ 仅看可用 (${legalCount})</button>
+              <button type="button" data-fg-pstatus="banned" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgPokeFilterStatus==='banned' ? 'bg-rose-500 text-white' : 'bg-slate-800 text-rose-300'}">✕ 仅看不可用 (${banCount})</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[['all','全部定位'],['restricted','一级神'],['paradox_sub','悖谬/二级神'],['mega','Mega'],['standard','常规']].map(([tid, tlbl]) =>
+                `<button type="button" data-fg-ptier="${tid}" class="rounded-lg px-2 py-1 text-[10px] font-bold ${fgPokeFilterTier===tid ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">${tlbl}</button>`
+              ).join('')}
+            </div>
+          </div>
+          ${shown.length === 0 ? '<div class="py-10 text-center text-sm text-slate-500">没有符合条件的宝可梦</div>' : `
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            ${shown.map(({ p, visa }) => {
+              const spriteUrl = p.artId ? `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/${p.artId}.png` : '';
+              return `
+                <div class="flex items-center gap-2.5 rounded-xl border ${visa.legal ? 'border-emerald-500/25 bg-slate-900/75' : 'border-rose-500/35 bg-rose-950/15'} p-2.5">
+                  ${spriteUrl ? `<img src="${spriteUrl}" loading="lazy" alt="${p.zh}" class="h-10 w-10 shrink-0 rounded-lg bg-slate-950/70 object-contain" />` : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-[10px] font-bold text-slate-300">#${p.dex || '?'}</div>`}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="truncate text-xs font-extrabold text-white">${p.zh}</span>
+                      <span class="shrink-0 text-[10px] text-slate-500">#${p.dex || '?'}</span>
+                      <span class="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-semibold text-slate-300">${tierLabelMap[p.tier] || '常规'}</span>
+                    </div>
+                    <div class="mt-0.5 truncate text-[10px] ${visa.legal ? 'text-emerald-400' : 'text-rose-300'}" title="${visa.reason || '符合赛制签证'}">
+                      ${visa.legal ? '✓ 可用 (有签证)' : `✕ ${visa.reason}`}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>`}
+          ${filtered.length > limit ? `<div class="pt-2 text-center"><button id="fg-poke-load-all" type="button" class="rounded-xl border border-indigo-400/50 bg-indigo-500/20 px-4 py-2 text-xs font-bold text-indigo-200 hover:bg-indigo-500/35">显示剩余全部 (${filtered.length - limit} 只，共 ${filtered.length} 只)</button></div>` : ''}
+        `;
+
+        bodyEl.querySelectorAll('[data-fg-pstatus]').forEach(b => b.addEventListener('click', () => {
+          fgPokeFilterStatus = b.dataset.fgPstatus;
+          fgPokeShowAll = false;
+          renderFormatGuideBody();
+        }));
+        bodyEl.querySelectorAll('[data-fg-ptier]').forEach(b => b.addEventListener('click', () => {
+          fgPokeFilterTier = b.dataset.fgPtier;
+          fgPokeShowAll = false;
+          renderFormatGuideBody();
+        }));
+        document.getElementById('fg-poke-load-all')?.addEventListener('click', () => {
+          fgPokeShowAll = true;
+          renderFormatGuideBody();
+        });
+        return;
+      }
+
+      if (activeFormatGuideTab === 'item_pool') {
+        const fmt = FORMATS[fgInspectFormatId || curFmtId];
+        const ruleSummary = getFormatItemRuleSummary(fmt);
+        const evaluatedItems = ITEMS.map(it => ({ it, status: checkItemLegalityForFormat(it, fmt) }));
+        const legalCount = evaluatedItems.filter(x => x.status.legal).length;
+        const banCount = evaluatedItems.length - legalCount;
+        if (inspSum) {
+          inspSum.innerHTML = `共 <span class="text-white">${evaluatedItems.length}</span> 件道具 · <span class="text-emerald-400">✓ 可携带 ${legalCount}</span> · <span class="text-rose-400">✕ 不可携带 ${banCount}</span>`;
+        }
+
+        const filteredItems = evaluatedItems.filter(({ it, status }) => {
+          if (fgItemFilterStatus === 'legal' && !status.legal) return false;
+          if (fgItemFilterStatus === 'banned' && status.legal) return false;
+          if (!q) return true;
+          return (it.zh || '').toLowerCase().includes(q) || (it.id || '').toLowerCase().includes(q) || (status.reason || '').toLowerCase().includes(q);
+        });
+
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl border border-indigo-500/35 bg-indigo-950/20 p-3.5 text-xs">
+            <div class="font-extrabold text-indigo-200">🎒 ${fmt.name} — 道具携带规则</div>
+            <div class="mt-1.5 text-slate-200"><span class="font-bold text-amber-300">重复规则：</span>${ruleSummary.clauseText}</div>
+            <div class="mt-1 text-slate-300"><span class="font-bold text-cyan-300">道具池限制：</span>${ruleSummary.special}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-fg-istatus="all" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgItemFilterStatus==='all' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300'}">全部道具 (${evaluatedItems.length})</button>
+            <button type="button" data-fg-istatus="legal" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgItemFilterStatus==='legal' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-emerald-300'}">✓ 仅看可携带 (${legalCount})</button>
+            <button type="button" data-fg-istatus="banned" class="rounded-lg px-2.5 py-1 text-[11px] font-bold ${fgItemFilterStatus==='banned' ? 'bg-rose-500 text-white' : 'bg-slate-800 text-rose-300'}">✕ 仅看不可携带 (${banCount})</button>
+          </div>
+          ${filteredItems.length === 0 ? '<div class="py-10 text-center text-sm text-slate-500">没有符合条件的道具</div>' : `
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            ${filteredItems.map(({ it, status }) => `
+              <div class="rounded-xl border ${status.legal ? 'border-emerald-500/25 bg-slate-900/75' : 'border-rose-500/35 bg-rose-950/15'} p-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="truncate text-xs font-extrabold text-white">${it.zh}</span>
+                  <span class="shrink-0 text-[10px] text-slate-500">${it.id}</span>
+                </div>
+                <div class="mt-1 truncate text-[10px] ${status.legal ? 'text-emerald-400' : 'text-rose-300'}" title="${status.reason}">
+                  ${status.legal ? `✓ ${status.reason}` : `✕ ${status.reason}`}
+                </div>
+              </div>
+            `).join('')}
+          </div>`}
+        `;
+
+        bodyEl.querySelectorAll('[data-fg-istatus]').forEach(b => b.addEventListener('click', () => {
+          fgItemFilterStatus = b.dataset.fgIstatus;
+          renderFormatGuideBody();
+        }));
+        return;
+      }
+
+      if (activeFormatGuideTab === 'glossary') {
+        const terms = GLOSSARY_TERMS.filter(item => {
+          if (!q) return true;
+          return (item.title + ' ' + item.badge + ' ' + item.desc).toLowerCase().includes(q);
+        });
+        if (terms.length === 0) {
+          bodyEl.innerHTML = '<div class="py-10 text-center text-sm text-slate-500">没有找到匹配的术语科普</div>';
+          return;
+        }
+        bodyEl.innerHTML = terms.map(item => `
+          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-white">${item.title}</h4>
+              <span class="rounded-full border border-indigo-500/40 bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-bold text-indigo-200">${item.badge}</span>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">${item.desc}</p>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const orderedIds = [];
+      FORMAT_GROUPS.forEach(g => g.ids.forEach(id => { if (FORMATS[id] && !orderedIds.includes(id)) orderedIds.push(id); }));
+      Object.keys(FORMATS).forEach(id => { if (!orderedIds.includes(id)) orderedIds.push(id); });
+
+      const matched = orderedIds.filter(id => {
+        if (!q && !getFormatGuideTabMatch(id, activeFormatGuideTab)) return false;
+        if (q && activeFormatGuideTab !== 'all' && activeFormatGuideTab !== 'current' && !getFormatGuideTabMatch(id, activeFormatGuideTab)) return false;
+        const fmt = FORMATS[id];
+        const extra = FORMAT_GUIDE_EXTRA[id] || {};
+        if (!q) return true;
+        const hay = [
+          fmt.name, fmt.desc, id,
+          extra.period || '', extra.level || '', extra.pool || '', extra.rules || '', extra.tips || '',
+          fmt.allowMega ? 'mega 进化' : '', fmt.allowTera ? '太晶 tera' : '',
+          fmt.maxRestricted > 0 ? '一级神 restricted' : '无神兽'
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (matched.length === 0) {
+        bodyEl.innerHTML = '<div class="py-10 text-center text-sm text-slate-500">没有找到匹配的赛制规则，试试切换标签或清空搜索词</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = matched.map(id => {
+        const fmt = FORMATS[id];
+        const extra = FORMAT_GUIDE_EXTRA[id] || {};
+        const isCurrent = id === curFmtId;
+        const badges = buildFormatRuleBadges(fmt);
+        const itemRule = getFormatItemRuleSummary(fmt);
+        return `
+          <div class="rounded-2xl border ${isCurrent ? 'border-amber-400/70 bg-amber-950/15' : 'border-slate-700/80 bg-slate-900/75'} p-4 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-sm font-extrabold text-white">${fmt.name}</h4>
+                  ${isCurrent ? '<span class="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950">当前使用中</span>' : ''}
+                </div>
+                <p class="mt-1 text-xs text-slate-400">${fmt.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-inspect-poke="${id}" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/30">🐾 查可用宝可梦</button>
+                <button type="button" data-inspect-item="${id}" class="rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/30">🎒 查道具规则</button>
+                ${isCurrent ? '' : `<button type="button" data-switch-format="${id}" class="rounded-xl border border-indigo-400/50 bg-indigo-500/20 px-3 py-1.5 text-[11px] font-bold text-indigo-200 transition hover:bg-indigo-500/35 hover:text-white">切换到此赛制</button>`}
+              </div>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${badges.map(b => `<span class="rounded-md border px-2 py-0.5 text-[10px] font-semibold ${b.cls}">${b.text}</span>`).join('')}
+            </div>
+            <div class="mt-3 grid grid-cols-1 gap-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3 text-xs sm:grid-cols-2">
+              <div><span class="font-bold text-slate-400">📅 时期/定位：</span><span class="text-slate-200">${extra.period || `Gen ${fmt.gen}`}</span></div>
+              <div><span class="font-bold text-slate-400">🎚️ 等级标准：</span><span class="text-slate-200">${extra.level || (fmt.is6v6 ? 'Lv.100' : 'Lv.50')}</span></div>
+              <div class="sm:col-span-2"><span class="font-bold text-slate-400">🧭 宝可梦池：</span><span class="text-slate-200">${extra.pool || fmt.desc}</span></div>
+              <div class="sm:col-span-2"><span class="font-bold text-slate-400">🎒 道具规则：</span><span class="text-slate-200">${itemRule.clauseText} · ${itemRule.special}</span></div>
+              <div class="sm:col-span-2"><span class="font-bold text-slate-400">⚖️ 核心条款：</span><span class="text-slate-200">${extra.rules || fmt.desc}</span></div>
+              ${extra.tips ? `<div class="sm:col-span-2"><span class="font-bold text-amber-300">💡 配队提示：</span><span class="text-amber-100/90">${extra.tips}</span></div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      bodyEl.querySelectorAll('[data-inspect-poke]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fgInspectFormatId = btn.dataset.inspectPoke;
+          activeFormatGuideTab = 'pokemon_pool';
+          fgPokeShowAll = false;
+          renderFormatGuideTabs();
+          renderFormatGuideBody();
+        });
+      });
+      bodyEl.querySelectorAll('[data-inspect-item]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fgInspectFormatId = btn.dataset.inspectItem;
+          activeFormatGuideTab = 'item_pool';
+          renderFormatGuideTabs();
+          renderFormatGuideBody();
+        });
+      });
+      bodyEl.querySelectorAll('[data-switch-format]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetFmt = btn.dataset.switchFormat;
+          const sel = document.getElementById('format-select');
+          if (sel && FORMATS[targetFmt]) {
+            sel.value = targetFmt;
+            sel.dispatchEvent(new Event('change'));
+            closeFormatGuideModal();
+          }
+        });
+      });
+    }
+
+    function openFormatGuideModal(defaultTab = 'current') {
+      activeFormatGuideTab = defaultTab || 'current';
+      fgInspectFormatId = getCurrentFormatIdSafe();
+      fgPokeShowAll = false;
+      const searchEl = document.getElementById('format-guide-search');
+      if (searchEl) searchEl.value = '';
+      renderFormatGuideTabs();
+      renderFormatGuideBody();
+      const modal = document.getElementById('format-guide-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeFormatGuideModal() {
+      const modal = document.getElementById('format-guide-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('btn-format-guide')?.addEventListener('click', () => openFormatGuideModal('current'));
+    document.getElementById('format-guide-close')?.addEventListener('click', closeFormatGuideModal);
+    document.getElementById('format-guide-modal')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'format-guide-modal') closeFormatGuideModal();
+    });
+    document.getElementById('format-guide-search')?.addEventListener('input', () => {
+      fgPokeShowAll = false;
+      renderFormatGuideBody();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const fgModal = document.getElementById('format-guide-modal');
+        if (fgModal && !fgModal.classList.contains('hidden')) closeFormatGuideModal();
+      }
+    });
 
     loadSavedTeamsFromStorage();
 
