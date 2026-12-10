@@ -568,43 +568,68 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3 pt-0.5 text-xs text-slate-300">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-atk-tera" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
-              <span>我方开启太晶</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-doubles" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
-              <span>双打 AOE 衰减</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-force-crit" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-rose-500" />
-              <span class="text-rose-300 font-semibold">强制会心 (×1.5)</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-helping-hand" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400" />
-              <span class="text-amber-300">帮助 (×1.5)</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-reflect" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-orange-400" />
-              <span>反射壁</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-light-screen" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-cyan-400" />
-              <span>光墙</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-aurora-veil" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-sky-300" />
-              <span>极光幕</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-statused" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-purple-400" />
-              <span class="text-purple-300">异常状态 (毅力/硬撑/祸不单行)</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="calc-def-full-hp" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-emerald-400" />
-              <span class="text-emerald-300">守方满HP (多重鳞片/太晶甲壳)</span>
-            </label>
+          <div class="space-y-2 pt-0.5 text-xs text-slate-300">
+            <div class="flex flex-wrap gap-x-3.5 gap-y-2 rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-atk-tera" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
+                <span>我方太晶</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-doubles" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-indigo-500" />
+                <span>双打 AOE 衰减</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-force-crit" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-rose-500" />
+                <span class="text-rose-300 font-semibold">强制会心 (×1.5)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-helping-hand" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400" />
+                <span class="text-amber-300">帮助 (×1.5)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-reflect" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-orange-400" />
+                <span>反射壁</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-light-screen" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-cyan-400" />
+                <span>光墙</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-aurora-veil" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-sky-300" />
+                <span>极光幕</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-atk-burn" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-orange-500" />
+                <span class="text-orange-300">攻方烧伤 (物攻×0.5)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-statused" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-purple-400" />
+                <span class="text-purple-300">异常状态 (毅力/硬撑)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-def-full-hp" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-emerald-400" />
+                <span class="text-emerald-300">守方满HP (多鳞/甲壳)</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 rounded-xl border border-amber-500/20 bg-amber-950/10 px-3 py-2">
+              <span class="text-[11px] font-bold text-amber-300/90">四灾厄光环：</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-ruin-sword" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-rose-400" />
+                <span class="text-rose-200">⚔️ 剑 (物防×0.75)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-ruin-beads" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400" />
+                <span class="text-amber-200">🔮 玉 (特防×0.75)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-ruin-vessel" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-emerald-400" />
+                <span class="text-emerald-200">🏺 鼎 (特攻×0.75)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="calc-ruin-tablets" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-sky-400" />
+                <span class="text-sky-200">📜 简 (物攻×0.75)</span>
+              </label>
+            </div>
           </div>
           <div id="calc-summary-info" class="rounded-lg border border-slate-800 bg-slate-900/80 p-2.5 text-[11px] text-slate-300"></div>
         </div>
@@ -759,6 +784,12 @@
         </button>
       </div>
       <div class="p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2">
+          <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-amber-200">
+            <input id="export-ots-toggle" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
+            <span>📋 BO3 公开队伍表 (OTS · 隐藏性格、努力值与个体值)</span>
+          </label>
+        </div>
         <textarea id="export-textarea" readonly rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-200 focus:outline-none"></textarea>
         <div class="mt-4 flex justify-end gap-2">
           <button id="export-copy" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500">复制到剪贴板</button>
@@ -770,11 +801,11 @@
 
   <!-- EV & Nature Editor Modal -->
   <div id="ev-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-    <div class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+    <div class="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
         <div>
-          <h3 class="text-base font-bold text-white">调整性格与努力值 (<span id="ev-modal-poke"></span>)</h3>
-          <p class="text-xs text-slate-400">单项上限 252 · 总努力值上限 510 · 实时计算 Lv.50 实数值</p>
+          <h3 class="text-base font-bold text-white">调整性格、努力值与个体值 (<span id="ev-modal-poke"></span>)</h3>
+          <p class="text-xs text-slate-400">努力值单项 252 / 总计 510 · 个体值 IV 0–31 · 实时计算 Lv.50 实数值</p>
         </div>
         <button id="ev-close" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -791,8 +822,21 @@
             <span id="ev-total-badge" class="rounded-full px-2.5 py-0.5 text-xs font-bold">0 / 510</span>
           </div>
           <div id="ev-presets-row" class="flex flex-wrap gap-1.5"></div>
+          <div id="iv-quick-row" class="mt-2 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400">个体值快捷：</span>
+            <button type="button" id="btn-iv-zero-atk" class="rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30">🎯 0 攻 (防欺诈)</button>
+            <button type="button" id="btn-iv-zero-spe" class="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/30">🐢 0 速 (空间向)</button>
+            <button type="button" id="btn-iv-all-31" class="rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">✨ 个体全 31</button>
+          </div>
         </div>
-        <div id="ev-sliders-box" class="space-y-3"></div>
+        <div class="grid grid-cols-12 items-center gap-1.5 border-b border-slate-800 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div class="col-span-3">能力 · 种族</div>
+          <div class="col-span-3">努力滑块</div>
+          <div class="col-span-2 text-center">努力 EV</div>
+          <div class="col-span-2 text-center text-cyan-300">个体 IV</div>
+          <div class="col-span-2 text-right">Lv.50 实值</div>
+        </div>
+        <div id="ev-sliders-box" class="space-y-2.5"></div>
       </div>
       <div class="flex justify-end border-t border-slate-800 px-5 py-3">
         <button id="ev-done" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500">完成并重算评分</button>
@@ -863,6 +907,10 @@
         <label class="inline-flex cursor-pointer items-center gap-1.5 text-amber-200 font-semibold">
           <input id="png-hide-score" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-500" />
           <span>隐藏分数与评级</span>
+        </label>
+        <label class="inline-flex cursor-pointer items-center gap-1.5 text-emerald-200 font-semibold">
+          <input id="png-ots-mode" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
+          <span>📋 OTS 明牌 (隐藏努力/性格)</span>
         </label>
         <div class="flex items-center gap-1.5">
           <span class="text-slate-400">配色:</span>
@@ -1403,8 +1451,13 @@
     function getMemberMegaState(member, p) {
       if (!member || !p) return { isMega: false, types: p?.types || ['Normal'], ability: member?.ability || '' };
       const stone = MEGA_STONE_EFFECTS[member.item];
-      if (stone && (p.id.toLowerCase().includes(stone.target.toLowerCase()) || (p.slug || '').includes(stone.target.toLowerCase()))) {
-        return { isMega: true, types: stone.types, ability: stone.ability };
+      if (stone) {
+        const tgt = stone.target.toLowerCase();
+        const pid = (p.id || '').toLowerCase();
+        const pslug = (p.slug || '').toLowerCase();
+        if (pid === tgt || pslug === tgt || pid.startsWith(tgt + '-') || pslug.startsWith(tgt + '-')) {
+          return { isMega: true, types: stone.types, ability: stone.ability };
+        }
       }
       if (p.tier === 'mega' || (p.slug || '').includes('-mega')) {
         return { isMega: true, types: p.types, ability: member.ability };
@@ -1435,10 +1488,16 @@
       return mult;
     }
 
-    function getEffectiveness(atkType, defTypes) {
+    function getEffectiveness(atkType, defTypes, genOverride = null) {
       if (!TYPE_CHART[atkType]) return 1;
+      const gen = genOverride || (FORMATS[state.formatId]?.gen || 9);
+      if (gen <= 5 && atkType === 'Fairy') return 1;
       let mult = 1;
       for (const dt of defTypes) {
+        if (gen <= 5 && dt === 'Steel' && (atkType === 'Ghost' || atkType === 'Dark')) {
+          mult *= 0.5;
+          continue;
+        }
         const m = TYPE_CHART[atkType][dt];
         if (m !== undefined) mult *= m;
       }
@@ -1507,6 +1566,7 @@
     // tags: protect, fakeout, tailwind, trickroom, speedctrl, priority, spread, pivot, hazard, removal, setup, recovery, redirection
     const MOVES = {
       'Protect': { zh: '守住', type: 'Normal', cat: 'Status', pwr: 0, tags: ['protect'] },
+      'Facade': { zh: '硬撑', type: 'Normal', cat: 'Physical', pwr: 70, tags: [] },
       'Detect': { zh: '看穿', type: 'Fighting', cat: 'Status', pwr: 0, tags: ['protect'] },
       'Spiky Shield': { zh: '尖刺防守', type: 'Grass', cat: 'Status', pwr: 0, tags: ['protect'] },
       'Fake Out': { zh: '击掌奇袭', type: 'Normal', cat: 'Physical', pwr: 40, tags: ['fakeout', 'priority'] },
@@ -1733,8 +1793,12 @@
       { key: 'spe', zh: '速度' }
     ];
 
-    function calcLv50Stat(base, ev, statKey, natureId) {
-      const iv = 31;
+    function getMemberIv(member, statKey) {
+      if (member && member.ivs && member.ivs[statKey] !== undefined) return Number(member.ivs[statKey]);
+      return 31;
+    }
+
+    function calcLv50Stat(base, ev, statKey, natureId, iv = 31) {
       if (statKey === 'hp') {
         if (base === 1) return 1;
         return Math.floor(((2 * base + iv + Math.floor(ev / 4)) * 50) / 100) + 50 + 10;
@@ -1757,7 +1821,13 @@
       const natZh = nat ? nat.zh.split(' ')[0] : member.nature;
       const evs = member.evs;
       const parts = STAT_LABELS.filter(st => evs[st.key] > 0).map(st => `${evs[st.key]}${st.zh}`);
-      return `${natZh} · ${parts.length ? parts.join(' / ') : '0 努力值'}`;
+      const ivTags = [];
+      if (member.ivs) {
+        if (member.ivs.atk === 0) ivTags.push('0攻');
+        if (member.ivs.spe === 0) ivTags.push('0速');
+      }
+      const ivSuffix = ivTags.length ? ` · ${ivTags.join('/')}` : '';
+      return `${natZh} · ${parts.length ? parts.join(' / ') : '0 努力值'}${ivSuffix}`;
     }
 
     // ==========================================
@@ -3677,7 +3747,7 @@
 
       activeMembers.forEach(m => {
         const p = getPoke(m.id);
-        const effSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature);
+        const effSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature, getMemberIv(m, 'spe'));
         if (effSpe >= 165 || m.item === 'Choice Scarf') fastMons++;
         if (effSpe <= 65) slowMons++;
         m.moves.forEach(mvName => {
@@ -3957,7 +4027,7 @@
         // Specific Speed Tuning suggestions based on Lv.50 stats & Natures
         activeMembers.forEach(m => {
           const p = getPoke(m.id);
-          const effSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature);
+          const effSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature, getMemberIv(m, 'spe'));
           const nat = NATURES.find(n => n.id === m.nature);
           if (trickRoomCount > 0 && p.stats.spe <= 60 && nat?.down !== 'spe') {
             suggestions.push({
@@ -4047,7 +4117,8 @@
           }).join('')}
         </optgroup>
       `).join('');
-      document.getElementById('format-desc').textContent = FORMATS[state.formatId].desc;
+      const curFmtObj = FORMATS[state.formatId];
+      document.getElementById('format-desc').textContent = curFmtObj.desc + (curFmtObj.gen <= 5 ? ' · 📜 已自动切换 Gen 5 属性表（无妖精、钢抗鬼/恶）' : '');
 
       const presetBox = document.getElementById('preset-buttons');
       presetBox.innerHTML = PRESETS.map(pr => `
@@ -4089,7 +4160,7 @@
           : p.tier === 'mega'
             ? '<span class="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-fuchsia-300 border border-fuchsia-500/30">Mega</span>'
             : p.tier === 'paradox_sub'
-              ? '<span class="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300 border border-cyan-500/30">悖谬/准神</span>'
+              ? (MYTHICAL_SPECIES_IDS.has(Number(p.dex)) ? '<span class="rounded bg-pink-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-pink-300 border border-pink-500/30">幻兽</span>' : '<span class="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300 border border-cyan-500/30">悖谬/二级神</span>')
               : '';
 
         const teraOptions = [...TYPES, 'Stellar'].map(t =>
@@ -4482,7 +4553,7 @@
 
       const rows = active.map(m => {
         const p = getPoke(m.id);
-        const baseSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature);
+        const baseSpe = calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature, getMemberIv(m, 'spe'));
         const scarfSpe = m.item === 'Choice Scarf' ? Math.floor(baseSpe * 1.5) : null;
         const effSpe = scarfSpe || baseSpe;
         const twSpe = effSpe * 2;
@@ -4896,6 +4967,7 @@
         let tera = p.defaultTera;
         let nature = 'Serious';
         const evs = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+        const ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
         const moves = [];
 
         for (let j = 1; j < lines.length; j++) {
@@ -4912,6 +4984,12 @@
             evStr.split('/').forEach(seg => {
               const m = seg.trim().match(/^(\d+)\s+(HP|Atk|Def|SpA|SpD|Spe)$/i);
               if (m) evs[m[2].toLowerCase()] = Math.min(252, Number(m[1]));
+            });
+          } else if (line.startsWith('IVs:')) {
+            const ivStr = line.replace('IVs:', '').trim();
+            ivStr.split('/').forEach(seg => {
+              const m = seg.trim().match(/^(\d+)\s+(HP|Atk|Def|SpA|SpD|Spe)$/i);
+              if (m) ivs[m[2].toLowerCase()] = Math.max(0, Math.min(31, Number(m[1])));
             });
           } else if (/Nature$/i.test(line)) {
             const natName = line.replace(/Nature$/i, '').trim();
@@ -4939,6 +5017,7 @@
           tera,
           nature,
           evs,
+          ivs,
           moves
         };
         importedCount++;
@@ -5076,16 +5155,16 @@
       const stackCnt = options.stackCount || 0;
       const atkW = getPokeWeight(atkPoke);
       const defW = getPokeWeight(defObj);
-      const atkSpeCalc = calcLv50Stat(atkPoke.stats.spe, atkMember.evs?.spe || 0, 'spe', atkMember.nature) * (atkMember.item === 'Choice Scarf' ? 1.5 : 1);
-      const defSpeCalc = calcLv50Stat(defObj.stats.spe, defObj.evs?.spe || 0, 'spe', defObj.nature) * (defObj.item === 'Choice Scarf' ? 1.5 : 1);
+      const atkSpeCalc = calcLv50Stat(atkPoke.stats.spe, atkMember.evs?.spe || 0, 'spe', atkMember.nature, getMemberIv(atkMember, 'spe')) * (atkMember.item === 'Choice Scarf' ? 1.5 : 1);
+      const defSpeCalc = calcLv50Stat(defObj.stats.spe, defObj.evs?.spe || 0, 'spe', defObj.nature, getMemberIv(defObj, 'spe')) * (defObj.item === 'Choice Scarf' ? 1.5 : 1);
 
       let mvType = mv.type;
       const isStellarAtk = options.atkTera && atkMember.tera === 'Stellar';
       if ((mvLow === 'tera blast' || mvLow === 'tera starstorm') && options.atkTera && atkMember.tera) {
         mvType = atkMember.tera;
         if (isStellarAtk && mvLow === 'tera blast') pwr = 100;
-        const aVal = calcLv50Stat(atkPoke.stats.atk, atkMember.evs?.atk || 0, 'atk', atkMember.nature);
-        const sVal = calcLv50Stat(atkPoke.stats.spa, atkMember.evs?.spa || 0, 'spa', atkMember.nature);
+        const aVal = calcLv50Stat(atkPoke.stats.atk, atkMember.evs?.atk || 0, 'atk', atkMember.nature, getMemberIv(atkMember, 'atk'));
+        const sVal = calcLv50Stat(atkPoke.stats.spa, atkMember.evs?.spa || 0, 'spa', atkMember.nature, getMemberIv(atkMember, 'spa'));
         if (aVal > sVal) isPhys = true;
       }
 
@@ -5151,7 +5230,7 @@
         pwr = 110;
       } else if (mvLow === 'psyblade' && options.terrain === 'electric') {
         pwr = 120;
-      } else if (mvLow === 'facade' && options.isStatused) {
+      } else if (mvLow === 'facade' && (options.isStatused || options.atkBurn)) {
         pwr = 140;
       } else if ((mvLow === 'hex' || mvLow === 'venoshock' || mvLow === 'infernal parade') && options.isStatused) {
         pwr = 130;
@@ -5253,7 +5332,7 @@
         return { rolls: Array(16).fill(0), minPct: 0, maxPct: 0, defHp: 1, eff: 0, mvType, effPwr: pwr, critLabel: '-', verdict: '免疫无效 (0x)' };
       }
 
-      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs?.hp || 0, 'hp', defObj.nature);
+      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs?.hp || 0, 'hp', defObj.nature, getMemberIv(defObj, 'hp'));
 
       // Fixed-damage moves: Seismic Toss / Night Shade (50 HP) & Ruination / Super Fang (50% HP)
       if (mvLow === 'seismic toss' || mvLow === 'night shade') {
@@ -5284,13 +5363,13 @@
 
       let atkStat;
       if (isFoulPlay) {
-        atkStat = calcLv50Stat(defObj.stats.atk || 100, defObj.evs?.atk || 0, 'atk', defObj.nature);
+        atkStat = calcLv50Stat(defObj.stats.atk || 100, defObj.evs?.atk || 0, 'atk', defObj.nature, getMemberIv(defObj, 'atk'));
       } else if (isBodyPress) {
-        atkStat = calcLv50Stat(atkPoke.stats.def, atkMember.evs?.def || 0, 'def', atkMember.nature);
+        atkStat = calcLv50Stat(atkPoke.stats.def, atkMember.evs?.def || 0, 'def', atkMember.nature, getMemberIv(atkMember, 'def'));
       } else {
         atkStat = isPhys
-          ? calcLv50Stat(atkPoke.stats.atk, atkMember.evs?.atk || 0, 'atk', atkMember.nature)
-          : calcLv50Stat(atkPoke.stats.spa, atkMember.evs?.spa || 0, 'spa', atkMember.nature);
+          ? calcLv50Stat(atkPoke.stats.atk, atkMember.evs?.atk || 0, 'atk', atkMember.nature, getMemberIv(atkMember, 'atk'))
+          : calcLv50Stat(atkPoke.stats.spa, atkMember.evs?.spa || 0, 'spa', atkMember.nature, getMemberIv(atkMember, 'spa'));
       }
       atkStat = applyStatStage(atkStat, atkStage);
 
@@ -5301,7 +5380,7 @@
         if (isPhys && atkMember.item === 'Thick Club' && /cubone|marowak/i.test(String(atkPoke.id || atkPoke.name || ''))) atkStat = atkStat * 2;
         if (isPhys && (atkAb.includes('huge power') || atkAb.includes('pure power'))) atkStat = atkStat * 2;
         if (isPhys && (atkAb.includes('hustle') || atkAb.includes('gorilla tactics'))) atkStat = Math.floor(atkStat * 1.5);
-        if (isPhys && (atkAb.includes('guts') || atkAb.includes('toxic boost')) && options.isStatused) atkStat = Math.floor(atkStat * 1.5);
+        if (isPhys && ((atkAb.includes('guts') && (options.isStatused || options.atkBurn)) || (atkAb.includes('toxic boost') && options.isStatused))) atkStat = Math.floor(atkStat * 1.5);
         if (!isPhys && atkAb.includes('flare boost') && options.isStatused) atkStat = Math.floor(atkStat * 1.5);
         if (!isPhys && atkAb.includes('solar power') && (options.weather === 'sun' || options.weather === 'harsh_sun')) atkStat = Math.floor(atkStat * 1.5);
         if (isPhys && atkAb.includes('flower gift') && (options.weather === 'sun' || options.weather === 'harsh_sun')) atkStat = Math.floor(atkStat * 1.5);
@@ -5315,8 +5394,8 @@
       }
 
       let defStat = hitsPhysDef
-        ? calcLv50Stat(defObj.stats.def, defObj.evs?.def || 0, 'def', defObj.nature)
-        : calcLv50Stat(defObj.stats.spd, defObj.evs?.spd || 0, 'spd', defObj.nature);
+        ? calcLv50Stat(defObj.stats.def, defObj.evs?.def || 0, 'def', defObj.nature, getMemberIv(defObj, 'def'))
+        : calcLv50Stat(defObj.stats.spd, defObj.evs?.spd || 0, 'spd', defObj.nature, getMemberIv(defObj, 'spd'));
       defStat = applyStatStage(defStat, defStage);
 
       if (!hitsPhysDef && defObj.item === 'Assault Vest') defStat = Math.floor(defStat * 1.5);
@@ -5325,10 +5404,10 @@
       if (!hitsPhysDef && !ignoreDefAb && defAb.includes('flower gift') && (options.weather === 'sun' || options.weather === 'harsh_sun')) defStat = Math.floor(defStat * 1.5);
       if (options.weather === 'sand' && !hitsPhysDef && activeDefTypes.includes('Rock')) defStat = Math.floor(defStat * 1.5);
       if (options.weather === 'snow' && hitsPhysDef && activeDefTypes.includes('Ice')) defStat = Math.floor(defStat * 1.5);
-      if (hitsPhysDef && atkAb.includes('sword of ruin')) defStat = Math.floor(defStat * 0.75);
-      if (!hitsPhysDef && atkAb.includes('beads of ruin')) defStat = Math.floor(defStat * 0.75);
-      if (isPhys && !isBodyPress && !isFoulPlay && defAb.includes('tablets of ruin')) atkStat = Math.floor(atkStat * 0.75);
-      if (!isPhys && defAb.includes('vessel of ruin')) atkStat = Math.floor(atkStat * 0.75);
+      if (hitsPhysDef && (atkAb.includes('sword of ruin') || options.ruinSword) && !defAb.includes('sword of ruin')) defStat = Math.floor(defStat * 0.75);
+      if (!hitsPhysDef && (atkAb.includes('beads of ruin') || options.ruinBeads) && !defAb.includes('beads of ruin')) defStat = Math.floor(defStat * 0.75);
+      if (isPhys && !isBodyPress && !isFoulPlay && (defAb.includes('tablets of ruin') || options.ruinTablets) && !atkAb.includes('tablets of ruin')) atkStat = Math.floor(atkStat * 0.75);
+      if (!isPhys && (defAb.includes('vessel of ruin') || options.ruinVessel) && !atkAb.includes('vessel of ruin')) atkStat = Math.floor(atkStat * 0.75);
       if (hitsPhysDef && !ignoreDefAb && defAb.includes('fur coat')) defStat = defStat * 2;
 
       let base = Math.floor(Math.floor(Math.floor(2 * 50 / 5 + 2) * pwr * atkStat / Math.max(1, defStat)) / 50) + 2;
@@ -5354,6 +5433,9 @@
 
       if (crit.isCrit) {
         base = Math.floor(base * (atkAb.includes('sniper') ? 2.25 : 1.5));
+      }
+      if (options.atkBurn && isPhys && !atkAb.includes('guts') && mvLow !== 'facade') {
+        base = Math.floor(base * 0.5);
       }
 
       const isOrigStab = atkPoke.types.includes(mvType);
@@ -5559,6 +5641,11 @@
         auroraVeil: document.getElementById('calc-aurora-veil')?.checked || false,
         isStatused: document.getElementById('calc-statused')?.checked || false,
         defFullHp: document.getElementById('calc-def-full-hp')?.checked !== false,
+        atkBurn: document.getElementById('calc-atk-burn')?.checked || false,
+        ruinSword: document.getElementById('calc-ruin-sword')?.checked || false,
+        ruinBeads: document.getElementById('calc-ruin-beads')?.checked || false,
+        ruinVessel: document.getElementById('calc-ruin-vessel')?.checked || false,
+        ruinTablets: document.getElementById('calc-ruin-tablets')?.checked || false,
         atkStage: Number(document.getElementById('calc-atk-stg').value) || 0,
         spaStage: Number(document.getElementById('calc-spa-stg').value) || 0,
         defStage: Number(document.getElementById('calc-def-stg').value) || 0,
@@ -5612,9 +5699,9 @@
 
 
 
-      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs.hp || 0, 'hp', defObj.nature);
-      const defDef = calcLv50Stat(defObj.stats.def, defObj.evs.def || 0, 'def', defObj.nature);
-      const defSpd = calcLv50Stat(defObj.stats.spd, defObj.evs.spd || 0, 'spd', defObj.nature);
+      const defHp = calcLv50Stat(defObj.stats.hp, defObj.evs.hp || 0, 'hp', defObj.nature, getMemberIv(defObj, 'hp'));
+      const defDef = calcLv50Stat(defObj.stats.def, defObj.evs.def || 0, 'def', defObj.nature, getMemberIv(defObj, 'def'));
+      const defSpd = calcLv50Stat(defObj.stats.spd, defObj.evs.spd || 0, 'spd', defObj.nature, getMemberIv(defObj, 'spd'));
       const abNotes = [];
       const aL = (atkMember.ability || '').toLowerCase();
       const dL = (defObj.ability || '').toLowerCase();
@@ -6019,10 +6106,10 @@
       const highlights = [];
       teamA.forEach(ma => {
         const pa = getPoke(ma.id);
-        const speA = calcLv50Stat(pa.stats.spe, ma.evs.spe, 'spe', ma.nature) * (ma.item === 'Choice Scarf' ? 1.5 : 1);
+        const speA = calcLv50Stat(pa.stats.spe, ma.evs.spe, 'spe', ma.nature, getMemberIv(ma, 'spe')) * (ma.item === 'Choice Scarf' ? 1.5 : 1);
         teamB.forEach(mb => {
           const pb = getPoke(mb.id);
-          const speB = calcLv50Stat(pb.stats.spe, mb.evs.spe, 'spe', mb.nature) * (mb.item === 'Choice Scarf' ? 1.5 : 1);
+          const speB = calcLv50Stat(pb.stats.spe, mb.evs.spe, 'spe', mb.nature, getMemberIv(mb, 'spe')) * (mb.item === 'Choice Scarf' ? 1.5 : 1);
           if (speA > speB) speedWins++;
           let bestMax = 0;
           let bestMv = '';
@@ -6102,13 +6189,13 @@
       const myPool = state.bringSelected.map(i => state.team[i]).filter(Boolean);
       const mySide = (myPool.length ? myPool : state.team.filter(Boolean)).slice(0, limitN).map(m => {
         const p = getPoke(m.id);
-        const maxHp = calcLv50Stat(p.stats.hp, m.evs.hp, 'hp', m.nature);
-        return { m, p, hp: maxHp, maxHp, spe: calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature) };
+        const maxHp = calcLv50Stat(p.stats.hp, m.evs.hp, 'hp', m.nature, getMemberIv(m, 'hp'));
+        return { m, p, hp: maxHp, maxHp, spe: calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature, getMemberIv(m, 'spe')) };
       });
       const oppSide = opp.team.filter(Boolean).slice(0, limitN).map(m => {
         const p = getPoke(m.id);
-        const maxHp = calcLv50Stat(p.stats.hp, m.evs.hp, 'hp', m.nature);
-        return { m, p, hp: maxHp, maxHp, spe: calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature) };
+        const maxHp = calcLv50Stat(p.stats.hp, m.evs.hp, 'hp', m.nature, getMemberIv(m, 'hp'));
+        return { m, p, hp: maxHp, maxHp, spe: calcLv50Stat(p.stats.spe, m.evs.spe, 'spe', m.nature, getMemberIv(m, 'spe')) };
       });
 
       if (mySide.length === 0 || oppSide.length === 0) return;
@@ -6339,6 +6426,7 @@
       const ctx = canvas.getContext('2d');
 
       const hideScore = document.getElementById('png-hide-score')?.checked || false;
+      const otsMode = document.getElementById('png-ots-mode')?.checked || false;
       const themeKey = document.getElementById('png-theme')?.value || 'midnight';
       const patternKey = document.getElementById('png-pattern')?.value || 'pokeball';
       const showDeco = document.getElementById('png-show-deco')?.checked !== false;
@@ -6618,7 +6706,7 @@
 
         ctx.fillStyle = th.muted;
         ctx.font = '13px sans-serif';
-        ctx.fillText(`特性：${tAbilityName(m.ability)} · ${formatEvSummary(m)}`, x + 120, y + 94);
+        ctx.fillText(otsMode ? `特性：${tAbilityName(m.ability)} · [OTS 明牌配置]` : `特性：${tAbilityName(m.ability)} · ${formatEvSummary(m)}`, x + 120, y + 94);
 
         m.moves.slice(0, 4).forEach((mvN, mi) => {
           const mv = MOVES[mvN];
@@ -7408,17 +7496,19 @@
       showToast(`已导入：${pr.label}`, 'success');
     }
 
-    function generateShowdownText() {
+    function generateShowdownText(otsMode = false) {
       return state.team.filter(Boolean).map(m => {
         const abEn = m.ability.split(' (')[0];
         const evLabels = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
         const evParts = Object.entries(m.evs).filter(([, v]) => v > 0).map(([k, v]) => `${v} ${evLabels[k]}`);
+        const ivParts = m.ivs ? Object.entries(m.ivs).filter(([, v]) => v < 31).map(([k, v]) => `${v} ${evLabels[k]}`) : [];
         const lines = [
           m.item ? `${m.id} @ ${m.item}` : m.id,
           `Ability: ${abEn}`,
           `Tera Type: ${m.tera}`,
-          ...(evParts.length ? [`EVs: ${evParts.join(' / ')}`] : []),
-          `${m.nature} Nature`,
+          ...(!otsMode && evParts.length ? [`EVs: ${evParts.join(' / ')}`] : []),
+          ...(!otsMode ? [`${m.nature} Nature`] : []),
+          ...(!otsMode && ivParts.length ? [`IVs: ${ivParts.join(' / ')}`] : []),
           ...m.moves.filter(Boolean).map(mv => `- ${mv}`)
         ];
         return lines.join('\n');
@@ -7443,7 +7533,8 @@
     });
 
     document.getElementById('btn-export').addEventListener('click', () => {
-      const txt = generateShowdownText();
+      const ots = document.getElementById('export-ots-toggle')?.checked || false;
+      const txt = generateShowdownText(ots);
       if (!txt) {
         showToast('队伍为空，无法导出', 'warn');
         return;
@@ -7452,6 +7543,11 @@
       const m = document.getElementById('export-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+    });
+
+    document.getElementById('export-ots-toggle')?.addEventListener('change', (e) => {
+      const txt = generateShowdownText(e.target.checked);
+      if (txt) document.getElementById('export-textarea').value = txt;
     });
 
     document.getElementById('export-close').addEventListener('click', () => {
@@ -7539,17 +7635,20 @@
       badge.textContent = `总计 ${tot} / 510`;
       badge.className = `rounded-full px-2.5 py-0.5 text-xs font-bold ${tot > 510 ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}`;
 
+      if (!m.ivs) m.ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
       const box = document.getElementById('ev-sliders-box');
       box.innerHTML = STAT_LABELS.map(st => {
         const val = m.evs[st.key] || 0;
-        const lv50 = calcLv50Stat(p.stats[st.key], val, st.key, m.nature);
+        const ivVal = getMemberIv(m, st.key);
+        const lv50 = calcLv50Stat(p.stats[st.key], val, st.key, m.nature, ivVal);
         const nat = NATURES.find(n => n.id === m.nature);
         const modMark = nat?.up === st.key ? '<span class="text-rose-400">↑</span>' : (nat?.down === st.key ? '<span class="text-sky-400">↓</span>' : '');
         return `
-          <div class="grid grid-cols-12 items-center gap-2">
+          <div class="grid grid-cols-12 items-center gap-1.5">
             <div class="col-span-3 text-xs font-medium text-slate-300">${st.zh} ${modMark} <span class="text-[10px] text-slate-500">(种${p.stats[st.key]})</span></div>
-            <input type="range" min="0" max="252" step="4" value="${val}" data-ev-range="${st.key}" class="col-span-5 accent-indigo-500" />
-            <input type="number" min="0" max="252" step="4" value="${val}" data-ev-num="${st.key}" class="col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-center text-xs text-white focus:border-indigo-500 focus:outline-none" />
+            <input type="range" min="0" max="252" step="4" value="${val}" data-ev-range="${st.key}" class="col-span-3 accent-indigo-500" />
+            <input type="number" min="0" max="252" step="4" value="${val}" title="努力值 EV (0-252)" data-ev-num="${st.key}" class="col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-1.5 py-1 text-center text-xs text-white focus:border-indigo-500 focus:outline-none" />
+            <input type="number" min="0" max="31" step="1" value="${ivVal}" title="个体值 IV (0-31)" data-iv-num="${st.key}" class="col-span-2 rounded-lg border ${ivVal < 31 ? 'border-cyan-500/70 bg-cyan-950/30 text-cyan-200' : 'border-slate-700 bg-slate-950 text-slate-300'} px-1.5 py-1 text-center text-xs font-mono focus:border-cyan-400 focus:outline-none" />
             <div class="col-span-2 text-right font-mono text-xs font-semibold text-indigo-300">${lv50}</div>
           </div>
         `;
@@ -7563,7 +7662,35 @@
           renderEvSliders();
         });
       });
+      box.querySelectorAll('[data-iv-num]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.ivNum;
+          let v = Math.max(0, Math.min(31, Number(inp.value) || 0));
+          m.ivs[key] = v;
+          renderEvSliders();
+        });
+      });
     }
+
+    document.getElementById('btn-iv-zero-atk')?.addEventListener('click', () => {
+      if (state.activeEvSlot === null) return;
+      const m = state.team[state.activeEvSlot];
+      if (!m.ivs) m.ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+      m.ivs.atk = 0;
+      renderEvSliders();
+    });
+    document.getElementById('btn-iv-zero-spe')?.addEventListener('click', () => {
+      if (state.activeEvSlot === null) return;
+      const m = state.team[state.activeEvSlot];
+      if (!m.ivs) m.ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+      m.ivs.spe = 0;
+      renderEvSliders();
+    });
+    document.getElementById('btn-iv-all-31')?.addEventListener('click', () => {
+      if (state.activeEvSlot === null) return;
+      state.team[state.activeEvSlot].ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+      renderEvSliders();
+    });
 
     document.getElementById('ev-nature-select').addEventListener('change', (e) => {
       if (state.activeEvSlot === null) return;
@@ -8024,7 +8151,7 @@
     ['spd-weather', 'spd-terrain', 'spd-ally-tw', 'spd-enemy-tw', 'spd-trick-room'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', renderSpeedCalcPanel);
     });
-    ['calc-helping-hand', 'calc-reflect', 'calc-light-screen', 'calc-aurora-veil', 'calc-statused', 'calc-def-full-hp'].forEach(id => {
+    ['calc-helping-hand', 'calc-reflect', 'calc-light-screen', 'calc-aurora-veil', 'calc-statused', 'calc-def-full-hp', 'calc-atk-burn', 'calc-ruin-sword', 'calc-ruin-beads', 'calc-ruin-vessel', 'calc-ruin-tablets'].forEach(id => {
       document.getElementById(id).addEventListener('change', renderDamageCalculator);
     });
 
@@ -8143,7 +8270,7 @@
 
 
     document.getElementById('btn-export-png').addEventListener('click', generateTeamCardPng);
-    ['png-hide-score', 'png-theme', 'png-pattern', 'png-show-deco'].forEach(id => {
+    ['png-hide-score', 'png-ots-mode', 'png-theme', 'png-pattern', 'png-show-deco'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', () => {
         if (!document.getElementById('png-modal')?.classList.contains('hidden')) generateTeamCardPng(true);
       });
@@ -8771,6 +8898,7 @@
                       ${visa.legal ? '✓ 可用 (有签证)' : `✕ ${visa.reason}`}
                     </div>
                   </div>
+                  ${visa.legal ? `<button type="button" data-fg-add-poke="${p.id}" class="shrink-0 rounded-lg border border-indigo-400/50 bg-indigo-500/20 px-2 py-1 text-[10px] font-bold text-indigo-200 hover:bg-indigo-500/40">+ 入队</button>` : ''}
                 </div>
               `;
             }).join('')}
@@ -8791,6 +8919,45 @@
         document.getElementById('fg-poke-load-all')?.addEventListener('click', () => {
           fgPokeShowAll = true;
           renderFormatGuideBody();
+        });
+        bodyEl.querySelectorAll('[data-fg-add-poke]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const pokeId = btn.dataset.fgAddPoke;
+            const emptyIdx = state.team.findIndex(x => !x);
+            if (emptyIdx === -1) {
+              showToast('当前队伍已满 6 只，请先移除 1 只空出位置', 'warn');
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = '加入中...';
+            let p = getPoke(pokeId);
+            if (!p || p._isPlaceholder) {
+              const entry = (state.dexIndex || []).find(x => x.id === pokeId);
+              if (entry) {
+                try { p = await fetchPokemonFullDetails(entry); } catch (e) {}
+              }
+            }
+            if (!p || p._isPlaceholder) {
+              btn.disabled = false;
+              btn.textContent = '+ 入队';
+              showToast('加载该宝可梦详情失败，请重试', 'warn');
+              return;
+            }
+            const sp = SPREAD_DEFAULTS[p.defaultSpread || 'fast_atk'] || SPREAD_DEFAULTS.fast_atk;
+            state.team[emptyIdx] = {
+              id: p.id,
+              ability: (p.abilities && p.abilities[0]) || 'Pressure',
+              item: p.defaultItem || 'Leftovers',
+              tera: p.defaultTera || (p.types && p.types[0]) || 'Normal',
+              nature: sp.nature,
+              evs: { ...sp.evs },
+              ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+              moves: (p.moves && p.moves.length) ? p.moves.slice(0, 4) : ['Protect', 'Tackle', 'Quick Attack', 'Substitute']
+            };
+            closeFormatGuideModal();
+            renderAll();
+            showToast(`已将【${p.zh}】加入槽位 ${emptyIdx + 1}`, 'success');
+          });
         });
         return;
       }
